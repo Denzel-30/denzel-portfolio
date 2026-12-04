@@ -52,13 +52,11 @@ export function Work() {
               scrollTrigger: { trigger: item, containerAnimation: slide, start: "left 100%", end: "left 55%", scrub: true },
             },
           );
-          const num = item.querySelector("[data-work-num]");
-          if (num) {
-            gsap.fromTo(num, { xPercent: 25 }, {
-              xPercent: -15, ease: "none",
-              scrollTrigger: { trigger: item, containerAnimation: slide, start: "left right", end: "right left", scrub: true },
-            });
-          }
+          // Ember light sweeps along the border, in step with the scroll.
+          gsap.fromTo(item, { "--gx": "-30%" }, {
+            "--gx": "130%", ease: "none",
+            scrollTrigger: { trigger: item, containerAnimation: slide, start: "left 90%", end: "right 10%", scrub: true },
+          });
         });
 
         gsap.to("[data-work-progress]", {
@@ -73,6 +71,10 @@ export function Work() {
           gsap.fromTo(item, { opacity: 0, y: 60, filter: "blur(8px)" }, {
             opacity: 1, y: 0, filter: "blur(0px)", ease: "power3.out", duration: 1,
             scrollTrigger: { trigger: item, start: "top 88%" },
+          });
+          gsap.fromTo(item, { "--gx": "-30%" }, {
+            "--gx": "130%", ease: "none",
+            scrollTrigger: { trigger: item, start: "top 85%", end: "bottom 15%", scrub: true },
           });
         });
       });

@@ -13,8 +13,11 @@ export function WorkCard({ project, index, total, onOpen }: Props) {
       data-work-card
       aria-haspopup="dialog"
       onClick={(e) => onOpen(e.currentTarget)}
-      className="group relative flex h-full w-full cursor-pointer flex-col overflow-hidden rounded-lg border border-line bg-surface/70 p-6 text-left backdrop-blur-sm transition-[border-color,box-shadow,translate] duration-500 ease-out-expo hover:-translate-y-1 hover:border-line-strong hover:shadow-elevation md:p-8"
+      className="group relative flex h-full w-full cursor-pointer flex-col rounded-lg border border-line bg-surface/70 p-6 text-left backdrop-blur-sm transition-[border-color,box-shadow,translate] duration-500 ease-out-expo hover:-translate-y-1 hover:border-line-strong hover:shadow-elevation md:p-8"
     >
+      {/* Ember light that travels along the border as you scroll (--gx set by Work). */}
+      <span aria-hidden="true" className="work-halo pointer-events-none absolute -z-10 rounded-[inherit]" />
+      <span aria-hidden="true" className="work-glow pointer-events-none absolute inset-0 rounded-[inherit]" />
       <span className="flex items-center justify-between text-caption font-medium text-text-subtle">
         <span>{project.kind}</span>
         <span className="tabular-nums">
@@ -22,16 +25,8 @@ export function WorkCard({ project, index, total, onOpen }: Props) {
         </span>
       </span>
 
-      {/* Big outlined number; fills with ember on hover. */}
-      <span aria-hidden="true" data-work-num className="relative mt-4 block font-serif text-[120px] leading-[0.9] font-light italic md:text-[150px]">
-        <span className="block text-transparent [-webkit-text-stroke:1px_var(--line-strong)]">{pad(index + 1)}</span>
-        <span className="absolute inset-0 block bg-[image:var(--gradient-ember)] bg-clip-text text-transparent [clip-path:inset(100%_0_0_0)] transition-[clip-path] duration-700 ease-out-expo group-hover:[clip-path:inset(0_0_0_0)]">
-          {pad(index + 1)}
-        </span>
-      </span>
-
       {/* Image placeholder until real shots arrive. */}
-      <span className="mt-6 block aspect-[16/10] overflow-hidden rounded-md bg-surface-raised lg:aspect-auto lg:min-h-0 lg:flex-1">
+      <span className="mt-5 block aspect-[16/10] overflow-hidden rounded-md bg-surface-raised lg:aspect-auto lg:min-h-0 lg:flex-1">
         <span className="grid size-full place-items-center bg-[radial-gradient(circle,rgba(255,255,255,0.07)_1px,transparent_1.5px)] bg-[length:14px_14px] transition-transform duration-[1200ms] ease-out-expo group-hover:scale-[1.05]">
           <span className="rounded-pill border border-line bg-bg/70 px-3 py-1 text-caption font-medium text-text-subtle">
             {project.title} image
