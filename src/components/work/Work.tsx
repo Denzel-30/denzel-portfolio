@@ -23,35 +23,18 @@ export function Work() {
   useGSAP(
     () => {
       const mm = gsap.matchMedia();
-      const glow = root.current!.querySelector<HTMLElement>("[data-glow]")!;
-      const items = gsap.utils.toArray<HTMLElement>("[data-work-item]");
-      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      let current = -1;
-
-      /** Moves the single ember ring onto the card nearest the middle of the screen. */
-      function follow(horizontal: boolean) {
-        const mid = horizontal ? window.innerWidth / 2 : window.innerHeight / 2;
-        let best = 0, dist = Infinity;
-        items.forEach((el, i) => {
-          const r = el.getBoundingClientRect();
-          const c = horizontal ? r.left + r.width / 2 : r.top + r.height / 2;
-          const d = Math.abs(c - mid);
-          if (d < dist) { dist = d; best = i; }
-        });
-        if (best === current) return;
-        const first = current === -1;
-        current = best;
-        const el = items[best];
-        gsap.to(glow, {
-          x: el.offsetLeft, y: el.offsetTop, width: el.offsetWidth, height: el.offsetHeight,
-          autoAlpha: 1,
-          duration: first || reduce ? 0 : 0.8,
-          ease: "expo.out",
-          overwrite: true,
-        });
+      /**
+       * Each card's glow fades in as it reaches the middle and fades out as it leaves,
+       * so neighbours crossfade. Meanwhile the light slides along its border (--gx).
+       */
+      function glow(item: HTMLElement, st: ScrollTrigger.Vars) {
+        const g = item.querySelector("[data-card-glow]");
+        if (!g) return;
+        gsap.timeline({ scrollTrigger: { trigger: item, scrub: 0.6, ...st } })
+          .fromTo(g, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.35, ease: "sine.inOut" }, 0)
+          .to(g, { autoAlpha: 0, duration: 0.35, ease: "sine.inOut" }, 0.65)
+          .fromTo(item, { "--gx": "-20%" }, { "--gx": "120%", duration: 1, ease: "none" }, 0);
       }
-      const onResize = () => { current = -1; follow(window.innerWidth >= 1024); };
-      window.addEventListener("resize", onResize);
 
       mm.add("(min-width: 1024px) and (prefers-reduced-motion: no-preference)", () => {
         const track = root.current!.querySelector<HTMLElement>("[data-track]")!;
@@ -60,7 +43,6 @@ export function Work() {
         const slide = gsap.to(track, {
           x: () => -distance(),
           ease: "none",
-          onUpdate: () => follow(true),
           scrollTrigger: {
             trigger: "[data-work-pin]",
             start: "top top",
@@ -68,13 +50,13 @@ export function Work() {
             pin: true,
             scrub: 1,
             invalidateOnRefresh: true,
-            onRefresh: () => { current = -1; follow(true); },
           },
         });
 
         // Each card eases in from a slight tilt and depth as it enters from the right,
         // and its big number drifts for parallax.
         gsap.utils.toArray<HTMLElement>("[data-work-item]").forEach((item) => {
+          glow(item, { containerAnimation: slide, start: "left 85%", end: "right 15%" });
           gsap.fromTo(
             item,
             { opacity: 0.25, scale: 0.9, rotateY: -12, filter: "blur(6px)" },
@@ -91,12 +73,13 @@ export function Work() {
         });
       });
 
-      // Phones (and reduced motion): the ring follows the vertical scroll.
-      mm.add("(max-width: 1023px), (prefers-reduced-motion: reduce)", () => {
-        current = -1;
-        follow(false);
-        ScrollTrigger.create({ trigger: "[data-track]", start: "top bottom", end: "bottom top", onUpdate: () => follow(false) });
+      // Phones: glow follows the vertical scroll the same way.
+      mm.add("(max-width: 1023px) and (prefers-reduced-motion: no-preference)", () => {
+        gsap.utils.toArray<HTMLElement>("[data-work-item]").forEach((item) =>
+          glow(item, { start: "top 80%", end: "bottom 20%" }),
+        );
       });
+      // Reduced motion: every card keeps a still glow off; nothing animates.
 
       // Phones: cards rise in as they enter.
       mm.add("(max-width: 1023px) and (prefers-reduced-motion: no-preference)", () => {
@@ -108,7 +91,7 @@ export function Work() {
         });
       });
 
-      return () => { mm.revert(); window.removeEventListener("resize", onResize); };
+      return () => mm.revert();
     },
     { scope: root },
   );
@@ -135,12 +118,6 @@ export function Work() {
               </span>
               <span>{String(projects.length).padStart(2, "0")} projects</span>
             </div>
-          </div>
-
-          {/* The one ember ring. It slides from card to card. */}
-          <div aria-hidden="true" data-glow className="pointer-events-none invisible absolute top-0 left-0 z-10 rounded-lg">
-            <div className="work-ring absolute inset-0 rounded-[inherit]" />
-            <div className="absolute inset-0 rounded-[inherit] shadow-[0_0_48px_rgba(255,106,26,0.35),0_0_14px_rgba(255,61,127,0.35)]" />
           </div>
 
           {projects.map((p, i) => (
