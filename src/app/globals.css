@@ -1,0 +1,138 @@
+@import "tailwindcss";
+
+/*
+  Design tokens from Denzel's design system ("Denzel Escoto").
+  Dark is the default theme. Light is opt-in via <html data-theme="light">.
+*/
+:root {
+  --bg: #0b0a0d;
+  --surface: #131216;
+  --surface-raised: #1a191c;
+  --line: rgba(255, 255, 255, 0.1);
+  --line-strong: rgba(255, 255, 255, 0.36);
+  --text: #f3f1ee;
+  --text-muted: #9a9896;
+  --text-subtle: #85838a;
+  --ember-peach: #ffb27a;
+  --accent-text: #ff6a1a;
+  --inverse-bg: #ffffff;
+  --inverse-text: #161616;
+  --focus-ring: #ffb27a;
+  --elevation: 0 24px 60px rgba(0, 0, 0, 0.55);
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --bg: #f6f4f1;
+  --surface: #ffffff;
+  --surface-raised: #edeae6;
+  --line: rgba(22, 22, 22, 0.1);
+  --line-strong: rgba(22, 22, 22, 0.5);
+  --text: #161616;
+  --text-muted: #5f5d5b;
+  --text-subtle: #6e6c6a;
+  --ember-peach: #ffd9bd;
+  --accent-text: #b43c0a;
+  --inverse-bg: #161616;
+  --inverse-text: #f3f1ee;
+  --focus-ring: #b43c0a;
+  --elevation: 0 24px 60px rgba(22, 22, 22, 0.12);
+  color-scheme: light;
+}
+
+@theme inline {
+  /* Colors: use as bg-bg, text-text-muted, border-line, etc. */
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-text: var(--text);
+  --color-text-muted: var(--text-muted);
+  --color-text-subtle: var(--text-subtle);
+  --color-ember-orange: #ff6a1a;
+  --color-ember-pink: #ff3d7f;
+  --color-ember-peach: var(--ember-peach);
+  --color-accent-text: var(--accent-text);
+  --color-on-ember: #161616;
+  --color-inverse-bg: var(--inverse-bg);
+  --color-inverse-text: var(--inverse-text);
+  --color-focus-ring: var(--focus-ring);
+
+  /* Fonts (loaded with next/font in layout.tsx) */
+  --font-sans: var(--font-manrope), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-serif: var(--font-fraunces), Georgia, "Times New Roman", serif;
+
+  /* Shadows and gradients */
+  --shadow-glow-ember: 0 8px 28px rgba(255, 106, 26, 0.4);
+  --shadow-elevation: var(--elevation);
+  --gradient-ember: linear-gradient(90deg, #ff6a1a 0%, #ff3d7f 100%);
+  --gradient-glow: radial-gradient(closest-side, rgba(255, 178, 122, 0.55) 0%, rgba(255, 106, 26, 0.25) 40%, rgba(255, 61, 127, 0) 100%);
+}
+
+@theme {
+  /* Type scale: text-display, text-h2, text-body-lg ... */
+  --text-display: 84px;
+  --text-display--line-height: 84px;
+  --text-display--letter-spacing: -0.03em;
+  --text-display-sm: 48px;
+  --text-display-sm--line-height: 50px;
+  --text-display-sm--letter-spacing: -0.03em;
+  --text-h2: 40px;
+  --text-h2--line-height: 44px;
+  --text-h2--letter-spacing: -0.03em;
+  --text-h3: 30px;
+  --text-h3--line-height: 36px;
+  --text-h3--letter-spacing: -0.02em;
+  --text-h4: 24px;
+  --text-h4--line-height: 30px;
+  --text-h4--letter-spacing: -0.01em;
+  --text-body-lg: 18px;
+  --text-body-lg--line-height: 28px;
+  --text-body: 16px;
+  --text-body--line-height: 26px;
+  --text-body-sm: 14px;
+  --text-body-sm--line-height: 22px;
+  --text-label: 15px;
+  --text-label--line-height: 20px;
+  --text-eyebrow: 13px;
+  --text-eyebrow--line-height: 16px;
+  --text-eyebrow--letter-spacing: 0.06em;
+  --text-caption: 12px;
+  --text-caption--line-height: 16px;
+
+  /* Radii: rounded-sm (8), rounded-md (16), rounded-lg (24), rounded-pill */
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+
+  /* Layout */
+  --container-page: 1180px;
+  --container-measure: 640px;
+  --spacing-tap: 44px;
+
+  /* Motion: Apple-like easing */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+}
+/* Spacing uses Tailwind's 4px base, so p-6 = 24px = space-6, p-32 = 128px = space-32. */
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 26px;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--ember-peach);
+  color: #161616;
+}
+
+:where(a, button, [tabindex]):focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+}
