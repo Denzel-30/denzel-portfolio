@@ -1,12 +1,10 @@
 import type { Project } from "@/content/projects";
 import { ArrowUpRight } from "../Icons";
 
-type Props = { project: Project; index: number; total: number; onOpen: (el: HTMLButtonElement) => void };
-
-const pad = (n: number) => String(n).padStart(2, "0");
+type Props = { project: Project; onOpen: (el: HTMLButtonElement) => void };
 
 /** One project tile in the horizontal track. Opens the case study panel. */
-export function WorkCard({ project, index, total, onOpen }: Props) {
+export function WorkCard({ project, onOpen }: Props) {
   return (
     <button
       type="button"
@@ -20,12 +18,7 @@ export function WorkCard({ project, index, total, onOpen }: Props) {
         <span className="work-halo absolute -z-10 rounded-[inherit]" />
         <span className="work-glow absolute inset-0 rounded-[inherit]" />
       </span>
-      <span className="flex items-center justify-between text-caption font-medium text-text-subtle">
-        <span>{project.kind}</span>
-        <span className="tabular-nums">
-          {pad(index + 1)} / {pad(total)}
-        </span>
-      </span>
+      <span className="block text-caption font-medium text-text-subtle">{project.kind}</span>
 
       {/* Image placeholder until real shots arrive. */}
       <span className="mt-5 block aspect-[16/10] overflow-hidden rounded-md bg-surface-raised lg:aspect-auto lg:min-h-0 lg:flex-1">

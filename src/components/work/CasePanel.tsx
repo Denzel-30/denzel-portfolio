@@ -128,12 +128,9 @@ export function CasePanel({ project, onClose, returnFocus }: Props) {
             ))}
           </dl>
 
-          {project.caseStudy.map((s, i) => (
+          {project.caseStudy.map((s) => (
             <section key={s.heading} data-panel-item className="mt-12">
-              <div className="flex items-baseline gap-4">
-                <span className="font-serif text-[18px] font-light text-text-subtle italic">{String(i + 1).padStart(2, "0")}</span>
-                <h3 className="m-0 text-h4 font-medium">{s.heading}</h3>
-              </div>
+              <h3 className="m-0 text-h4 font-medium">{s.heading}</h3>
               <p className="m-0 mt-3 max-w-measure text-body text-text-muted">{s.body}</p>
             </section>
           ))}

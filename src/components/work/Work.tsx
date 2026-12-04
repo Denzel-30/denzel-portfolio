@@ -116,16 +116,14 @@ export function Work() {
               <span className="relative h-px w-40 overflow-hidden bg-line">
                 <span data-work-progress className="absolute inset-0 origin-left scale-x-0 bg-[linear-gradient(90deg,#ff6a1a,#ff3d7f)]" />
               </span>
-              <span>{String(projects.length).padStart(2, "0")} projects</span>
+              <span>Projects</span>
             </div>
           </div>
 
-          {projects.map((p, i) => (
+          {projects.map((p) => (
             <div key={p.slug} data-work-item className="shrink-0 lg:h-full lg:w-[38vw] lg:max-w-[600px] lg:min-w-[440px]">
               <WorkCard
                 project={p}
-                index={i}
-                total={projects.length}
                 onOpen={(el) => { setOpener(el); setOpen(p); }}
               />
             </div>

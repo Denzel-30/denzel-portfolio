@@ -282,3 +282,38 @@ body {
   .pa-spark { opacity: 0.8; }
   .pa-pen { transform: translate(436px, 280px); }
 }
+
+/* "How I adapt": rows light up when in focus; glyph loops play only then. */
+.adapt-row .adapt-q, .adapt-row .adapt-word { transition: color 0.6s var(--ease-out-expo, ease); }
+.adapt-row .adapt-word { color: var(--color-text-muted); }
+.adapt-row.is-active .adapt-word { color: var(--color-text); }
+.adapt-row.is-active .adapt-word:last-child { background: linear-gradient(90deg, #ff6a1a, #ff3d7f); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.ad-tile { transition: border-color 0.6s, box-shadow 0.6s; }
+.adapt-row.is-active .ad-tile { border-color: rgba(255, 106, 26, 0.45); box-shadow: 0 0 0 1px rgba(255, 106, 26, 0.12), 0 12px 40px -8px rgba(255, 106, 26, 0.35); }
+.ad-ink { stroke: currentColor; opacity: 0.5; }
+.ad-ember { stroke: #ff6a1a; }
+.ad-dot { fill: #ff6a1a; }
+.ad-idea { fill: currentColor; opacity: 0.6; }
+.ad-tile svg { color: var(--color-text); }
+.ad-tile svg * { transform-box: fill-box; animation-play-state: paused; }
+.adapt-row.is-active .ad-tile svg * { animation-play-state: running; }
+.ad-hand { transform-origin: 50% 100%; animation: ad-spin 3s cubic-bezier(.6,0,.3,1) infinite; }
+.ad-ring { transform-origin: center; animation: ad-ripple 2.4s ease-out infinite; opacity: 0; }
+.ad-ring-2 { animation-delay: 1.2s; }
+.ad-path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: ad-draw 3.6s ease-in-out infinite; }
+.ad-path-2 { animation-delay: 0.25s; }
+.ad-path-3 { animation-delay: 0.5s; }
+.ad-idea { animation: ad-gather 3.6s cubic-bezier(.6,0,.3,1) infinite; }
+.ad-core { transform-origin: center; animation: ad-core 3.6s cubic-bezier(.6,0,.3,1) infinite; }
+@keyframes ad-spin { 0% { rotate: 0deg; } 100% { rotate: 360deg; } }
+@keyframes ad-ripple { 0% { scale: 0.4; opacity: 0.9; } 100% { scale: 1.9; opacity: 0; } }
+@keyframes ad-draw { 0% { stroke-dashoffset: 1; } 45%, 80% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes ad-gather { 0%, 15% { translate: 0 0; opacity: 0.6; } 55%, 75% { translate: var(--dx) var(--dy); opacity: 0; } 100% { translate: 0 0; opacity: 0.6; } }
+@keyframes ad-core { 0%, 40% { scale: 0.5; } 60% { scale: 1.25; } 75%, 100% { scale: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .ad-tile svg * { animation: none !important; }
+  .ad-path { stroke-dashoffset: 0; }
+  .ad-ring { opacity: 0.6; }
+}
+.adapt-line { opacity: 0.3; transition: opacity 0.6s; }
+.adapt-row.is-active .adapt-line { opacity: 1; }

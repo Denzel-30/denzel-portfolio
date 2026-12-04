@@ -1,3 +1,4 @@
+import { Adapt } from "@/components/adapt/Adapt";
 import { Hero } from "@/components/hero/Hero";
 import { Nav } from "@/components/Nav";
 import { Process } from "@/components/process/Process";
@@ -11,7 +12,8 @@ export default function Home() {
         <Hero />
         <Work />
         <Process />
-        {/* Next: How I adapt, How I use AI, About, Contact. */}
+        <Adapt />
+        {/* Next: How I use AI, About, Contact. */}
         <div className="h-[60vh]" />
       </main>
     </>
