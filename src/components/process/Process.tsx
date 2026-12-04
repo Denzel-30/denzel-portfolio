@@ -6,7 +6,9 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useRef, useState } from "react";
 import { steps } from "@/content/process";
 import { Reveal } from "../Reveal";
-import { ArtifactFrame } from "./ArtifactFrame";
+import { ART } from "./art/Art";
+import { ArtDefs } from "./art/kit";
+import { drawDust, sampleSvg, type Particle } from "./ArtDust";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -27,11 +29,65 @@ export function Process() {
       mm.add("(min-width: 1024px) and (prefers-reduced-motion: no-preference)", () => {
         const texts = gsap.utils.toArray<HTMLElement>("[data-step-text]");
         const arts = gsap.utils.toArray<HTMLElement>("[data-step-art]");
+        const canvas = root.current!.querySelector<HTMLCanvasElement>("[data-dust]")!;
+        const ctx = canvas.getContext("2d")!;
         gsap.set(texts.slice(1), { autoAlpha: 0, yPercent: 30, filter: "blur(12px)" });
-        gsap.set(arts.slice(1), { autoAlpha: 0, scale: 1.08, filter: "blur(8px)" });
 
-        const tl = gsap.timeline({
+        // Artwork: the outgoing step breaks into dust, the next one settles in.
+        const dust = new Map<number, Particle[] | "loading">();
+        let w = 0, h = 0;
+        function size() {
+          const r = canvas.parentElement!.getBoundingClientRect();
+          w = r.width; h = r.height;
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          dust.clear();
+        }
+        function particles(i: number) {
+          const got = dust.get(i);
+          if (got === "loading") return null;
+          if (got) return got;
+          dust.set(i, "loading");
+          const svg = arts[i]?.querySelector<SVGSVGElement>("[data-art-svg]");
+          if (!svg || !w) return null;
+          sampleSvg(svg, w, h).then((p) => { dust.set(i, p); render(); }).catch(() => dust.delete(i));
+          return null;
+        }
+        size();
+        particles(0); particles(1);
+
+        let tl: gsap.core.Timeline | null = null;
+        let exit = 0; // 0..1 as the section scrolls away after the last step
+        function render() {
+          if (!tl) return;
+          const t = Math.min(n - 1, tl.time()) + exit;
+          const seg = Math.min(n - 1, Math.floor(t));
+          const local = t - seg;
+          arts.forEach((el, i) => {
+            let o = 0, s = 1, b = 0;
+            if (i === seg) { o = Math.max(0, 1 - local * 4); s = 1 - local * 0.06; }
+            else if (i === seg + 1) {
+              const k = Math.min(1, Math.max(0, (local - 0.4) / 0.5));
+              const e = k * k * (3 - 2 * k);
+              o = e; s = 1.06 - 0.06 * e; b = (1 - e) * 8;
+            }
+            el.style.opacity = String(o);
+            el.style.visibility = o > 0.001 ? "visible" : "hidden";
+            el.style.transform = `scale(${s})`;
+            el.style.filter = b > 0.05 ? `blur(${b}px)` : "none";
+          });
+          ctx.clearRect(0, 0, w, h);
+          if (local > 0.001) {
+            const parts = particles(seg);
+            if (parts) drawDust(ctx, parts, Math.min(1, local / 0.75));
+          }
+          if (seg + 1 < n) particles(seg + 1);
+        }
+
+        tl = gsap.timeline({
           defaults: { ease: "power2.inOut", duration: 1 },
+          onUpdate: render,
           scrollTrigger: {
             trigger: "[data-pin]",
             start: "top top",
@@ -41,20 +97,30 @@ export function Process() {
             snap: { snapTo: 1 / (n - 1), duration: { min: 0.2, max: 0.6 }, ease: "power2.inOut", delay: 0.05 },
             invalidateOnRefresh: true,
             onUpdate: (self) => setActive(Math.round(self.progress * (n - 1))),
+            onRefresh: () => { size(); render(); },
           },
         });
         st.current = tl.scrollTrigger ?? null;
+        const timeline = tl;
 
         for (let i = 1; i < n; i++) {
           const at = i - 1;
-          tl.to(texts[i - 1], { autoAlpha: 0, yPercent: -30, filter: "blur(12px)" }, at)
-            .to(texts[i], { autoAlpha: 1, yPercent: 0, filter: "blur(0px)" }, at + 0.15)
-            .to(arts[i - 1], { autoAlpha: 0, scale: 0.94, filter: "blur(8px)" }, at)
-            .to(arts[i], { autoAlpha: 1, scale: 1, filter: "blur(0px)" }, at + 0.1);
+          timeline.to(texts[i - 1], { autoAlpha: 0, yPercent: -30, filter: "blur(12px)" }, at)
+            .to(texts[i], { autoAlpha: 1, yPercent: 0, filter: "blur(0px)", duration: 0.85 }, at + 0.15);
         }
-        tl.fromTo("[data-rail-fill]", { scaleY: 0 }, { scaleY: 1, ease: "none", duration: n - 1 }, 0);
+        timeline.fromTo("[data-rail-fill]", { scaleY: 0 }, { scaleY: 1, ease: "none", duration: n - 1 }, 0);
 
-        return () => { st.current = null; };
+        // After the pin releases, the last artwork dusts away too.
+        const out = ScrollTrigger.create({
+          trigger: "[data-pin]",
+          start: () => (st.current ? st.current.end : 0),
+          end: () => (st.current ? st.current.end + window.innerHeight * 0.7 : 1),
+          onUpdate: (self) => { exit = self.progress * 0.999; render(); },
+          onLeaveBack: () => { exit = 0; render(); },
+        });
+        render();
+
+        return () => { st.current = null; out.kill(); };
       });
       return () => mm.revert();
     },
@@ -71,6 +137,7 @@ export function Process() {
 
   return (
     <section ref={root} id="process" aria-labelledby="process-title" className="relative">
+      <ArtDefs />
       {/* Desktop: pinned sequence */}
       <div data-pin className="relative hidden h-svh overflow-hidden lg:block">
         <div className="mx-auto grid h-full max-w-page grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] items-center gap-16 px-12">
@@ -94,11 +161,12 @@ export function Process() {
           </div>
 
           <div className="relative aspect-[4/3] w-full">
-            {steps.map((s, i) => (
-              <div key={s.title} data-step-art className="absolute inset-0">
-                <ArtifactFrame label={s.artifact} index={i} />
+            {ART.map((A, i) => (
+              <div key={i} data-step-art className="absolute inset-0 will-change-[opacity,transform,filter]" style={i ? { opacity: 0, visibility: "hidden" } : undefined}>
+                <A />
               </div>
             ))}
+            <canvas data-dust aria-hidden="true" className="pointer-events-none absolute inset-0 size-full" />
           </div>
         </div>
 
@@ -148,7 +216,7 @@ export function Process() {
                 <h3 className="m-0 mt-3 text-h4 font-medium">{s.title}</h3>
                 <p className="m-0 mt-2 text-body text-text-muted">{s.what}</p>
                 <div className="mt-6 aspect-[4/3]">
-                  <ArtifactFrame label={s.artifact} index={i} />
+                  {(() => { const A = ART[i]; return <A />; })()}
                 </div>
               </Reveal>
             </li>
