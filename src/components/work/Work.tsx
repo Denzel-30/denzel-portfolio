@@ -1,33 +1,125 @@
-import { projects } from "@/content/projects";
-import { Reveal } from "../Reveal";
-import { ProjectCard } from "./ProjectCard";
+"use client";
 
+import { useGSAP } from "@gsap/react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useRef, useState } from "react";
+import { projects, type Project } from "@/content/projects";
+import { CasePanel } from "./CasePanel";
+import { WorkCard } from "./WorkCard";
+
+gsap.registerPlugin(ScrollTrigger, useGSAP);
+
+/**
+ * Selected work. Desktop: the section pins and the projects glide past
+ * horizontally as you scroll down. Phones: a vertical stack.
+ * Clicking a project opens its case study in a side panel.
+ */
 export function Work() {
-  const [featured, ...rest] = projects;
-  return (
-    <section id="work" aria-labelledby="work-title" className="relative mx-auto max-w-page px-6 pt-12 pb-24 md:px-12 md:pt-16 md:pb-32">
-      <Reveal className="flex flex-wrap items-end justify-between gap-6">
-        <div>
-          <p className="m-0 mb-3 text-eyebrow font-semibold tracking-[0.06em] text-text-muted uppercase">Work snapshot</p>
-          <h2 id="work-title" className="m-0 text-[32px] leading-9 font-medium tracking-[-0.03em] md:text-h2">
-            Selected <span className="font-serif font-light tracking-[-0.01em] italic">work</span>
-          </h2>
-        </div>
-        <p className="m-0 max-w-[36ch] text-body text-text-muted">
-          Problem, role and outcome for each. The full story lives in the case study.
-        </p>
-      </Reveal>
+  const root = useRef<HTMLElement>(null);
+  const [open, setOpen] = useState<Project | null>(null);
+  const [opener, setOpener] = useState<HTMLElement | null>(null);
 
-      <div className="mt-12 grid gap-6 md:mt-16 md:grid-cols-2 md:gap-8">
-        <div className="md:col-span-2">
-          <ProjectCard project={featured} featured index={0} />
-        </div>
-        {rest.map((p, i) => (
-          <div key={p.slug} className={i === 1 ? "md:mt-24" : ""}>
-            <ProjectCard project={p} index={i + 1} />
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+
+      mm.add("(min-width: 1024px) and (prefers-reduced-motion: no-preference)", () => {
+        const track = root.current!.querySelector<HTMLElement>("[data-track]")!;
+        const distance = () => track.scrollWidth - window.innerWidth;
+
+        const slide = gsap.to(track, {
+          x: () => -distance(),
+          ease: "none",
+          scrollTrigger: {
+            trigger: "[data-work-pin]",
+            start: "top top",
+            end: () => `+=${distance()}`,
+            pin: true,
+            scrub: 1,
+            invalidateOnRefresh: true,
+          },
+        });
+
+        // Each card eases in from a slight tilt and depth as it enters from the right,
+        // and its big number drifts for parallax.
+        gsap.utils.toArray<HTMLElement>("[data-work-item]").forEach((item) => {
+          gsap.fromTo(
+            item,
+            { opacity: 0.25, scale: 0.9, rotateY: -12, filter: "blur(6px)" },
+            {
+              opacity: 1, scale: 1, rotateY: 0, filter: "blur(0px)", ease: "power2.out",
+              scrollTrigger: { trigger: item, containerAnimation: slide, start: "left 100%", end: "left 55%", scrub: true },
+            },
+          );
+          const num = item.querySelector("[data-work-num]");
+          if (num) {
+            gsap.fromTo(num, { xPercent: 25 }, {
+              xPercent: -15, ease: "none",
+              scrollTrigger: { trigger: item, containerAnimation: slide, start: "left right", end: "right left", scrub: true },
+            });
+          }
+        });
+
+        gsap.to("[data-work-progress]", {
+          scaleX: 1, ease: "none",
+          scrollTrigger: { trigger: "[data-work-pin]", start: "top top", end: () => `+=${distance()}`, scrub: true, invalidateOnRefresh: true },
+        });
+      });
+
+      // Phones: cards rise in as they enter.
+      mm.add("(max-width: 1023px) and (prefers-reduced-motion: no-preference)", () => {
+        gsap.utils.toArray<HTMLElement>("[data-work-item]").forEach((item) => {
+          gsap.fromTo(item, { opacity: 0, y: 60, filter: "blur(8px)" }, {
+            opacity: 1, y: 0, filter: "blur(0px)", ease: "power3.out", duration: 1,
+            scrollTrigger: { trigger: item, start: "top 88%" },
+          });
+        });
+      });
+
+      return () => mm.revert();
+    },
+    { scope: root },
+  );
+
+  return (
+    <section ref={root} id="work" aria-labelledby="work-title" className="relative">
+      <div data-work-pin className="relative lg:flex lg:h-svh lg:items-center lg:overflow-hidden">
+        <div data-track className="flex flex-col gap-6 px-6 py-24 md:px-12 lg:mt-12 lg:h-[74svh] lg:flex-row lg:gap-8 lg:py-0 lg:pr-[8vw] lg:[perspective:1400px]">
+          {/* Intro panel */}
+          <div className="flex shrink-0 flex-col justify-between lg:w-[34vw] lg:max-w-[520px] lg:pr-8">
+            <div>
+              <p className="m-0 mb-3 text-eyebrow font-semibold tracking-[0.06em] text-text-muted uppercase">Work snapshot</p>
+              <h2 id="work-title" className="m-0 text-[40px] leading-[44px] font-medium tracking-[-0.03em] lg:text-[72px] lg:leading-[72px]">
+                Selected <span className="font-serif font-light tracking-[-0.01em] italic">work</span>
+              </h2>
+              <p className="m-0 mt-5 max-w-[36ch] text-body-lg text-text-muted">
+                Problem, role and outcome for each. Open one to read the full case study right here.
+              </p>
+            </div>
+            <div className="mt-10 hidden items-center gap-4 text-caption font-medium tracking-[0.06em] text-text-subtle uppercase lg:flex">
+              <span>Scroll</span>
+              <span className="relative h-px w-40 overflow-hidden bg-line">
+                <span data-work-progress className="absolute inset-0 origin-left scale-x-0 bg-[linear-gradient(90deg,#ff6a1a,#ff3d7f)]" />
+              </span>
+              <span>{String(projects.length).padStart(2, "0")} projects</span>
+            </div>
           </div>
-        ))}
+
+          {projects.map((p, i) => (
+            <div key={p.slug} data-work-item className="shrink-0 lg:h-full lg:w-[38vw] lg:max-w-[600px] lg:min-w-[440px]">
+              <WorkCard
+                project={p}
+                index={i}
+                total={projects.length}
+                onOpen={(el) => { setOpener(el); setOpen(p); }}
+              />
+            </div>
+          ))}
+        </div>
       </div>
+
+      <CasePanel project={open} returnFocus={opener} onClose={() => setOpen(null)} />
     </section>
   );
 }
