@@ -1,5 +1,6 @@
 import { Hero } from "@/components/hero/Hero";
 import { Nav } from "@/components/Nav";
+import { Process } from "@/components/process/Process";
 import { Work } from "@/components/work/Work";
 
 export default function Home() {
@@ -9,8 +10,9 @@ export default function Home() {
       <main>
         <Hero />
         <Work />
-        {/* Next: How I design, How I adapt, How I use AI, About, Contact. */}
-        <div id="process" className="h-[60vh]" />
+        <Process />
+        {/* Next: How I adapt, How I use AI, About, Contact. */}
+        <div className="h-[60vh]" />
       </main>
     </>
   );
