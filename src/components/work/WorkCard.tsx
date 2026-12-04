@@ -15,9 +15,6 @@ export function WorkCard({ project, index, total, onOpen }: Props) {
       onClick={(e) => onOpen(e.currentTarget)}
       className="group relative flex h-full w-full cursor-pointer flex-col rounded-lg border border-line bg-surface/70 p-6 text-left backdrop-blur-sm transition-[border-color,box-shadow,translate] duration-500 ease-out-expo hover:-translate-y-1 hover:border-line-strong hover:shadow-elevation md:p-8"
     >
-      {/* Ember light that travels along the border as you scroll (--gx set by Work). */}
-      <span aria-hidden="true" className="work-halo pointer-events-none absolute -z-10 rounded-[inherit]" />
-      <span aria-hidden="true" className="work-glow pointer-events-none absolute inset-0 rounded-[inherit]" />
       <span className="flex items-center justify-between text-caption font-medium text-text-subtle">
         <span>{project.kind}</span>
         <span className="tabular-nums">

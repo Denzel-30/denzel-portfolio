@@ -209,21 +209,11 @@ body {
   .hero-vanish { filter: none; translate: none; }
 }
 
-/* Works cards: ember light on the border, positioned by --gx (set on scroll by GSAP). */
-.work-glow {
+/* Works: one ember ring that slides onto the active card. */
+.work-ring {
   padding: 1.5px;
-  background:
-    radial-gradient(38% 70% at var(--gx, 50%) 0%, #ffb27a 0%, #ff6a1a 25%, #ff3d7f 55%, transparent 80%),
-    radial-gradient(38% 70% at calc(100% - var(--gx, 50%)) 100%, #ff6a1a 0%, #ff3d7f 45%, transparent 80%);
+  background: conic-gradient(from 200deg, #ff6a1a, #ff3d7f, #ffb27a, #ff6a1a);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-}
-/* Soft halo around the lit part of the border. */
-.work-halo {
-  inset: -14px;
-  background:
-    radial-gradient(24% 14% at var(--gx, 50%) 2%, rgba(255, 106, 26, 0.35), transparent 70%),
-    radial-gradient(24% 14% at calc(100% - var(--gx, 50%)) 98%, rgba(255, 61, 127, 0.28), transparent 70%);
-  filter: blur(16px);
 }

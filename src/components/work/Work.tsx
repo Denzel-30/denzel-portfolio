@@ -23,6 +23,35 @@ export function Work() {
   useGSAP(
     () => {
       const mm = gsap.matchMedia();
+      const glow = root.current!.querySelector<HTMLElement>("[data-glow]")!;
+      const items = gsap.utils.toArray<HTMLElement>("[data-work-item]");
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let current = -1;
+
+      /** Moves the single ember ring onto the card nearest the middle of the screen. */
+      function follow(horizontal: boolean) {
+        const mid = horizontal ? window.innerWidth / 2 : window.innerHeight / 2;
+        let best = 0, dist = Infinity;
+        items.forEach((el, i) => {
+          const r = el.getBoundingClientRect();
+          const c = horizontal ? r.left + r.width / 2 : r.top + r.height / 2;
+          const d = Math.abs(c - mid);
+          if (d < dist) { dist = d; best = i; }
+        });
+        if (best === current) return;
+        const first = current === -1;
+        current = best;
+        const el = items[best];
+        gsap.to(glow, {
+          x: el.offsetLeft, y: el.offsetTop, width: el.offsetWidth, height: el.offsetHeight,
+          autoAlpha: 1,
+          duration: first || reduce ? 0 : 0.8,
+          ease: "expo.out",
+          overwrite: true,
+        });
+      }
+      const onResize = () => { current = -1; follow(window.innerWidth >= 1024); };
+      window.addEventListener("resize", onResize);
 
       mm.add("(min-width: 1024px) and (prefers-reduced-motion: no-preference)", () => {
         const track = root.current!.querySelector<HTMLElement>("[data-track]")!;
@@ -31,6 +60,7 @@ export function Work() {
         const slide = gsap.to(track, {
           x: () => -distance(),
           ease: "none",
+          onUpdate: () => follow(true),
           scrollTrigger: {
             trigger: "[data-work-pin]",
             start: "top top",
@@ -38,6 +68,7 @@ export function Work() {
             pin: true,
             scrub: 1,
             invalidateOnRefresh: true,
+            onRefresh: () => { current = -1; follow(true); },
           },
         });
 
@@ -52,17 +83,19 @@ export function Work() {
               scrollTrigger: { trigger: item, containerAnimation: slide, start: "left 100%", end: "left 55%", scrub: true },
             },
           );
-          // Ember light sweeps along the border, in step with the scroll.
-          gsap.fromTo(item, { "--gx": "-30%" }, {
-            "--gx": "130%", ease: "none",
-            scrollTrigger: { trigger: item, containerAnimation: slide, start: "left 90%", end: "right 10%", scrub: true },
-          });
         });
 
         gsap.to("[data-work-progress]", {
           scaleX: 1, ease: "none",
           scrollTrigger: { trigger: "[data-work-pin]", start: "top top", end: () => `+=${distance()}`, scrub: true, invalidateOnRefresh: true },
         });
+      });
+
+      // Phones (and reduced motion): the ring follows the vertical scroll.
+      mm.add("(max-width: 1023px), (prefers-reduced-motion: reduce)", () => {
+        current = -1;
+        follow(false);
+        ScrollTrigger.create({ trigger: "[data-track]", start: "top bottom", end: "bottom top", onUpdate: () => follow(false) });
       });
 
       // Phones: cards rise in as they enter.
@@ -72,14 +105,10 @@ export function Work() {
             opacity: 1, y: 0, filter: "blur(0px)", ease: "power3.out", duration: 1,
             scrollTrigger: { trigger: item, start: "top 88%" },
           });
-          gsap.fromTo(item, { "--gx": "-30%" }, {
-            "--gx": "130%", ease: "none",
-            scrollTrigger: { trigger: item, start: "top 85%", end: "bottom 15%", scrub: true },
-          });
         });
       });
 
-      return () => mm.revert();
+      return () => { mm.revert(); window.removeEventListener("resize", onResize); };
     },
     { scope: root },
   );
@@ -87,7 +116,7 @@ export function Work() {
   return (
     <section ref={root} id="work" aria-labelledby="work-title" className="relative">
       <div data-work-pin className="relative lg:flex lg:h-svh lg:items-center lg:overflow-hidden">
-        <div data-track className="flex flex-col gap-6 px-6 py-24 md:px-12 lg:mt-12 lg:h-[74svh] lg:flex-row lg:gap-8 lg:py-0 lg:pr-[8vw] lg:[perspective:1400px]">
+        <div data-track className="relative flex flex-col gap-6 px-6 py-24 md:px-12 lg:mt-12 lg:h-[74svh] lg:flex-row lg:gap-8 lg:py-0 lg:pr-[8vw] lg:[perspective:1400px]">
           {/* Intro panel */}
           <div className="flex shrink-0 flex-col justify-between lg:w-[34vw] lg:max-w-[520px] lg:pr-8">
             <div>
@@ -106,6 +135,12 @@ export function Work() {
               </span>
               <span>{String(projects.length).padStart(2, "0")} projects</span>
             </div>
+          </div>
+
+          {/* The one ember ring. It slides from card to card. */}
+          <div aria-hidden="true" data-glow className="pointer-events-none invisible absolute top-0 left-0 z-10 rounded-lg">
+            <div className="work-ring absolute inset-0 rounded-[inherit]" />
+            <div className="absolute inset-0 rounded-[inherit] shadow-[0_0_48px_rgba(255,106,26,0.35),0_0_14px_rgba(255,61,127,0.35)]" />
           </div>
 
           {projects.map((p, i) => (
