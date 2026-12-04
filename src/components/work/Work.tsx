@@ -91,7 +91,7 @@ export function Work() {
             <div>
               <p className="m-0 mb-3 text-eyebrow font-semibold tracking-[0.06em] text-text-muted uppercase">Work snapshot</p>
               <h2 id="work-title" className="m-0 text-[40px] leading-[44px] font-medium tracking-[-0.03em] lg:text-[72px] lg:leading-[72px]">
-                Selected <span className="font-serif font-light tracking-[-0.01em] italic">work</span>
+                Works
               </h2>
               <p className="m-0 mt-5 max-w-[36ch] text-body-lg text-text-muted">
                 Problem, role and outcome for each. Open one to read the full case study right here.
