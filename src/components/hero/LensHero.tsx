@@ -1,0 +1,130 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+
+type Props = { base: React.ReactNode; magnified: React.ReactNode };
+
+const ZOOM = 1.45;
+
+/**
+ * The ember lens: wherever the pointer is in the hero, a circle shows a
+ * magnified, ember-tinted copy of the hero underneath it.
+ * Mouse: follows the cursor. Touch: shows while a finger is down.
+ * Reduced motion: no lens.
+ */
+export function LensHero({ base, magnified }: Props) {
+  const root = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const el = root.current;
+    if (!el) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const s = { x: 0, y: 0, tx: 0, ty: 0, r: 0, tr: 0 };
+    let raf = 0;
+    let running = false;
+    const radius = () => (window.innerWidth < 768 ? 90 : 140);
+
+    function frame() {
+      s.x += (s.tx - s.x) * 0.16;
+      s.y += (s.ty - s.y) * 0.16;
+      s.r += (s.tr - s.r) * 0.14;
+      el!.style.setProperty("--lx", `${s.x}px`);
+      el!.style.setProperty("--ly", `${s.y}px`);
+      el!.style.setProperty("--lr", `${s.r}px`);
+      const settled =
+        Math.abs(s.tx - s.x) < 0.1 && Math.abs(s.ty - s.y) < 0.1 && Math.abs(s.tr - s.r) < 0.1;
+      if (settled) { running = false; return; }
+      raf = requestAnimationFrame(frame);
+    }
+    function kick() {
+      if (!running) { running = true; raf = requestAnimationFrame(frame); }
+    }
+    function place(e: PointerEvent, snap: boolean) {
+      const rect = el!.getBoundingClientRect();
+      s.tx = e.clientX - rect.left;
+      s.ty = e.clientY - rect.top;
+      if (snap) { s.x = s.tx; s.y = s.ty; }
+    }
+
+    function onEnter(e: PointerEvent) {
+      if (e.pointerType !== "mouse") return;
+      place(e, s.r < 1);
+      s.tr = radius();
+      kick();
+    }
+    function onMove(e: PointerEvent) {
+      if (e.pointerType !== "mouse" && s.tr === 0) return;
+      place(e, false);
+      kick();
+    }
+    function onLeave() { s.tr = 0; kick(); }
+    function onDown(e: PointerEvent) {
+      if (e.pointerType === "mouse") { s.tr = radius() * 1.15; kick(); return; }
+      place(e, true);
+      s.tr = radius();
+      kick();
+    }
+    function onUp(e: PointerEvent) {
+      s.tr = e.pointerType === "mouse" ? radius() : 0;
+      kick();
+    }
+
+    el.addEventListener("pointerenter", onEnter);
+    el.addEventListener("pointermove", onMove, { passive: true });
+    el.addEventListener("pointerleave", onLeave);
+    el.addEventListener("pointerdown", onDown, { passive: true });
+    window.addEventListener("pointerup", onUp, { passive: true });
+    window.addEventListener("pointercancel", onLeave, { passive: true });
+    return () => {
+      cancelAnimationFrame(raf);
+      el.removeEventListener("pointerenter", onEnter);
+      el.removeEventListener("pointermove", onMove);
+      el.removeEventListener("pointerleave", onLeave);
+      el.removeEventListener("pointerdown", onDown);
+      window.removeEventListener("pointerup", onUp);
+      window.removeEventListener("pointercancel", onLeave);
+    };
+  }, []);
+
+  return (
+    <section
+      ref={root}
+      id="top"
+      aria-labelledby="hero-title"
+      className="relative isolate overflow-hidden [--lr:0px] [--lx:50%] [--ly:50%]"
+    >
+      {base}
+
+      {/* Magnified, tinted copy, clipped to the lens circle. */}
+      <div
+        aria-hidden="true"
+        inert
+        className="pointer-events-none absolute inset-0 z-20 bg-bg [clip-path:circle(var(--lr)_at_var(--lx)_var(--ly))]"
+      >
+        <div
+          className="absolute inset-0"
+          style={{
+            transform: `scale(${ZOOM})`,
+            transformOrigin: "var(--lx) var(--ly)",
+            // Ember tint: warm duotone that keeps the marble's detail.
+            filter: "sepia(1) saturate(3.2) hue-rotate(-38deg) brightness(0.98) contrast(1.1)",
+          }}
+        >
+          {magnified}
+        </div>
+      </div>
+
+      {/* Hairline ring around the lens. */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-0 left-0 z-30 rounded-full border border-ember-peach/50 shadow-[0_0_40px_rgba(255,106,26,0.25)]"
+        style={{
+          width: "calc(var(--lr) * 2)",
+          height: "calc(var(--lr) * 2)",
+          transform: "translate(calc(var(--lx) - var(--lr)), calc(var(--ly) - var(--lr)))",
+        }}
+      />
+    </section>
+  );
+}

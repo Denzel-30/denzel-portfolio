@@ -146,14 +146,13 @@ body {
   from { opacity: 0; transform: translateY(14px); filter: blur(6px); }
   to { opacity: 1; transform: none; filter: none; }
 }
-@keyframes sphere-in {
-  from { opacity: 0; transform: scale(0.92); }
+@keyframes bust-in {
+  from { opacity: 0; scale: 1.06; filter: blur(8px); }
 }
 @keyframes breathe {
   0%, 100% { transform: scale(1) translate(0, 0); opacity: 0.35; }
   50% { transform: scale(1.08) translate(-2%, 3%); opacity: 0.5; }
 }
-@keyframes spin { to { transform: rotate(360deg); } }
 @keyframes pulse-ring {
   0% { transform: scale(1); opacity: 0.6; }
   100% { transform: scale(2.6); opacity: 0; }
@@ -171,10 +170,8 @@ body {
 
 .hero-word { animation: rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) both; }
 .hero-fade { animation: fade-up 0.9s cubic-bezier(0.16, 1, 0.3, 1) both; }
-.hero-sphere > canvas { animation: sphere-in 1.6s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both; }
+.hero-bust { animation: bust-in 1.8s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both; }
 .hero-glow { animation: breathe 9s ease-in-out infinite; }
-.hero-orbit { animation: spin 90s linear infinite; }
-.hero-orbit-rev { animation: spin 140s linear infinite reverse; }
 .pulse-dot { animation: pulse-ring 2.4s cubic-bezier(0.16, 1, 0.3, 1) infinite; }
 .scroll-cue { animation: cue 1.8s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
 
@@ -190,5 +187,13 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-word, .hero-fade, .hero-sphere > canvas, .hero-glow, .scroll-cue, .grain, .hero-orbit, .hero-orbit-rev, .pulse-dot { animation: none; }
+  .hero-word, .hero-fade, .hero-bust, .hero-glow, .scroll-cue, .grain, .pulse-dot { animation: none; }
+}
+
+/* Fades the photo's edges into the page so no rectangle shows. */
+.bust-mask {
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 22%, #000 80%, transparent 100%), linear-gradient(to bottom, transparent 0%, #000 10%, #000 72%, transparent 96%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent 0%, #000 22%, #000 80%, transparent 100%), linear-gradient(to bottom, transparent 0%, #000 10%, #000 72%, transparent 96%);
+  mask-composite: intersect;
 }
