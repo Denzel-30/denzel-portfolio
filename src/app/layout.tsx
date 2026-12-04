@@ -3,6 +3,7 @@ import { Fraunces, Manrope } from "next/font/google";
 import "lenis/dist/lenis.css";
 import "./globals.css";
 import { SmoothScroll } from "@/components/SmoothScroll";
+import { Starfield } from "@/components/Starfield";
 
 const manrope = Manrope({
   variable: "--font-manrope",
@@ -27,6 +28,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="en" className={`${manrope.variable} ${fraunces.variable} h-full`}>
       <body className="min-h-full">
         <SmoothScroll />
+        <Starfield />
         {children}
         <div aria-hidden="true" className="grain" />
       </body>

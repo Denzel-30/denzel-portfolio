@@ -70,6 +70,15 @@ export function LensHero({ base, magnified }: Props) {
       kick();
     }
 
+    // Scroll-out progress for the vanish effect (0 at top, 1 once scrolled past).
+    function onScroll() {
+      const r = el!.getBoundingClientRect();
+      const v = Math.min(1, Math.max(0, -r.top / (r.height * 0.7)));
+      el!.style.setProperty("--vanish", v.toFixed(3));
+      if (v > 0.02 && s.tr > 0) { s.tr = 0; kick(); }
+    }
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
     el.addEventListener("pointerenter", onEnter);
     el.addEventListener("pointermove", onMove, { passive: true });
     el.addEventListener("pointerleave", onLeave);
@@ -78,6 +87,7 @@ export function LensHero({ base, magnified }: Props) {
     window.addEventListener("pointercancel", onLeave, { passive: true });
     return () => {
       cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", onScroll);
       el.removeEventListener("pointerenter", onEnter);
       el.removeEventListener("pointermove", onMove);
       el.removeEventListener("pointerleave", onLeave);

@@ -1,5 +1,6 @@
 import { ArrowUpRight } from "../Icons";
 import { MagneticButton } from "../MagneticButton";
+import { BustDissolve } from "./BustDissolve";
 
 /** Wraps each word so it can rise out of a mask, staggered by index. */
 function Words({ text, start }: { text: string; start: number }) {
@@ -55,16 +56,17 @@ export function HeroContent({ lens = false }: { lens?: boolean }) {
             height={4864}
             fetchPriority={lens ? "low" : "high"}
             decoding="async"
-            className="hero-bust bust-mask absolute top-[4%] left-1/2 h-[88%] w-auto max-w-none -translate-x-1/2 object-contain opacity-40 lg:top-0 lg:left-auto lg:right-[2%] lg:h-full lg:translate-x-0 lg:opacity-95"
+            className="hero-bust bust-mask absolute top-[4%] left-1/2 h-[88%] w-auto max-w-none -translate-x-1/2 object-contain [--base:0.4] opacity-[calc(var(--base)*var(--fade,1))] lg:top-0 lg:left-auto lg:right-[2%] lg:h-full lg:translate-x-0 lg:[--base:0.95]"
           />
         </picture>
+        {!lens && <BustDissolve src="/images/hero/bust-960.jpg" />}
         {/* Keeps the headline readable over the bust. */}
         <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_55%,var(--bg)_98%)]" />
         <div className="absolute inset-0 bg-[radial-gradient(90%_60%_at_20%_60%,var(--bg)_0%,transparent_75%)] opacity-80 lg:bg-[linear-gradient(90deg,var(--bg)_30%,transparent_60%)] lg:opacity-100" />
       </div>
 
       <div className="mx-auto flex w-full max-w-page flex-1 items-center px-6 pt-28 pb-10 md:px-12 lg:pt-32">
-        <div className="relative max-w-[720px]">
+        <div className="hero-vanish relative max-w-[720px]">
           <p
             className="hero-fade inline-flex items-center gap-2.5 text-eyebrow font-semibold tracking-[0.06em] text-text-muted uppercase"
             style={{ animationDelay: "0ms" }}
@@ -125,6 +127,7 @@ export function HeroContent({ lens = false }: { lens?: boolean }) {
       </div>
 
       {/* Bottom meta row */}
+      <div className="hero-vanish">
       <div className="hero-fade mx-auto w-full max-w-page px-6 pb-6 md:px-12" style={{ animationDelay: "800ms" }}>
         <div className="flex items-center justify-between gap-6 border-t border-line pt-5 text-body-sm text-text-subtle">
           <p className="m-0">
@@ -147,6 +150,7 @@ export function HeroContent({ lens = false }: { lens?: boolean }) {
             </a>
           )}
         </div>
+      </div>
       </div>
     </div>
   );
