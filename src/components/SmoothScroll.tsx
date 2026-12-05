@@ -28,6 +28,17 @@ export function SmoothScroll() {
     window.__lenis = lenis;
     lenis.on("scroll", ScrollTrigger.update);
 
+    // Settling is for mouse and trackpad. On touch screens the browser's own
+    // momentum scrolling is left alone: correcting it mid-flick feels jumpy.
+    const touchOnly = window.matchMedia("(hover: none) and (pointer: coarse)").matches;
+    let lastTouch = 0;
+    let lastWheel = 0;
+    const onTouch = () => { lastTouch = performance.now(); };
+    const onWheel = () => { lastWheel = performance.now(); settling = false; };
+    window.addEventListener("touchstart", onTouch, { passive: true });
+    window.addEventListener("touchmove", onTouch, { passive: true });
+    window.addEventListener("wheel", onWheel, { passive: true });
+
     let idle = 0;
     let settling = false;
     let dir = 1;
@@ -46,7 +57,11 @@ export function SmoothScroll() {
     }
 
     function settle() {
-      if (lenis.isStopped || settling) return;
+      if (lenis.isStopped || settling || touchOnly) return;
+      const now = performance.now();
+      if (now - lastTouch < 2000) return; // a finger is (or just was) driving the scroll
+      // Trackpads keep sending small momentum events: wait until they stop.
+      if (now - lastWheel < 250) { idle = window.setTimeout(() => { idle = 0; settle(); }, 120); return; }
       const y = window.scrollY;
       const vh = window.innerHeight;
       const pts = points().sort((a, b) => a - b);
@@ -94,6 +109,9 @@ export function SmoothScroll() {
     return () => {
       cancelAnimationFrame(id);
       window.clearTimeout(idle);
+      window.removeEventListener("touchstart", onTouch);
+      window.removeEventListener("touchmove", onTouch);
+      window.removeEventListener("wheel", onWheel);
       lenis.destroy();
       window.__lenis = undefined;
     };

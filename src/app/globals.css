@@ -118,7 +118,15 @@
 }
 /* Spacing uses Tailwind's 4px base, so p-6 = 24px = space-6, p-32 = 128px = space-32. */
 
+/* Dark behind everything (also iOS rubber-band and overscroll areas), and
+   nothing can push the page sideways on phones. */
+html {
+  background: var(--bg);
+  overflow-x: clip;
+}
+
 body {
+  overflow-x: clip;
   background: var(--bg);
   color: var(--text);
   font-family: var(--font-sans);

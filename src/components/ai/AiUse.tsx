@@ -52,7 +52,7 @@ export function AiUse() {
   const Scene = SCENES[u.id];
 
   return (
-    <section ref={root} id="ai" aria-labelledby="ai-title" className="relative py-28 md:py-40">
+    <section ref={root} id="ai" aria-labelledby="ai-title" className="relative overflow-x-clip py-28 md:py-40">
       <div className="mx-auto max-w-page px-6 md:px-12">
         <Reveal>
           <p className="m-0 mb-3 text-eyebrow font-semibold tracking-[0.06em] text-text-muted uppercase">How I use AI</p>
