@@ -2,6 +2,7 @@
 
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
+import { registerSnap } from "@/lib/snap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useRef, useState } from "react";
 import { projects, type Project } from "@/content/projects";
@@ -53,6 +54,15 @@ export function Work() {
           },
         });
 
+        // The page settles on the intro or with a card centred (see SmoothScroll).
+        const unSnap = registerSnap("work", () => {
+          const t = slide.scrollTrigger;
+          if (!t) return [];
+          const d = Math.max(1, distance());
+          const items = gsap.utils.toArray<HTMLElement>("[data-work-item]");
+          return [t.start, t.end, ...items.map((it) => t.start + gsap.utils.clamp(0, d, it.offsetLeft + it.offsetWidth / 2 - window.innerWidth / 2))];
+        });
+
         // Each card eases in from a slight tilt and depth as it enters from the right,
         // and its big number drifts for parallax.
         gsap.utils.toArray<HTMLElement>("[data-work-item]").forEach((item) => {
@@ -71,6 +81,7 @@ export function Work() {
           scaleX: 1, ease: "none",
           scrollTrigger: { trigger: "[data-work-pin]", start: "top top", end: () => `+=${distance()}`, scrub: true, invalidateOnRefresh: true },
         });
+        return () => unSnap();
       });
 
       // Phones: glow follows the vertical scroll the same way.

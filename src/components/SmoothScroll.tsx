@@ -3,18 +3,88 @@
 import { useEffect } from "react";
 import Lenis from "lenis";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { snapPoints } from "@/lib/snap";
 
 declare global {
   interface Window { __lenis?: Lenis }
 }
 
-/** Buttery smooth wheel scrolling. Off when the visitor prefers reduced motion. */
+/** How close (as a share of the viewport height) a section edge must be to pull you onto it. */
+const PULL = 0.3;
+/** How long the page must be still before settling. */
+const IDLE_MS = 90;
+
+/**
+ * Buttery smooth wheel scrolling, plus gentle section settling: when you stop
+ * scrolling near the start of a section, the page glides onto it, so you
+ * never rest halfway between two sections. Pinned sequences (Works, How I
+ * design) register their steps, so they always rest on a whole step. Inside a tall section you can
+ * rest anywhere. Off when the visitor prefers reduced motion.
+ */
 export function SmoothScroll() {
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const lenis = new Lenis({ lerp: 0.09, smoothWheel: true, anchors: true });
     window.__lenis = lenis;
     lenis.on("scroll", ScrollTrigger.update);
+
+    let idle = 0;
+    let settling = false;
+    let dir = 1;
+
+    function points() {
+      const y0 = window.scrollY;
+      const pts = new Set<number>([0]);
+      document.querySelectorAll<HTMLElement>("main section[id]").forEach((s) => {
+        pts.add(Math.round(s.getBoundingClientRect().top + y0));
+      });
+      for (const t of ScrollTrigger.getAll()) {
+        if (t.vars.pin) { pts.add(Math.round(t.start)); pts.add(Math.round(t.end)); }
+      }
+      for (const p of snapPoints()) pts.add(Math.round(p));
+      return [...pts].filter((p) => p <= lenis.limit + 1);
+    }
+
+    function settle() {
+      if (lenis.isStopped || settling) return;
+      const y = window.scrollY;
+      const vh = window.innerHeight;
+      const pts = points().sort((a, b) => a - b);
+      const below = pts.filter((p) => p <= y + 1);
+      const a = below.length ? below[below.length - 1] : 0;
+      const b = pts.find((p) => p > y + 1);
+      let best: number | null = null;
+      if (b !== undefined && Math.abs(y - a) > 1 && b - a <= vh * 1.2) {
+        // Straddling two section edges about a screen apart: always settle,
+        // moving on in the direction you were scrolling.
+        const gap = b - a;
+        best = dir > 0 ? (y - a > gap * 0.12 ? b : a) : (b - y > gap * 0.12 ? a : b);
+      } else {
+        // Inside a tall section: only settle when you stop close to an edge.
+        for (const p of pts) {
+          const d = Math.abs(p - y);
+          if (d > 2 && d < vh * PULL && (best === null || d < Math.abs(best - y))) best = p;
+        }
+      }
+      if (best === null || Math.abs(best - y) <= 2) return;
+      settling = true;
+      lenis.scrollTo(best, {
+        duration: 0.9,
+        easing: (t) => 1 - Math.pow(1 - t, 4),
+        onComplete: () => { settling = false; },
+      });
+      // Safety: never stay locked if the glide is interrupted.
+      window.setTimeout(() => { settling = false; }, 1200);
+    }
+
+    lenis.on("scroll", () => {
+      if (!settling && lenis.direction) dir = lenis.direction;
+      if (settling) return;
+      // Settle as soon as the glide has almost stopped, without waiting for its long tail.
+      if (Math.abs(lenis.velocity) >= 1.5) { window.clearTimeout(idle); idle = 0; return; }
+      if (!idle) idle = window.setTimeout(() => { idle = 0; settle(); }, IDLE_MS);
+    });
+
     let id = 0;
     const raf = (t: number) => {
       lenis.raf(t);
@@ -23,6 +93,7 @@ export function SmoothScroll() {
     id = requestAnimationFrame(raf);
     return () => {
       cancelAnimationFrame(id);
+      window.clearTimeout(idle);
       lenis.destroy();
       window.__lenis = undefined;
     };

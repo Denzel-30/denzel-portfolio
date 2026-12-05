@@ -2,6 +2,7 @@
 
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
+import { registerSnap } from "@/lib/snap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useRef, useState } from "react";
 import { steps } from "@/content/process";
@@ -94,13 +95,17 @@ export function Process() {
             end: () => `+=${window.innerHeight * (n - 1) * 0.9}`,
             pin: true,
             scrub: 0.8,
-            snap: { snapTo: 1 / (n - 1), duration: { min: 0.2, max: 0.6 }, ease: "power2.inOut", delay: 0.05 },
             invalidateOnRefresh: true,
             onUpdate: (self) => setActive(Math.round(self.progress * (n - 1))),
             onRefresh: () => { size(); render(); },
           },
         });
         st.current = tl.scrollTrigger ?? null;
+        // The page settles on whole steps (see SmoothScroll).
+        const unSnap = registerSnap("process", () => {
+          const t = st.current;
+          return t ? steps.map((_, i) => t.start + ((t.end - t.start) * i) / (n - 1)) : [];
+        });
         const timeline = tl;
 
         for (let i = 1; i < n; i++) {
@@ -120,7 +125,7 @@ export function Process() {
         });
         render();
 
-        return () => { st.current = null; out.kill(); };
+        return () => { st.current = null; out.kill(); unSnap(); };
       });
       return () => mm.revert();
     },
