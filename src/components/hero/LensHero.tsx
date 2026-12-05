@@ -5,6 +5,8 @@ import { useEffect, useRef } from "react";
 type Props = { base: React.ReactNode; magnified: React.ReactNode };
 
 const ZOOM = 1.45;
+// The lens hides once the hero has scrolled this far away (0..1).
+const LIMIT = 0.25;
 
 /**
  * The ember lens: wherever the pointer is in the hero, a circle shows a
@@ -54,11 +56,26 @@ export function LensHero({ base, magnified }: Props) {
       kick();
     }
     let vanish = 0;
+    // Last known mouse position, so the lens can come back when you scroll
+    // up to the hero without moving the mouse (wheel scrolling fires no pointer events).
+    let mouse: { x: number; y: number } | null = null;
+    function trackMouse(e: PointerEvent) {
+      if (e.pointerType === "mouse") mouse = { x: e.clientX, y: e.clientY };
+    }
+    function wake() {
+      if (!mouse || s.tr > 0 || vanish > LIMIT) return;
+      const rect = el!.getBoundingClientRect();
+      if (mouse.x < rect.left || mouse.x > rect.right || mouse.y < rect.top || mouse.y > rect.bottom) return;
+      s.tx = s.x = mouse.x - rect.left;
+      s.ty = s.y = mouse.y - rect.top;
+      s.tr = radius();
+      kick();
+    }
     function onMove(e: PointerEvent) {
       if (e.pointerType !== "mouse" && s.tr === 0) return;
       // Mouse: the lens is on whenever the cursor is over the hero (also when
       // the page loaded under the cursor, or after scrolling back up).
-      if (e.pointerType === "mouse" && s.tr === 0 && vanish <= 0.02) {
+      if (e.pointerType === "mouse" && s.tr === 0 && vanish <= LIMIT) {
         place(e, true);
         s.tr = radius();
       } else {
@@ -85,10 +102,12 @@ export function LensHero({ base, magnified }: Props) {
       const v = Math.min(1, Math.max(0, -r.top / (r.height * 0.7)));
       vanish = v;
       el!.style.setProperty("--vanish", v.toFixed(3));
-      if (v > 0.02 && s.tr > 0) { s.tr = 0; kick(); }
+      if (v > LIMIT && s.tr > 0) { s.tr = 0; kick(); }
+      else wake();
     }
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("pointermove", trackMouse, { passive: true });
     el.addEventListener("pointerenter", onEnter);
     el.addEventListener("pointermove", onMove, { passive: true });
     el.addEventListener("pointerleave", onLeave);
@@ -98,6 +117,7 @@ export function LensHero({ base, magnified }: Props) {
     return () => {
       cancelAnimationFrame(raf);
       window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("pointermove", trackMouse);
       el.removeEventListener("pointerenter", onEnter);
       el.removeEventListener("pointermove", onMove);
       el.removeEventListener("pointerleave", onLeave);
