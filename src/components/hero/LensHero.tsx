@@ -9,7 +9,7 @@ const ZOOM = 1.45;
 /**
  * The ember lens: wherever the pointer is in the hero, a circle shows a
  * magnified, ember-tinted copy of the hero underneath it.
- * Mouse: follows the cursor. Touch: shows while a finger is down.
+ * Mouse: on while hovering, following the cursor. Touch: shows while a finger is down.
  * Reduced motion: no lens.
  */
 export function LensHero({ base, magnified }: Props) {
@@ -53,20 +53,29 @@ export function LensHero({ base, magnified }: Props) {
       s.tr = radius();
       kick();
     }
+    let vanish = 0;
     function onMove(e: PointerEvent) {
       if (e.pointerType !== "mouse" && s.tr === 0) return;
-      place(e, false);
+      // Mouse: the lens is on whenever the cursor is over the hero (also when
+      // the page loaded under the cursor, or after scrolling back up).
+      if (e.pointerType === "mouse" && s.tr === 0 && vanish <= 0.02) {
+        place(e, true);
+        s.tr = radius();
+      } else {
+        place(e, false);
+      }
       kick();
     }
     function onLeave() { s.tr = 0; kick(); }
     function onDown(e: PointerEvent) {
-      if (e.pointerType === "mouse") { s.tr = radius() * 1.15; kick(); return; }
+      if (e.pointerType === "mouse") return;
       place(e, true);
       s.tr = radius();
       kick();
     }
     function onUp(e: PointerEvent) {
-      s.tr = e.pointerType === "mouse" ? radius() : 0;
+      if (e.pointerType === "mouse") return;
+      s.tr = 0;
       kick();
     }
 
@@ -74,6 +83,7 @@ export function LensHero({ base, magnified }: Props) {
     function onScroll() {
       const r = el!.getBoundingClientRect();
       const v = Math.min(1, Math.max(0, -r.top / (r.height * 0.7)));
+      vanish = v;
       el!.style.setProperty("--vanish", v.toFixed(3));
       if (v > 0.02 && s.tr > 0) { s.tr = 0; kick(); }
     }
