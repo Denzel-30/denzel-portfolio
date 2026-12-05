@@ -22,6 +22,8 @@ export function CasePanel({ project, onClose, returnFocus }: Props) {
 
   useGSAP(
     () => {
+      // Nothing is rendered while closed, so there is nothing to animate yet.
+      if (!project || !root.current || !panel.current) { tl.current = null; return; }
       const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       tl.current = gsap
         .timeline({ paused: true })
