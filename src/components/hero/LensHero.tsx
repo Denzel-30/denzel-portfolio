@@ -50,7 +50,7 @@ export function LensHero({ base, magnified }: Props) {
     }
 
     function onEnter(e: PointerEvent) {
-      if (e.pointerType !== "mouse") return;
+      if (e.pointerType !== "mouse" || overControl(e.target)) return;
       place(e, s.r < 1);
       s.tr = radius();
       kick();
@@ -66,12 +66,19 @@ export function LensHero({ base, magnified }: Props) {
       if (!mouse || s.tr > 0 || vanish > LIMIT) return;
       const rect = el!.getBoundingClientRect();
       if (mouse.x < rect.left || mouse.x > rect.right || mouse.y < rect.top || mouse.y > rect.bottom) return;
+      if (overControl(document.elementFromPoint(mouse.x, mouse.y))) return;
       s.tx = s.x = mouse.x - rect.left;
       s.ty = s.y = mouse.y - rect.top;
       s.tr = radius();
       kick();
     }
+    // No lens over buttons and links: they should read as plain, clickable controls.
+    const overControl = (t: EventTarget | null) => t instanceof Element && !!t.closest("a, button, [data-no-lens]");
     function onMove(e: PointerEvent) {
+      if (e.pointerType === "mouse" && overControl(e.target)) {
+        if (s.tr > 0) { place(e, false); s.tr = 0; kick(); }
+        return;
+      }
       if (e.pointerType !== "mouse" && s.tr === 0) return;
       // Mouse: the lens is on whenever the cursor is over the hero (also when
       // the page loaded under the cursor, or after scrolling back up).
