@@ -21,6 +21,9 @@ const IDLE_MS = 90;
  * design) register their steps, so they always rest on a whole step. Inside a tall section you can
  * rest anywhere. Off when the visitor prefers reduced motion.
  */
+/** Height kept clear for the floating nav when settling. */
+const NAV = 88;
+
 export function SmoothScroll() {
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -46,8 +49,23 @@ export function SmoothScroll() {
     function points() {
       const y0 = window.scrollY;
       const pts = new Set<number>([0]);
+      const vh = window.innerHeight;
       document.querySelectorAll<HTMLElement>("main section[id]").forEach((s) => {
-        pts.add(Math.round(s.getBoundingClientRect().top + y0));
+        const r = s.getBoundingClientRect();
+        const top = r.top + y0;
+        // Pinned sections rest on their top edge (their pin points do the rest).
+        if (s.parentElement?.classList.contains("pin-spacer") || s.querySelector(".pin-spacer")) {
+          pts.add(Math.round(top));
+          return;
+        }
+        // Others rest with their content centred in the space below the nav,
+        // ignoring the section's padding, or just under the nav when it is taller.
+        const cs = getComputedStyle(s);
+        const cTop = top + parseFloat(cs.paddingTop);
+        const cH = r.height - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+        const room = vh - NAV;
+        const at = cH <= room - 32 ? cTop - NAV - (room - cH) / 2 : cTop - NAV - 16;
+        pts.add(Math.round(Math.min(Math.max(at, 0), lenis.limit)));
       });
       for (const t of ScrollTrigger.getAll()) {
         if (t.vars.pin) { pts.add(Math.round(t.start)); pts.add(Math.round(t.end)); }
