@@ -12,6 +12,6 @@ export const roles = [
 export const links = {
   email: "mailto:denzelescoto30@gmail.com",
   linkedin: "https://www.linkedin.com/in/denzelescoto",
-  cv: "#", // [CV link]
+  cv: "/Denzel-Escoto-CV.pdf",
   call: "#", // [Cal.com link]
 };
