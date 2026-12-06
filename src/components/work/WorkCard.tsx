@@ -20,13 +20,24 @@ export function WorkCard({ project, onOpen }: Props) {
       </span>
       <span className="block text-caption font-medium text-text-subtle">{project.kind}</span>
 
-      {/* Image placeholder until real shots arrive. */}
+      {/* Cover image, or a placeholder until real shots arrive. */}
       <span className="mt-5 block aspect-[16/10] overflow-hidden rounded-md bg-surface-raised lg:aspect-auto lg:min-h-0 lg:flex-1">
-        <span className="grid size-full place-items-center bg-[radial-gradient(circle,rgba(255,255,255,0.07)_1px,transparent_1.5px)] bg-[length:14px_14px] transition-transform duration-[1200ms] ease-out-expo group-hover:scale-[1.05]">
-          <span className="rounded-pill border border-line bg-bg/70 px-3 py-1 text-caption font-medium text-text-subtle">
-            {project.title} image
+        {project.cover ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={project.cover.src}
+            alt={project.cover.alt}
+            loading="lazy"
+            decoding="async"
+            className="size-full object-cover transition-transform duration-[1200ms] ease-out-expo group-hover:scale-[1.05]"
+          />
+        ) : (
+          <span className="grid size-full place-items-center bg-[radial-gradient(circle,rgba(255,255,255,0.07)_1px,transparent_1.5px)] bg-[length:14px_14px] transition-transform duration-[1200ms] ease-out-expo group-hover:scale-[1.05]">
+            <span className="rounded-pill border border-line bg-bg/70 px-3 py-1 text-caption font-medium text-text-subtle">
+              {project.title} image
+            </span>
           </span>
-        </span>
+        )}
       </span>
 
       <span className="mt-auto block pt-6">

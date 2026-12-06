@@ -13,8 +13,10 @@ export type Project = {
   problem: string;
   role: string;
   outcome: string;
-  /** Full case study, shown in the side panel. */
-  caseStudy: { heading: string; body: string }[];
+  /** Card and panel cover. Falls back to a placeholder when absent. */
+  cover?: { src: string; alt: string };
+  /** Full case study, shown in the side panel. A section can carry one figure. */
+  caseStudy: { heading: string; body: string; figure?: { src: string; alt: string; caption: string } }[];
   /** Live artefacts for this project: a design canvas, a design system, a prototype. */
   links?: { label: string; href: string }[];
 };
@@ -64,6 +66,10 @@ export const projects: Project[] = [
     tagline: "A travel checkout that tells you the whole price before it asks you for anything.",
     tags: ["Travel", "Mobile web", "Concept"],
     concept: true,
+    cover: {
+      src: "/images/work/wayfare/cover.png",
+      alt: "Three phone screens of the Wayfare checkout: who is travelling with the all-in total at the top, how you pay with the same total unchanged, and the booked confirmation.",
+    },
     year: "2026",
     problem: "Travel is the worst-converting checkout category in e-commerce, and the causes are documented rather than mysterious.",
     role: "Self-initiated. Research, concept, design system, screens.",
@@ -93,11 +99,21 @@ export const projects: Project[] = [
         heading: "Process",
         body:
           "I started from published usability research and consumer surveys, numbering every figure so each claim later in the project could be traced back, and excluding two weakly sourced numbers from the argument entirely. Then the before: a reconstruction, not a copy of any real product, with every element annotated to its source and a published recipe table of pattern, source and rendering beside it. Then three low-fi concepts differing on where price honesty gets enforced \u2014 at the bill, at the flow, or upstream at search. Then a locked style spec, and only then screens.",
+        figure: {
+          src: "/images/work/wayfare/concepts.png",
+          alt: "Low-fidelity wireframes of three concepts: A total-first, B price-locked steps, C all-in results, each with its trade-off and dead end written beneath.",
+          caption: "Low-fi, structure only. Three concepts that enforce price honesty in different places, so each fails differently.",
+        },
       },
       {
         heading: "Key decisions",
         body:
           "First: the all-in total is the largest figure on every screen it appears on, and if a layout cannot hold that, the layout changes rather than the rule. Second: no urgency devices anywhere \u2014 no countdown, no scarcity count, no red price \u2014 because those are the patterns the product exists to refuse. Third: any amount Wayfare does not collect gets its own colour and a label naming who takes it and when, listed at step one or not existing at all. Fourth, and the one that cost me something: I chose the stepped flow over a bill-first screen as a design judgement, not a finding. Nothing I found establishes that a bill-first checkout would fail.",
+        figure: {
+          src: "/images/work/wayfare/before-after.png",
+          alt: "Left: a reconstructed single-page checkout with a nightly rate, an account form and long field list. Right: the redesigned first step with the all-in total and five fields.",
+          caption: "The before is a reconstruction of documented industry patterns, not a real company\u2019s screen. The after is the first of three steps.",
+        },
       },
       {
         heading: "Iterations",
