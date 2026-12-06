@@ -130,6 +130,25 @@ export function CasePanel({ project, onClose, returnFocus }: Props) {
             ))}
           </dl>
 
+          {project.links?.length ? (
+            <div data-panel-item className="mt-8 flex flex-wrap gap-3">
+              {project.links.map((l) => (
+                <a
+                  key={l.href}
+                  href={l.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex min-h-tap items-center gap-2 rounded-pill border border-line px-4 text-label font-semibold text-text transition-colors duration-500 ease-out-expo hover:bg-surface-raised hover:text-accent-text"
+                >
+                  {l.label}
+                  <svg aria-hidden="true" viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round">
+                    <path d="M7 17 17 7M9 7h8v8" />
+                  </svg>
+                </a>
+              ))}
+            </div>
+          ) : null}
+
           {project.caseStudy.map((s) => (
             <section key={s.heading} data-panel-item className="mt-12">
               <h3 className="m-0 text-h4 font-medium">{s.heading}</h3>
