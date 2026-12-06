@@ -102,7 +102,7 @@ export function About() {
             ))}
           </ol>
           <Reveal>
-            <a href={links.cv} className="group mt-6 inline-flex items-center gap-2 text-body font-medium text-text no-underline">
+            <a href={links.cv} {...(links.cv !== "#" ? { target: "_blank", rel: "noopener noreferrer" } : {})} className="group mt-6 inline-flex items-center gap-2 text-body font-medium text-text no-underline">
               <span className="bg-[linear-gradient(currentColor,currentColor)] bg-[length:0%_1px] bg-left-bottom bg-no-repeat pb-0.5 transition-[background-size] duration-500 ease-out-expo group-hover:bg-[length:100%_1px]">View full CV</span>
               <ArrowUpRight className="size-4 transition-transform duration-500 ease-out-expo group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </a>

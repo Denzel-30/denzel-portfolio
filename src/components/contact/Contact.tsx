@@ -91,7 +91,7 @@ export function Contact() {
         <div data-contact-rest className="mt-14 flex flex-col gap-10 md:mt-20">
           <a href={links.email} className="contact-email group relative inline-flex w-fit items-center gap-4 text-[26px] font-medium tracking-[-0.02em] text-text no-underline md:text-[44px]">
             <span className="relative">
-              {links.emailLabel}
+              Email me
               <span aria-hidden="true" className="absolute -bottom-2 left-0 h-[2px] w-full origin-right scale-x-0 bg-[linear-gradient(90deg,#ff6a1a,#ff3d7f)] transition-transform duration-700 ease-out-expo group-hover:origin-left group-hover:scale-x-100" />
             </span>
             <span className="grid size-12 place-items-center rounded-full border border-line-strong transition-[background,border-color,rotate] duration-500 ease-out-expo group-hover:rotate-45 group-hover:border-transparent group-hover:bg-ember-orange group-hover:text-on-ember md:size-16">
@@ -101,8 +101,8 @@ export function Contact() {
 
           <div className="flex flex-wrap items-center gap-3">
             <MagneticButton href={links.call}>Book a call</MagneticButton>
-            <MagneticButton href={links.linkedin} variant="ghost">LinkedIn</MagneticButton>
-            <MagneticButton href={links.cv} variant="ghost">CV</MagneticButton>
+            <MagneticButton href={links.linkedin} variant="ghost" external>LinkedIn</MagneticButton>
+            <MagneticButton href={links.cv} variant="ghost" external={links.cv !== "#"}>CV</MagneticButton>
           </div>
         </div>
       </div>

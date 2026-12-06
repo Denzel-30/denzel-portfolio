@@ -10,9 +10,8 @@ export const roles = [
 ];
 
 export const links = {
-  email: "mailto:[your-email]",
-  emailLabel: "[your email]",
-  linkedin: "#", // [LinkedIn URL]
+  email: "mailto:denzelescoto30@gmail.com",
+  linkedin: "https://www.linkedin.com/in/denzelescoto",
   cv: "#", // [CV link]
   call: "#", // [Cal.com link]
 };
