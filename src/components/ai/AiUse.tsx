@@ -7,21 +7,22 @@ import { Reveal } from "../Reveal";
 import { CallScene, EdgesScene, NotesScene } from "./Scenes";
 
 const SCENES = { notes: NotesScene, edges: EdgesScene, call: CallScene };
-const DWELL = 7000;
+// Each scene finishes animating in ~3s, then holds ~2.5s before the next one.
+const DWELL = 5500;
 
 /**
  * "How I use AI": a glass console with three tabs. Tabs advance on their own
- * (with a progress line) until you pick one; hover or focus pauses them.
+ * (with a progress line) and loop forever. Picking a tab restarts the timer
+ * from that tab; only keyboard focus pauses them.
  */
 export function AiUse() {
   const [active, setActive] = useState(0);
-  const [auto, setAuto] = useState(true);
   const [paused, setPaused] = useState(false);
   const [inView, setInView] = useState(false);
   const reduce = useReducedMotion();
   const root = useRef<HTMLElement>(null);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
-  const running = auto && !paused && inView && !reduce;
+  const running = !paused && inView && !reduce;
 
   useEffect(() => {
     const io = new IntersectionObserver(([e]) => setInView(e.isIntersecting), { threshold: 0.4 });
@@ -36,7 +37,6 @@ export function AiUse() {
   }, [running, active]);
 
   function pick(i: number, focus = false) {
-    setAuto(false);
     setActive(i);
     if (focus) tabs.current[i]?.focus();
   }
@@ -63,9 +63,7 @@ export function AiUse() {
 
         <div
           className="mt-14 grid gap-8 md:mt-20 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:items-center lg:gap-16"
-          onPointerEnter={() => setPaused(true)}
-          onPointerLeave={() => setPaused(false)}
-          onFocus={() => setPaused(true)}
+          onFocus={(e) => { if (e.target.matches(":focus-visible")) setPaused(true); }}
           onBlur={() => setPaused(false)}
         >
           {/* Tabs */}
