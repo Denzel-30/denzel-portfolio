@@ -116,6 +116,32 @@
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
 }
+/* Big screens: the page grows instead of floating small in the middle. */
+@media (min-width: 1800px) {
+  :root {
+    --container-page: 1400px;
+    --container-measure: 720px;
+    --text-h2: 52px; --text-h2--line-height: 56px;
+    --text-h3: 36px; --text-h3--line-height: 42px;
+    --text-h4: 28px; --text-h4--line-height: 34px;
+    --text-body-lg: 20px; --text-body-lg--line-height: 31px;
+    --text-label: 16px;
+  }
+}
+@media (min-width: 2300px) {
+  :root {
+    --container-page: 1680px;
+    --container-measure: 800px;
+    --text-h2: 64px; --text-h2--line-height: 68px;
+    --text-h3: 42px; --text-h3--line-height: 48px;
+    --text-h4: 32px; --text-h4--line-height: 38px;
+    --text-body-lg: 22px; --text-body-lg--line-height: 34px;
+    --text-body: 18px; --text-body--line-height: 29px;
+    --text-eyebrow: 14px;
+    --text-label: 17px;
+  }
+}
+
 /* Spacing uses Tailwind's 4px base, so p-6 = 24px = space-6, p-32 = 128px = space-32. */
 
 /* Dark behind everything (also iOS rubber-band and overscroll areas), and
@@ -192,6 +218,14 @@ body {
   opacity: 0.06;
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
   animation: grain 0.8s steps(4) infinite;
+}
+
+/* Off-screen artwork: loops paused (see AnimPause). */
+.anim-off, .anim-off * { animation-play-state: paused !important; }
+
+/* Touch screens: still grain. Repainting a full-screen noise layer every frame costs too much there. */
+@media (pointer: coarse) {
+  .grain { animation: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {

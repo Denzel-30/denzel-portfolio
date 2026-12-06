@@ -31,7 +31,9 @@ function StaticButton({ children, variant }: { children: React.ReactNode; varian
 
 const srcSet = (ext: string) =>
   [640, 960, 1440, 2000].map((w) => `/images/hero/bust-${w}.${ext} ${w}w`).join(", ");
-const sizes = "(min-width: 1024px) 46vw, 100vw";
+// The bust is sized by height (it fills the hero below the nav), so its
+// width follows the viewport height: 3328/4864 ≈ 0.69 of its height.
+const sizes = "(min-width: 1024px) calc((100vh - 96px) * 0.69), 100vw";
 
 /**
  * Everything visible in the hero. Rendered twice: once for real, and once,
@@ -56,7 +58,7 @@ export function HeroContent({ lens = false }: { lens?: boolean }) {
             height={4864}
             fetchPriority={lens ? "low" : "high"}
             decoding="async"
-            className="hero-bust bust-mask absolute top-[4%] left-1/2 h-[88%] w-auto max-w-none -translate-x-1/2 object-contain [--base:0.4] opacity-[calc(var(--base)*var(--fade,1))] lg:top-0 lg:left-auto lg:right-[2%] lg:h-full lg:translate-x-0 lg:[--base:0.95]"
+            className="hero-bust bust-mask absolute top-[4%] left-1/2 h-[88%] w-auto max-w-none -translate-x-1/2 object-contain [--base:0.4] opacity-[calc(var(--base)*var(--fade,1))] lg:top-24 lg:left-auto lg:right-[2%] lg:h-[calc(100%-96px)] lg:translate-x-0 lg:[--base:0.95]"
           />
         </picture>
         {!lens && <BustDissolve src="/images/hero/bust-960.jpg" />}
@@ -66,7 +68,7 @@ export function HeroContent({ lens = false }: { lens?: boolean }) {
       </div>
 
       <div className="mx-auto flex w-full max-w-page flex-1 items-center px-6 pt-28 pb-10 md:px-12 lg:pt-32">
-        <div className="hero-vanish relative max-w-[720px]">
+        <div className="hero-vanish relative max-w-[720px] min-[1800px]:max-w-[880px] min-[2300px]:max-w-[1060px]">
           <p
             className="hero-fade inline-flex items-center gap-2.5 text-eyebrow font-semibold tracking-[0.06em] text-text-muted uppercase"
             style={{ animationDelay: "0ms" }}
@@ -80,7 +82,7 @@ export function HeroContent({ lens = false }: { lens?: boolean }) {
 
           <Heading
             id={lens ? undefined : "hero-title"}
-            className="mt-6 text-[44px] leading-[46px] font-medium tracking-[-0.035em] sm:text-[64px] sm:leading-[64px] lg:text-[80px] lg:leading-[80px] xl:text-[88px] xl:leading-[86px]"
+            className="mt-6 text-[44px] leading-[46px] font-medium tracking-[-0.035em] sm:text-[64px] sm:leading-[64px] lg:text-[80px] lg:leading-[80px] xl:text-[88px] xl:leading-[86px] min-[1800px]:text-[108px] min-[1800px]:leading-[104px] min-[2300px]:text-[132px] min-[2300px]:leading-[126px]"
           >
             <span className="block">
               <Words text="Every project" start={0} />

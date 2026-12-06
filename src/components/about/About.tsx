@@ -24,14 +24,14 @@ export function About() {
       mm.add("(prefers-reduced-motion: no-preference)", () => {
         gsap.fromTo("[data-tl-fill]", { scaleY: 0 }, {
           scaleY: 1, ease: "none",
-          scrollTrigger: { trigger: "[data-tl]", start: "top 65%", end: "bottom 65%", scrub: 0.5 },
+          scrollTrigger: { trigger: "[data-tl]", start: "top 80%", end: "bottom 85%", scrub: 0.5 },
         });
         gsap.utils.toArray<HTMLElement>("[data-role]").forEach((el) => {
-          gsap.fromTo(el, { opacity: 0.15, filter: "blur(6px)", x: 24 }, {
+          gsap.fromTo(el, { opacity: 0.35, filter: "blur(6px)", x: 24 }, {
             opacity: 1, filter: "blur(0px)", x: 0, ease: "power2.out",
-            scrollTrigger: { trigger: el, start: "top 85%", end: "top 62%", scrub: 0.5 },
+            scrollTrigger: { trigger: el, start: "top 98%", end: "top 80%", scrub: 0.5 },
           });
-          ScrollTrigger.create({ trigger: el, start: "top 65%", toggleClass: { targets: el, className: "is-lit" } });
+          ScrollTrigger.create({ trigger: el, start: "top 85%", toggleClass: { targets: el, className: "is-lit" } });
         });
         // Portrait: slow parallax inside its frame.
         gsap.fromTo("[data-portrait]", { yPercent: -6 }, {
@@ -58,7 +58,7 @@ export function About() {
               Designer, <span className="font-serif font-light tracking-[-0.01em] italic">across time zones.</span>
             </h2>
 
-            <div className="about-frame group relative mt-10 aspect-[4/5] max-w-[420px] overflow-hidden rounded-lg border border-line bg-surface">
+            <div className="about-frame group relative mt-10 aspect-[4/5] max-w-[420px] overflow-hidden md:max-lg:float-left md:max-lg:mr-10 md:max-lg:mb-4 md:max-lg:w-[46%] rounded-lg border border-line bg-surface">
               <div data-portrait className="absolute -inset-[8%]">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
@@ -113,7 +113,7 @@ export function About() {
             ))}
           </ol>
           <Reveal>
-            <a href={links.cv} {...(links.cv !== "#" ? { target: "_blank", rel: "noopener noreferrer" } : {})} className="group mt-6 inline-flex items-center gap-2 text-body font-medium text-text no-underline">
+            <a href={links.cv} {...(links.cv !== "#" ? { target: "_blank", rel: "noopener noreferrer" } : {})} className="group mt-6 inline-flex min-h-tap items-center gap-2 text-body font-medium text-text no-underline">
               <span className="bg-[linear-gradient(currentColor,currentColor)] bg-[length:0%_1px] bg-left-bottom bg-no-repeat pb-0.5 transition-[background-size] duration-500 ease-out-expo group-hover:bg-[length:100%_1px]">View full CV</span>
               <ArrowUpRight className="size-4 transition-transform duration-500 ease-out-expo group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </a>

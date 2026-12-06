@@ -100,7 +100,8 @@ export function Contact() {
           </a>
 
           <div className="flex flex-wrap items-center gap-3">
-            <MagneticButton href={links.call}>Book a call</MagneticButton>
+            {/* Shows once the Cal.com link is added in src/content/about.ts. */}
+            {links.call !== "#" && <MagneticButton href={links.call}>Book a call</MagneticButton>}
             <MagneticButton href={links.linkedin} variant="ghost" external>LinkedIn</MagneticButton>
             <MagneticButton href={links.cv} variant="ghost" external={links.cv !== "#"}>CV</MagneticButton>
           </div>
@@ -114,7 +115,7 @@ export function Contact() {
           Manila {time && <span className="tabular-nums">{time}</span>}
         </span>
         <span>© {new Date().getFullYear()} Denzel</span>
-        <a href="#top" className="group inline-flex items-center gap-2 text-text-muted no-underline hover:text-text">
+        <a href="#top" className="group inline-flex min-h-tap items-center gap-2 text-text-muted no-underline hover:text-text">
           Back to top
           <span className="transition-transform duration-500 ease-out-expo group-hover:-translate-y-1">↑</span>
         </a>

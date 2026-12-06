@@ -77,6 +77,7 @@ export function Process() {
             el.style.visibility = o > 0.001 ? "visible" : "hidden";
             el.style.transform = `scale(${s})`;
             el.style.filter = b > 0.05 ? `blur(${b}px)` : "none";
+            el.classList.toggle("anim-off", o <= 0.001);
           });
           ctx.clearRect(0, 0, w, h);
           if (local > 0.001) {
@@ -214,13 +215,16 @@ export function Process() {
         <ol className="m-0 mt-12 flex list-none flex-col gap-16 p-0">
           {steps.map((s, i) => (
             <li key={s.title}>
-              <Reveal>
-                <p className="m-0 bg-[image:var(--gradient-ember)] bg-clip-text font-serif text-[56px] leading-none font-light text-transparent italic">
-                  {String(i + 1).padStart(2, "0")}
-                </p>
-                <h3 className="m-0 mt-3 text-h4 font-medium">{s.title}</h3>
-                <p className="m-0 mt-2 text-body text-text-muted">{s.what}</p>
-                <div className="mt-6 aspect-[4/3]">
+              {/* Wider screens (tablets, phones on their side): text beside the art, so a step fits on screen. */}
+              <Reveal className="md:grid md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] md:items-center md:gap-10">
+                <div>
+                  <p className="m-0 bg-[image:var(--gradient-ember)] bg-clip-text font-serif text-[56px] leading-none font-light text-transparent italic">
+                    {String(i + 1).padStart(2, "0")}
+                  </p>
+                  <h3 className="m-0 mt-3 text-h4 font-medium">{s.title}</h3>
+                  <p className="m-0 mt-2 text-body text-text-muted">{s.what}</p>
+                </div>
+                <div data-anim className="mt-6 aspect-[4/3] md:mt-0 [@media(max-height:500px)]:mx-auto [@media(max-height:500px)]:w-[min(100%,calc(70svh*4/3))]">
                   {(() => { const A = ART[i]; return <A />; })()}
                 </div>
               </Reveal>

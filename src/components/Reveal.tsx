@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useMotionTemplate, useReducedMotion, useScroll, useTransform } from "motion/react";
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 /**
  * Fades, unblurs and rises in as it enters; lifts, blurs and vanishes only once
@@ -11,7 +11,10 @@ import { useRef } from "react";
 export function Reveal({ children, className = "" }: { children: React.ReactNode; className?: string }) {
   const ref = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
-  const { scrollYProgress: enter } = useScroll({ target: ref, offset: ["start end", "start 85%"] });
+  // Blur is costly to repaint every frame on phones: there it only fades and rises.
+  const [lite, setLite] = useState(false);
+  useEffect(() => setLite(window.matchMedia("(pointer: coarse)").matches), []);
+  const { scrollYProgress: enter } = useScroll({ target: ref, offset: ["start end", "start 92%"] });
   const { scrollYProgress: exit } = useScroll({ target: ref, offset: ["end 88px", "end start"] });
   const inOpacity = useTransform(enter, [0.1, 1], [0, 1]);
   const outOpacity = useTransform(exit, [0, 1], [1, 0]);
@@ -23,7 +26,7 @@ export function Reveal({ children, className = "" }: { children: React.ReactNode
   const outY = useTransform(exit, [0, 1], [0, -60]);
   const y = useTransform(() => inY.get() + outY.get());
   return (
-    <motion.div ref={ref} style={reduce ? undefined : { opacity, filter, y }} className={className}>
+    <motion.div ref={ref} style={reduce ? undefined : lite ? { opacity, y } : { opacity, filter, y }} className={className}>
       {children}
     </motion.div>
   );

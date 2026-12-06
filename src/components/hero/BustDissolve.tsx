@@ -28,6 +28,9 @@ export function BustDissolve({ src }: { src: string }) {
     let source: HTMLImageElement | null = null;
     let raf = 0;
     let last = -1;
+    let dirty = true;
+    // Fewer, bigger dots on phones and touch screens: same look, far less work per frame.
+    const coarse = window.matchMedia("(pointer: coarse)").matches;
 
     function layout() {
       // Match the photo's box exactly.
@@ -44,12 +47,16 @@ export function BustDissolve({ src }: { src: string }) {
       canvas!.width = Math.round(w * dpr);
       canvas!.height = Math.round(h * dpr);
       ctx!.setTransform(dpr, 0, 0, dpr, 0, 0);
-      sample();
+      // Sampling the photo is the costly part: wait until the visitor scrolls.
+      dirty = true;
+      last = -1;
+      schedule();
     }
 
     function sample() {
       if (!source || !w) return;
-      const step = w < 400 ? 4 : 5;
+      dirty = false;
+      const step = coarse || w < 600 ? 7 : 5;
       const cols = Math.floor(w / step), rows = Math.floor(h / step);
       const off = document.createElement("canvas");
       off.width = cols; off.height = rows;
@@ -77,8 +84,6 @@ export function BustDissolve({ src }: { src: string }) {
           });
         }
       }
-      last = -1;
-      schedule();
     }
 
     function progress() {
@@ -90,6 +95,7 @@ export function BustDissolve({ src }: { src: string }) {
       raf = 0;
       const p = progress();
       if (Math.abs(p - last) < 0.001) return;
+      if (p > 0 && dirty) sample();
       last = p;
       ctx!.clearRect(0, 0, w, h);
       // The photo fades as the dots take over.
@@ -124,5 +130,5 @@ export function BustDissolve({ src }: { src: string }) {
     };
   }, [src]);
 
-  return <canvas ref={ref} aria-hidden="true" className="bust-mask pointer-events-none absolute [--base:0.4] opacity-(--base) lg:[--base:0.95]" />;
+  return <canvas ref={ref} aria-hidden="true" className="bust-mask pointer-events-none absolute top-0 left-0 size-0 [--base:0.4] opacity-(--base) lg:[--base:0.95]" />;
 }

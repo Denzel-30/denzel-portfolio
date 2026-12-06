@@ -67,7 +67,7 @@ export function AiUse() {
           onBlur={() => setPaused(false)}
         >
           {/* Tabs */}
-          <div role="tablist" aria-label="How I use AI" aria-orientation="vertical" onKeyDown={onKey} className="-mx-6 flex gap-2 overflow-x-auto px-6 lg:mx-0 lg:flex-col lg:gap-1 lg:overflow-visible lg:px-0">
+          <div role="tablist" aria-label="How I use AI" aria-orientation="vertical" onKeyDown={onKey} className="-mx-6 flex snap-x scroll-px-6 gap-2 overflow-x-auto px-6 [mask-image:linear-gradient(90deg,#000_80%,transparent)] [scrollbar-width:none] lg:mx-0 lg:[mask-image:none] lg:flex-col lg:gap-1 lg:overflow-visible lg:px-0">
             {aiUses.map((t, i) => {
               const on = i === active;
               return (
@@ -80,7 +80,7 @@ export function AiUse() {
                   aria-controls="ai-panel"
                   tabIndex={on ? 0 : -1}
                   onClick={() => pick(i)}
-                  className={`group relative shrink-0 cursor-pointer rounded-pill border px-4 py-2.5 text-left transition-colors duration-500 lg:rounded-lg lg:border-transparent lg:px-6 lg:py-6 ${on ? "border-line-strong text-text" : "border-line text-text-subtle hover:text-text-muted"}`}
+                  className={`group relative min-h-tap shrink-0 snap-start cursor-pointer rounded-pill border px-4 py-2.5 text-left transition-colors duration-500 lg:rounded-lg lg:border-transparent lg:px-6 lg:py-6 ${on ? "border-line-strong text-text" : "border-line text-text-subtle hover:text-text-muted"}`}
                 >
                   {on && (
                     <motion.span
@@ -114,14 +114,14 @@ export function AiUse() {
           {/* Console */}
           <div className="ai-console relative rounded-lg p-px">
             <div id="ai-panel" role="tabpanel" aria-labelledby={`ai-tab-${u.id}`} className="relative overflow-hidden rounded-[inherit] bg-[#0e0d11]">
-              <div className="flex items-center justify-between border-b border-line px-5 py-3 font-mono text-[11px] tracking-[0.12em] text-text-subtle uppercase">
+              <div className="flex items-center justify-between border-b border-line px-5 py-3 font-mono text-caption tracking-[0.12em] text-text-subtle uppercase">
                 <span className="flex items-center gap-2">
                   <span className="size-1.5 rounded-full bg-ember-orange shadow-[0_0_10px_#ff6a1a]" />
                   assist / {u.tab}
                 </span>
                 <span className="hidden sm:inline">AI suggests · I decide</span>
               </div>
-              <div className="relative aspect-[16/10]">
+              <div data-anim className="relative aspect-[16/10]">
                 <AnimatePresence mode="popLayout" initial={false}>
                   <motion.div
                     key={u.id}
