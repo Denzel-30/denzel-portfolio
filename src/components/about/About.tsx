@@ -52,13 +52,14 @@ export function About() {
       <div className="mx-auto grid max-w-page gap-16 px-6 md:px-12 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-24">
         {/* Portrait + intro */}
         <div className="lg:sticky lg:top-28 lg:self-start">
-          <Reveal>
-            <p className="m-0 mb-3 text-eyebrow font-semibold tracking-[0.06em] text-text-muted uppercase">About</p>
-            <h2 id="about-title" className="m-0 text-[32px] leading-9 font-medium tracking-[-0.03em] lg:text-h2">
+          {/* Tablets: photo and intro side by side, so the column isn't half empty. */}
+          <Reveal className="md:max-lg:grid md:max-lg:grid-cols-2 md:max-lg:items-end md:max-lg:gap-x-10">
+            <p className="m-0 mb-3 md:max-lg:col-span-2 text-eyebrow font-semibold tracking-[0.06em] text-text-muted uppercase">About</p>
+            <h2 id="about-title" className="m-0 text-[32px] md:max-lg:col-span-2 leading-9 font-medium tracking-[-0.03em] lg:text-h2">
               Designer, <span className="font-serif font-light tracking-[-0.01em] italic">across time zones.</span>
             </h2>
 
-            <div className="about-frame group relative mt-10 aspect-[4/5] max-w-[420px] overflow-hidden md:max-lg:float-left md:max-lg:mr-10 md:max-lg:mb-4 md:max-lg:w-[46%] rounded-lg border border-line bg-surface">
+            <div className="about-frame group relative mt-10 aspect-[4/5] max-w-[420px] overflow-hidden rounded-lg border border-line bg-surface">
               <div data-portrait className="absolute -inset-[8%]">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img

@@ -28,7 +28,7 @@ export function Reveal({ children, className = "" }: { children: React.ReactNode
   const outY = useTransform(exit, [0, 1], [0, -60]);
   const y = useTransform(() => inY.get() + outY.get());
   return (
-    <motion.div ref={ref} style={reduce ? undefined : lite ? { opacity, y } : { opacity, filter, y }} className={className}>
+    <motion.div ref={ref} style={reduce ? undefined : { opacity, y, filter: lite ? "none" : filter }} className={className}>
       {children}
     </motion.div>
   );

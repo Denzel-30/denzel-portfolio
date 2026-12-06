@@ -107,7 +107,9 @@
   --radius-lg: 24px;
   --radius-pill: 999px;
 
-  /* Layout */
+  /* Layout. Extra breakpoints for big screens: 3xl = 1800px, 4xl = 2300px. */
+  --breakpoint-3xl: 112.5rem;
+  --breakpoint-4xl: 143.75rem;
   --container-page: 1180px;
   --container-measure: 640px;
   --spacing-tap: 44px;

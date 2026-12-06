@@ -68,7 +68,7 @@ export function HeroContent({ lens = false }: { lens?: boolean }) {
       </div>
 
       <div className="mx-auto flex w-full max-w-page flex-1 items-center px-6 pt-28 pb-10 md:px-12 lg:pt-32">
-        <div className="hero-vanish relative max-w-[720px] min-[1800px]:max-w-[880px] min-[2300px]:max-w-[1060px]">
+        <div className="hero-vanish relative max-w-[720px] 3xl:max-w-[880px] 4xl:max-w-[1060px]">
           <p
             className="hero-fade inline-flex items-center gap-2.5 text-eyebrow font-semibold tracking-[0.06em] text-text-muted uppercase"
             style={{ animationDelay: "0ms" }}
@@ -82,7 +82,7 @@ export function HeroContent({ lens = false }: { lens?: boolean }) {
 
           <Heading
             id={lens ? undefined : "hero-title"}
-            className="mt-6 text-[44px] leading-[46px] font-medium tracking-[-0.035em] sm:text-[64px] sm:leading-[64px] lg:text-[80px] lg:leading-[80px] xl:text-[88px] xl:leading-[86px] min-[1800px]:text-[108px] min-[1800px]:leading-[104px] min-[2300px]:text-[132px] min-[2300px]:leading-[126px]"
+            className="mt-6 text-[44px] leading-[46px] font-medium tracking-[-0.035em] sm:text-[64px] sm:leading-[64px] lg:text-[80px] lg:leading-[80px] xl:text-[88px] xl:leading-[86px] 3xl:text-[108px] 3xl:leading-[104px] 4xl:text-[132px] 4xl:leading-[126px]"
           >
             <span className="block">
               <Words text="Every project" start={0} />

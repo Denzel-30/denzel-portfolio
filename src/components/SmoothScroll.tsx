@@ -91,7 +91,11 @@ export function SmoothScroll() {
         // Straddling two section edges about a screen apart: always settle,
         // moving on in the direction you were scrolling.
         const gap = b - a;
-        best = dir > 0 ? (y - a > gap * 0.12 ? b : a) : (b - y > gap * 0.12 ? a : b);
+        // Arrived by a nav link or the keyboard (no wheel lately): rest on the
+        // nearest edge, so a link never carries you past the section you picked.
+        const byWheel = now - lastWheel < 1500;
+        if (!byWheel) best = y - a <= b - y ? a : b;
+        else best = dir > 0 ? (y - a > gap * 0.12 ? b : a) : (b - y > gap * 0.12 ? a : b);
       } else {
         // Inside a tall section: only settle when you stop close to an edge.
         for (const p of pts) {
