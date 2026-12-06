@@ -1,7 +1,10 @@
 "use client";
 
 import { motion, useMotionTemplate, useReducedMotion, useScroll, useTransform } from "motion/react";
-import { useEffect, useRef, useState } from "react";
+import { useRef, useSyncExternalStore } from "react";
+
+const coarse = () => window.matchMedia("(pointer: coarse)").matches;
+const noop = () => () => {};
 
 /**
  * Fades, unblurs and rises in as it enters; lifts, blurs and vanishes only once
@@ -12,8 +15,7 @@ export function Reveal({ children, className = "" }: { children: React.ReactNode
   const ref = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
   // Blur is costly to repaint every frame on phones: there it only fades and rises.
-  const [lite, setLite] = useState(false);
-  useEffect(() => setLite(window.matchMedia("(pointer: coarse)").matches), []);
+  const lite = useSyncExternalStore(noop, coarse, () => false);
   const { scrollYProgress: enter } = useScroll({ target: ref, offset: ["start end", "start 92%"] });
   const { scrollYProgress: exit } = useScroll({ target: ref, offset: ["end 88px", "end start"] });
   const inOpacity = useTransform(enter, [0.1, 1], [0, 1]);
