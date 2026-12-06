@@ -59,10 +59,21 @@ export function About() {
             </h2>
 
             <div className="about-frame group relative mt-10 aspect-[4/5] max-w-[420px] overflow-hidden rounded-lg border border-line bg-surface">
-              <div data-portrait className="absolute -inset-[8%] grid place-items-center bg-[radial-gradient(circle,rgba(255,255,255,0.07)_1px,transparent_1.5px)] bg-[length:14px_14px]">
-                <span className="rounded-pill border border-line bg-bg/70 px-3 py-1 text-caption font-medium text-text-subtle">[Your photo]</span>
+              <div data-portrait className="absolute -inset-[8%]">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/images/about/denzel-640.webp"
+                  srcSet="/images/about/denzel-640.webp 640w, /images/about/denzel-1080.webp 1080w"
+                  sizes="(min-width: 1024px) 460px, 90vw"
+                  alt="Portrait of Denzel Escoto in a black blazer and white tee"
+                  width={1080}
+                  height={1350}
+                  loading="lazy"
+                  decoding="async"
+                  className="about-photo size-full object-cover object-[50%_30%]"
+                />
               </div>
-              <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-[linear-gradient(to_top,rgba(255,106,26,0.18),transparent)]" />
+              <span aria-hidden="true" className="about-blend pointer-events-none absolute inset-0" />
               <span aria-hidden="true" className="about-sheen pointer-events-none absolute inset-0" />
               <span className="absolute bottom-4 left-4 flex items-center gap-2 rounded-pill border border-line bg-bg/70 px-3 py-1.5 text-caption font-medium text-text-muted backdrop-blur-md">
                 <span className="relative flex size-2">
