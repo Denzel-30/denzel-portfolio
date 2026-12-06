@@ -17,8 +17,18 @@ export type Project = {
   cover?: { src: string; alt: string };
   /** Full case study, shown in the side panel. A section can carry one figure. */
   caseStudy: { heading: string; body: string; figure?: { src: string; alt: string; caption: string } }[];
+  /** Rows of screens shown side by side in the panel, each scrolling sideways. */
+  compare?: { intro: string; rows: ScreenRow[] };
   /** Live artefacts for this project: a design canvas, a design system, a prototype. */
   links?: { label: string; href: string }[];
+};
+
+export type ScreenRow = {
+  label: string;
+  tag: string;
+  note: string;
+  tone: "before" | "after";
+  screens: { src: string; alt: string; caption: string }[];
 };
 
 const caseStudy = () => [
@@ -109,11 +119,6 @@ export const projects: Project[] = [
         heading: "Key decisions",
         body:
           "First: the all-in total is the largest figure on every screen it appears on, and if a layout cannot hold that, the layout changes rather than the rule. Second: no urgency devices anywhere \u2014 no countdown, no scarcity count, no red price \u2014 because those are the patterns the product exists to refuse. Third: any amount Wayfare does not collect gets its own colour and a label naming who takes it and when, listed at step one or not existing at all. Fourth, and the one that cost me something: I chose the stepped flow over a bill-first screen as a design judgement, not a finding. Nothing I found establishes that a bill-first checkout would fail.",
-        figure: {
-          src: "/images/work/wayfare/before-after.png",
-          alt: "Left: a reconstructed single-page checkout with a nightly rate, an account form and long field list. Right: the redesigned first step with the all-in total and five fields.",
-          caption: "The before is a reconstruction of documented industry patterns, not a real company\u2019s screen. The after is the first of three steps.",
-        },
       },
       {
         heading: "Iterations",
@@ -136,6 +141,33 @@ export const projects: Project[] = [
           "AI ran the research, drafted to my brief, and \u2014 most usefully \u2014 argued with me. Review passes caught me claiming exceptions \u201ccost teams days\u201d with no source, presenting an unresearched persona as fact, and stating that a fee lawsuit was ongoing when it had been settled. Every design judgement is mine: rejecting the generated palette twice, choosing the stepped flow over bill-first, setting the total-is-largest rule, and deciding which of my own screens to throw away. The contrast script is the clearest division of labour \u2014 it told me four pairs failed; I decided what to do about each.",
       },
     ],
+    compare: {
+      intro:
+        "Same phone frame, same scale. Scroll each row sideways. The top row is a reconstruction of documented checkout patterns, not any real company\u2019s screens, and nothing here has been tested with people.",
+      rows: [
+        {
+          label: "Before",
+          tag: "Reconstruction",
+          tone: "before",
+          note: "One page, 32 required fields, no total. Shown at the top, then scrolled to the bottom.",
+          screens: [
+            { src: "/images/work/wayfare/before-1.png", alt: "Top of the reconstructed checkout page: a nightly rate of 96 euros, taxes and fees calculated at the final step, then an account form with email and two password fields.", caption: "Top of the page" },
+            { src: "/images/work/wayfare/before-2.png", alt: "Bottom of the reconstructed checkout page: guest details, a note that 22 more required fields follow, a continue button, and four fees in small print beneath it.", caption: "Scrolled to the bottom" },
+          ],
+        },
+        {
+          label: "After",
+          tag: "Redesign",
+          tone: "after",
+          note: "Three steps, five fields. The same total is the largest figure on every one.",
+          screens: [
+            { src: "/images/work/wayfare/after-1.png", alt: "Step 1 of 3, who is travelling: the all-in total of 371.60 euros with every fee itemised, then first name, last name, email and an optional arrival time.", caption: "1 \u00b7 Who\u2019s travelling" },
+            { src: "/images/work/wayfare/after-2.png", alt: "Step 2 of 3, how you pay: the total marked unchanged, payment method choices, card fields and a pay button showing the same amount.", caption: "2 \u00b7 How you pay" },
+            { src: "/images/work/wayfare/after-3.png", alt: "Step 3 of 3, booked: 350.60 euros charged to the card, 21 euros due at the hotel, a 371.60 euro total for the trip, and an optional account offer.", caption: "3 \u00b7 Booked" },
+          ],
+        },
+      ],
+    },
     links: [
       { label: "Design canvas \u2014 9 artboards", href: "https://claude.ai/artifact/35u47ALu8chb5Kg4igRKP2" },
       { label: "Wayfare design system", href: "https://claude.ai/artifact/HMqHUDRRaQpuB3CQetzB45" },
