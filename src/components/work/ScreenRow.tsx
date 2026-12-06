@@ -23,7 +23,7 @@ export function ScreenRow({ row }: { row: Row }) {
         role="region"
         aria-label={`${row.label} screens, scroll sideways`}
         tabIndex={0}
-        className="-mx-6 mt-4 flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain px-6 pb-3 [scrollbar-width:thin] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-text md:-mx-10 md:px-10"
+        className="-mx-6 mt-4 flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain scroll-px-6 px-6 pb-3 [scrollbar-width:thin] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-text md:-mx-10 md:scroll-px-10 md:px-10"
       >
         {row.screens.map((sc) => (
           <figure key={sc.src} className="m-0 w-[260px] shrink-0 snap-start">
