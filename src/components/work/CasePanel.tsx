@@ -4,6 +4,7 @@ import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { useEffect, useRef } from "react";
 import type { Project } from "@/content/projects";
+import { ScreenRow } from "./ScreenRow";
 
 type Props = { project: Project | null; onClose: () => void; returnFocus: HTMLElement | null };
 
@@ -152,6 +153,16 @@ export function CasePanel({ project, onClose, returnFocus }: Props) {
                 </a>
               ))}
             </div>
+          ) : null}
+
+          {project.compare ? (
+            <section data-panel-item className="mt-12">
+              <h3 className="m-0 text-h4 font-medium">Before and after</h3>
+              <p className="m-0 mt-3 max-w-measure text-body text-text-muted">{project.compare.intro}</p>
+              {project.compare.rows.map((r) => (
+                <ScreenRow key={r.label} row={r} />
+              ))}
+            </section>
           ) : null}
 
           {project.caseStudy.map((s) => (
