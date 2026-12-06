@@ -116,9 +116,14 @@ export function CasePanel({ project, onClose, returnFocus }: Props) {
           </div>
 
           <div data-panel-item className="mt-10 aspect-[16/10] overflow-hidden rounded-md bg-surface-raised">
-            <div className="grid size-full place-items-center bg-[radial-gradient(circle,rgba(255,255,255,0.07)_1px,transparent_1.5px)] bg-[length:14px_14px]">
-              <span className="rounded-pill border border-line bg-bg/70 px-3 py-1 text-caption font-medium text-text-subtle">[Hero image for {project.title}]</span>
-            </div>
+            {project.cover ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={project.cover.src} alt={project.cover.alt} decoding="async" className="size-full object-cover" />
+            ) : (
+              <div className="grid size-full place-items-center bg-[radial-gradient(circle,rgba(255,255,255,0.07)_1px,transparent_1.5px)] bg-[length:14px_14px]">
+                <span className="rounded-pill border border-line bg-bg/70 px-3 py-1 text-caption font-medium text-text-subtle">[Hero image for {project.title}]</span>
+              </div>
+            )}
           </div>
 
           <dl data-panel-item className="mt-10 grid gap-6 border-y border-line py-6 sm:grid-cols-3">
@@ -153,6 +158,13 @@ export function CasePanel({ project, onClose, returnFocus }: Props) {
             <section key={s.heading} data-panel-item className="mt-12">
               <h3 className="m-0 text-h4 font-medium">{s.heading}</h3>
               <p className="m-0 mt-3 max-w-measure text-body text-text-muted">{s.body}</p>
+              {s.figure ? (
+                <figure className="m-0 mt-6">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={s.figure.src} alt={s.figure.alt} loading="lazy" decoding="async" className="block w-full rounded-md border border-line" />
+                  <figcaption className="mt-3 max-w-measure text-caption text-text-subtle">{s.figure.caption}</figcaption>
+                </figure>
+              ) : null}
             </section>
           ))}
 
