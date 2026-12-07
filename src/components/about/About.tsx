@@ -85,9 +85,6 @@ export function About() {
               </span>
             </div>
 
-            <p className="m-0 mt-8 max-w-[44ch] text-body-lg text-text-muted">
-              Based in Metro Manila and working remotely across time zones.
-            </p>
           </Reveal>
         </div>
 
