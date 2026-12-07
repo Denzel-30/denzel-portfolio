@@ -24,6 +24,9 @@ function Frame({ label, children }: { label: string; children: ReactNode }) {
           <stop offset="0" stopColor="#ff6a1a" stopOpacity="0.18" />
           <stop offset="1" stopColor="#ff6a1a" stopOpacity="0" />
         </radialGradient>
+        <filter id="ai-glow" x="-30%" y="-80%" width="160%" height="260%">
+          <feGaussianBlur stdDeviation="4" />
+        </filter>
       </defs>
       {/* Perspective grid floor */}
       <rect width="640" height="400" fill="url(#ai-floor)" />
@@ -144,29 +147,54 @@ export function EdgesScene() {
   );
 }
 
-/* 3. Final call: AI offers options; the decision locks to me. */
+/* 3. Final call: AI offers options; the decision locks to me.
+   Geometry is shared so the connector always meets the chip edge and the lock
+   ring exactly (the SVG scales as one, so this holds at every viewport). */
+const CHIP_X = 56, CHIP_W = 150, CHIP_H = 30, NUDGE = 14, ROW0 = 118, GAP = 52;
+const CY = ROW0 + GAP + CHIP_H / 2; // centre line of Option B = centre of the lock
+const LOCK_X = 440, LOCK_R = 50;
+const LINK_FROM = CHIP_X + NUDGE + CHIP_W; // Option B's right edge once nudged
+const LINK_TO = LOCK_X - LOCK_R; // outer edge of the lock ring
+// Border trace: two halves start at the chip's left middle and meet at the right middle, where the link begins.
+const R = 8, W = CHIP_W, H = CHIP_H, M = CHIP_H / 2;
+const TRACE_TOP = `M0 ${M} V${R} A${R} ${R} 0 0 1 ${R} 0 H${W - R} A${R} ${R} 0 0 1 ${W} ${R} V${M}`;
+const TRACE_BOT = `M0 ${M} V${H - R} A${R} ${R} 0 0 0 ${R} ${H} H${W - R} A${R} ${R} 0 0 0 ${W} ${H - R} V${M}`;
+
 export function CallScene() {
   return (
     <Frame label="AI offers options, and I make the final decision">
       {/* AI options */}
       {["Option A", "Option B", "Option C"].map((t, i) => (
         <g key={t} className={i === 1 ? "ai-opt ai-opt-win" : "ai-opt ai-opt-lose"} style={v({ "--d": `${0.2 + i * 0.15}s` })}>
-          <Chip x={56} y={118 + i * 52} w={150}>
+          <Chip x={CHIP_X} y={ROW0 + i * GAP} w={CHIP_W}>
             <text x="14" y="19.5" fontFamily={SANS} fontSize="12" fontWeight="500" fill="#f3f1ee">{t}</text>
             <text x="136" y="19.5" textAnchor="end" fontFamily={MONO} fontSize="10" fill="#fff" fillOpacity="0.4">AI</text>
           </Chip>
+          {i === 1 && (
+            <g transform={`translate(${CHIP_X} ${ROW0 + i * GAP})`} fill="none">
+              <rect width={W} height={H} rx={R} stroke="url(#ai-ember)" strokeWidth="6" strokeOpacity="0.35" filter="url(#ai-glow)" className="ai-chosen-glow" />
+              <path d={TRACE_TOP} stroke="url(#ai-ember)" strokeWidth="1.5" pathLength={1} className="ai-trace" />
+              <path d={TRACE_BOT} stroke="url(#ai-ember)" strokeWidth="1.5" pathLength={1} className="ai-trace" />
+            </g>
+          )}
         </g>
       ))}
-      <path d="M206 189 C 280 189, 300 190, 352 190" stroke="url(#ai-ember)" strokeWidth="2" fill="none" pathLength={1} className="ai-link" />
+      {/* A flat line has a zero-height box, so its gradient must use user space */}
+      <linearGradient id="ai-link-grad" gradientUnits="userSpaceOnUse" x1={LINK_FROM} x2={LINK_TO} y1={CY} y2={CY}>
+        <stop offset="0" stopColor="#ff3d7f" />
+        <stop offset="1" stopColor="#ff6a1a" />
+      </linearGradient>
+      <path d={`M${LINK_FROM} ${CY} H${LINK_TO}`} stroke="url(#ai-link-grad)" strokeWidth="2" fill="none" pathLength={1} className="ai-link" />
       {/* HUD lock */}
-      <g transform="translate(440 190)">
+      <g transform={`translate(${LOCK_X} ${CY})`}>
         <circle r="92" fill="none" stroke="#ffffff" strokeOpacity="0.08" />
         <g className="ai-spin"><circle r="80" fill="none" stroke="#ffffff" strokeOpacity="0.25" strokeDasharray="2 10" /></g>
         <g className="ai-spin-r"><circle r="66" fill="none" stroke="url(#ai-ember)" strokeWidth="2" strokeDasharray="60 40 20 40" /></g>
-        <circle r="50" fill="#161519" stroke="#ffffff" strokeOpacity="0.15" />
-        <path d="M0 -50 A50 50 0 1 1 0 50 A50 50 0 1 1 0 -50" fill="none" stroke="url(#ai-ember)" strokeWidth="3" pathLength={1} className="ai-lock" />
+        <circle r={LOCK_R} fill="#161519" stroke="#ffffff" strokeOpacity="0.15" />
+        {/* Starts at 9 o'clock, where the link arrives */}
+        <path d={`M${-LOCK_R} 0 A${LOCK_R} ${LOCK_R} 0 1 1 ${LOCK_R} 0 A${LOCK_R} ${LOCK_R} 0 1 1 ${-LOCK_R} 0`} fill="none" stroke="url(#ai-ember)" strokeWidth="3" pathLength={1} className="ai-lock" />
         <path d="M-15 1 L-4 12 L17 -11" fill="none" stroke="#ff6a1a" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" pathLength={1} className="ai-check" />
-        <g className="ai-in" style={v({ "--d": "2.2s" })}>
+        <g className="ai-in" style={v({ "--d": "3s" })}>
           <text y="122" textAnchor="middle" fontFamily={MONO} fontSize="11" letterSpacing="1.5" fill="#ff6a1a">DECIDED BY DESIGNER</text>
         </g>
       </g>
