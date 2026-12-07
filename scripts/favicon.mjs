@@ -1,15 +1,12 @@
-// Builds the favicon set from a 512px square render of the "d." mark.
-// Usage: node scripts/favicon.mjs <square-512.png>
+// Builds favicon.ico and apple-icon.png from the SVG mark (src/app/icon.svg is served as is).
+// Usage: node scripts/favicon.mjs <rounded.svg> <square.svg>
 import sharp from "sharp";
-import { writeFileSync } from "node:fs";
-const src = process.argv[2];
-const mask = Buffer.from('<svg width="512" height="512"><rect width="512" height="512" rx="112" fill="#fff"/></svg>');
-const round = await sharp(src).resize(512, 512).composite([{ input: mask, blend: "dest-in" }]).png().toBuffer();
-await sharp(round).toFile("src/app/icon.png");
-await sharp(src).resize(180, 180).png().toFile("src/app/apple-icon.png");
+import { readFileSync, writeFileSync } from "node:fs";
+const [rounded, square] = process.argv.slice(2).map((f) => readFileSync(f));
+await sharp(square, { density: 300 }).resize(180, 180).png().toFile("src/app/apple-icon.png");
 // favicon.ico with PNG-encoded 16, 32 and 48px entries
 const sizes = [16, 32, 48];
-const pngs = await Promise.all(sizes.map((s) => sharp(round).resize(s, s).png().toBuffer()));
+const pngs = await Promise.all(sizes.map((s) => sharp(rounded, { density: 300 }).resize(s, s).png().toBuffer()));
 const head = Buffer.alloc(6 + 16 * sizes.length);
 head.writeUInt16LE(0, 0); head.writeUInt16LE(1, 2); head.writeUInt16LE(sizes.length, 4);
 let off = head.length;
