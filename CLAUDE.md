@@ -22,14 +22,15 @@ There is no test suite. Verify changes by building and screenshotting the page w
 Asset scripts (sharp, run from the repo root):
 - `node scripts/hero-images.mjs <src>` → `public/images/hero/bust-{640,960,1440,2000}.{avif,webp,jpg}`
 - `node scripts/about-photo.mjs <src>` → `public/images/about/denzel-{640,1080}.webp`
-- `node scripts/favicon.mjs <rounded.svg> <square.svg>` → `src/app/favicon.ico`, `src/app/apple-icon.png` (`src/app/icon.svg` is served as is)
+- `node scripts/favicon.mjs <rounded.svg> <square.svg>` → `src/app/favicon.ico`, `src/app/apple-icon.png` (`src/app/icon.svg` is served as is). The chosen mark is a dark capital D cut from an ember gradient tile; avoid a lowercase "d." (reads as another brand's logo).
 
 ## Hard constraints
 
 - Static only: no backend, API routes, server actions, database or CMS. Anything that needs a server breaks `output: "export"`. Images are unoptimized (`next/image` does no resizing), so ship pre-sized assets.
 - Free only: ask before adding any dependency or service with a paid tier.
-- Content: never invent metrics, research, testimonials or clients. Missing content uses visible `[bracketed]` placeholders; concept projects are labelled as concepts.
-- No class or id names starting with `ad-`/`ad_` or containing `banner`, `sponsor`, `promo`: ad blockers (EasyList) hide them.
+- Content: never invent metrics, research, testimonials or clients. Missing content uses visible `[bracketed]` placeholders; concept projects are labelled as concepts. About has no bio text by Denzel's choice; don't add one or a placeholder for it.
+- No class or id names starting with `ad-`/`ad_` or containing `banner`, `sponsor`, `promo`: ad blockers (EasyList) hide them. The How I adapt icons were renamed from `ad-*` to `gly-*` for this reason.
+- SVG gradients on perfectly horizontal or vertical lines need `gradientUnits="userSpaceOnUse"`; the default bounding-box units have zero height/width and render nothing (seen on the How I use AI "Final call" connector).
 
 ## Architecture
 
