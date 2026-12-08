@@ -160,11 +160,11 @@ function MobileIsland() {
       <div className="pointer-events-none fixed inset-x-0 bottom-0 z-[61] flex justify-center px-3 pb-[max(14px,env(safe-area-inset-bottom))]">
         <div
           style={{ borderRadius: 28 }}
-          className={`island pointer-events-auto relative flex flex-col overflow-hidden border border-line bg-[#141317]/95 backdrop-blur-xl backdrop-saturate-150 ${
+          className={`island pointer-events-auto relative grid overflow-hidden border border-line bg-[#141317]/95 backdrop-blur-xl backdrop-saturate-150 ${
             big ? "w-full max-w-[440px]" : ""
           }`}
         >
-          <AnimatePresence mode="wait" initial={false} onExitComplete={() => { if (!open) setBig(false); }}>
+          <AnimatePresence initial={false} onExitComplete={() => { if (!open) setBig(false); }}>
           {open ? (
             <motion.div
               key="sheet"
@@ -175,10 +175,9 @@ function MobileIsland() {
               aria-label="Sections"
               tabIndex={-1}
               initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: 10 }}
-              transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-              className="relative p-2 pt-12 outline-none"
+              animate={{ opacity: 1, y: 0, transition: { duration: 0.32, ease: "easeOut" } }}
+              exit={{ opacity: 0, y: 10, transition: { duration: 0.22, ease: "easeIn" } }}
+              className="relative col-start-1 row-start-1 p-2 pt-12 outline-none"
             >
               {/* Top row: section-name eyebrow, floating close. */}
               <span className="absolute top-[18px] left-5 text-eyebrow font-semibold tracking-[0.06em] text-text-subtle uppercase">
@@ -260,7 +259,7 @@ function MobileIsland() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.16 }}
-              className="flex h-[52px] items-center gap-3 pr-1.5 pl-5 text-text"
+              className="col-start-1 row-start-1 flex h-[52px] items-center gap-3 self-start pr-1.5 pl-5 text-text"
             >
               <span aria-hidden="true" className="island-dot" />
               <span className="relative block h-5 min-w-[76px] overflow-hidden text-left text-label font-medium tracking-[-0.01em]">
