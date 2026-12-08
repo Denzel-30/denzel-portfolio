@@ -229,10 +229,21 @@ function MobileIsland() {
                 <a
                   href="#contact"
                   onClick={() => close()}
-                  className="mt-2 flex min-h-[52px] items-center justify-between rounded-[20px] bg-[linear-gradient(90deg,#c25518,#c23064)] px-5 text-label font-semibold text-on-ember no-underline"
+                  className="group mt-1 flex min-h-[56px] items-center gap-4 rounded-[18px] px-4 no-underline transition-colors hover:bg-white/[0.04]"
                 >
-                  Contact
-                  <span aria-hidden="true">→</span>
+                  <span className="w-5 text-caption text-text-subtle tabular-nums">{String(sections.length + 1).padStart(2, "0")}</span>
+                  <span className="flex flex-1 flex-col">
+                    <span className="text-[22px] leading-[28px] font-medium tracking-[-0.03em] text-text-muted">Contact</span>
+                    <span className="text-caption text-text-subtle">Let&rsquo;s talk</span>
+                  </span>
+                  <span
+                    aria-hidden="true"
+                    className="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-[image:var(--gradient-ember)] text-on-ember transition-transform duration-300 ease-out-expo group-hover:translate-x-0.5"
+                  >
+                    <svg viewBox="0 0 16 16" className="size-3.5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M3 8h10M9 4l4 4-4 4" />
+                    </svg>
+                  </span>
                 </a>
               </motion.div>
             ) : (
