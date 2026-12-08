@@ -4,7 +4,7 @@ import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { motion, useMotionValue, useReducedMotion, useSpring } from "motion/react";
-import { useEffect, useRef, useState, type PointerEvent } from "react";
+import { useRef, type PointerEvent } from "react";
 import { links } from "@/content/about";
 import { ArrowUpRight } from "../Icons";
 import { MagneticButton } from "../MagneticButton";
@@ -14,19 +14,6 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
 const LINE_1 = ["Let’s", "work", "out", "what"];
 const LINE_2 = ["your", "product", "needs."];
 
-/** Local time in Manila, ticking each minute. */
-function useManilaTime() {
-  const [t, setT] = useState("");
-  useEffect(() => {
-    const f = new Intl.DateTimeFormat("en-US", { hour: "numeric", minute: "2-digit", timeZone: "Asia/Manila" });
-    const tick = () => setT(f.format(new Date()));
-    tick();
-    const id = setInterval(tick, 15000);
-    return () => clearInterval(id);
-  }, []);
-  return t;
-}
-
 /**
  * Contact: the closing line rises word by word, an ember light follows the
  * pointer behind it, and the email is the biggest thing on the screen.
@@ -34,7 +21,6 @@ function useManilaTime() {
 export function Contact() {
   const root = useRef<HTMLElement>(null);
   const reduce = useReducedMotion();
-  const time = useManilaTime();
   const ox = useSpring(useMotionValue(0), { stiffness: 60, damping: 20 });
   const oy = useSpring(useMotionValue(0), { stiffness: 60, damping: 20 });
 
@@ -109,13 +95,15 @@ export function Contact() {
       </div>
 
       {/* Footer */}
-      <footer className="mx-auto mt-28 flex max-w-page flex-col gap-4 border-t border-line px-6 py-8 text-caption text-text-subtle md:mt-40 md:flex-row md:items-center md:justify-between md:px-12">
-        <span className="flex items-center gap-2">
-          <span className="size-1.5 rounded-full bg-ember-orange shadow-[0_0_8px_#ff6a1a]" />
-          Manila {time && <span className="tabular-nums">{time}</span>}
-        </span>
-        <span>© {new Date().getFullYear()} Denzel</span>
-        <a href="#top" className="group inline-flex min-h-tap items-center gap-2 text-text-muted no-underline hover:text-text">
+      <footer className="mx-auto mt-28 flex max-w-page items-center justify-between gap-4 border-t border-line px-6 py-8 text-caption text-text-subtle md:mt-40 md:px-12">
+        <div className="flex flex-col gap-1 md:flex-row md:items-center md:gap-6">
+          <span className="flex items-center gap-2">
+            <span className="size-1.5 rounded-full bg-ember-orange shadow-[0_0_8px_#ff6a1a]" />
+            Manila
+          </span>
+          <span>© {new Date().getFullYear()} Denzel</span>
+        </div>
+        <a href="#top" className="group inline-flex min-h-tap shrink-0 items-center gap-2 text-text-muted no-underline hover:text-text">
           Back to top
           <span className="transition-transform duration-500 ease-out-expo group-hover:-translate-y-1">↑</span>
         </a>
