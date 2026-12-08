@@ -250,9 +250,9 @@ function MobileIsland() {
                 type="button"
                 onClick={() => close(true)}
                 aria-label="Close sections"
-                className="absolute top-3 right-3 z-10 inline-flex size-9 items-center justify-center rounded-full bg-white/[0.06] text-text-muted transition-colors hover:bg-white/10 hover:text-text"
+                className="absolute top-3 right-3 z-10 inline-flex size-9 items-center justify-center rounded-full text-text-muted transition-colors hover:text-text"
               >
-                <svg aria-hidden="true" viewBox="0 0 16 16" className="size-3.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
+                <svg aria-hidden="true" viewBox="0 0 16 16" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
                   <path d="M3.5 3.5l9 9M12.5 3.5l-9 9" />
                 </svg>
               </button>
