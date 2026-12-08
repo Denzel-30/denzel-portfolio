@@ -84,12 +84,12 @@ export const projects: Project[] = [
     year: "2025",
     problem: "Travel has the highest checkout abandonment of any category, mostly because of late fees and long forms.",
     role: "Research, UX strategy, design system, UI and prototype.",
-    outcome: "Booking drops from 32 fields to 5, and the total never changes.",
+    outcome: "A long required form becomes five fields, and the total never changes.",
     caseStudy: [
       {
         heading: "Summary",
         body:
-          "Wayfare's checkout asked for 32 fields and showed the real price last. I redesigned it as a short flow where the all-in total is always the largest number on screen.",
+          "Wayfare's checkout was one long form that showed the real price last. I redesigned it as a short flow where the all-in total is always the largest number on screen.",
       },
       {
         heading: "Problem",
@@ -134,7 +134,7 @@ export const projects: Project[] = [
       {
         heading: "Result",
         body:
-          "Booking goes from 32 required fields to 5, and the total is identical from the first screen to the charge.",
+          "Booking now takes five fields instead of a long required form, and the total is identical from the first screen to the charge.",
       },
       {
         heading: "What I\u2019d change",
@@ -154,10 +154,10 @@ export const projects: Project[] = [
           label: "Before",
           tag: "Original flow",
           tone: "before",
-          note: "One page, 32 required fields, no total.",
+          note: "One long page of required fields, and no total.",
           screens: [
             { src: "/images/work/wayfare/before-1.png", alt: "Top of the original checkout page: a nightly rate of 96 euros, taxes and fees calculated at the final step, then an account form with email and two password fields.", caption: "Top of the page" },
-            { src: "/images/work/wayfare/before-2.png", alt: "Bottom of the original checkout page: guest details, a note that 22 more required fields follow, a continue button, and four fees in small print beneath it.", caption: "Scrolled to the bottom" },
+            { src: "/images/work/wayfare/before-2.png", alt: "Bottom of the original checkout page: guest details including passport number and billing address, a continue button, and four fees in small print beneath it.", caption: "Scrolled to the bottom" },
           ],
         },
         {
