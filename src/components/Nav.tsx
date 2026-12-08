@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, MotionConfig, motion, useScroll, useSpring } from "motion/react";
+import { AnimatePresence, MotionConfig, motion, useReducedMotion, useScroll, useSpring } from "motion/react";
 
 const links = [
   { href: "#work", label: "Work" },
@@ -104,6 +104,12 @@ function MobileIsland() {
   const sheet = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, { stiffness: 220, damping: 32, restDelta: 0.001 });
+  const reducedMotion = useReducedMotion();
+  // Fade timings coordinate with the container's layout animation so content
+  // doesn't flash while the box is still growing. With reduced motion, the
+  // layout animation is skipped, so skip the delay too.
+  const sheetFade = reducedMotion ? { duration: 0 } : { duration: 0.22, delay: 0.22 };
+  const pillFade = reducedMotion ? { duration: 0 } : { duration: 0.2 };
 
   const label =
     active === "top" ? "Menu" : active === "contact" ? "Contact" : sections.find((s) => s.id === active)?.label ?? "Menu";
@@ -139,7 +145,7 @@ function MobileIsland() {
             key="scrim"
             aria-hidden="true"
             onClick={() => close()}
-            className="fixed inset-0 z-[60] bg-black/55 backdrop-blur-[6px]"
+            className="fixed inset-0 z-[60] bg-black/55"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -155,20 +161,26 @@ function MobileIsland() {
           initial={{ y: 90, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           style={{ borderRadius: open ? 30 : 28 }}
-          className={`island pointer-events-auto relative overflow-hidden border border-line bg-[#141317]/80 backdrop-blur-xl backdrop-saturate-150 ${
-            open ? "w-full max-w-[440px]" : ""
+          className={`island pointer-events-auto relative overflow-hidden border border-line ${
+            open
+              ? "w-full max-w-[440px] bg-[#141317]/95"
+              : "bg-[#141317]/80 backdrop-blur-xl backdrop-saturate-150"
           }`}
         >
+          <AnimatePresence mode="wait" initial={false}>
           {open ? (
             <motion.div
               key="sheet"
               ref={sheet}
-              layout="position"
               id="island-sheet"
               role="dialog"
               aria-modal="true"
               aria-label="Sections"
               className="p-2"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ opacity: sheetFade }}
             >
               <div className="flex items-center justify-between py-1 pr-0 pl-4">
                 <span className="text-eyebrow font-semibold tracking-[0.06em] text-text-subtle uppercase">Sections</span>
@@ -234,18 +246,18 @@ function MobileIsland() {
             <motion.button
               key="pill"
               ref={pill}
-              layout="position"
               type="button"
               onClick={() => setOpen(true)}
               aria-expanded={false}
               aria-label={`Open sections. Now in: ${label}`}
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              transition={{ duration: 0.25, delay: 0.1 }}
+              exit={{ opacity: 0 }}
+              transition={pillFade}
               className="flex h-[52px] items-center gap-3 pr-1.5 pl-5 text-text"
             >
               <span aria-hidden="true" className="island-dot" />
-              <span className="relative block h-5 min-w-[64px] overflow-hidden text-left text-label font-medium tracking-[-0.01em]">
+              <span className="relative block h-5 min-w-[76px] overflow-hidden text-left text-label font-medium tracking-[-0.01em]">
                 <AnimatePresence mode="popLayout" initial={false}>
                   <motion.span
                     key={label}
@@ -267,6 +279,7 @@ function MobileIsland() {
               </span>
             </motion.button>
           )}
+          </AnimatePresence>
 
           {/* Scroll progress along the bottom edge of the pill */}
           {!open && (
