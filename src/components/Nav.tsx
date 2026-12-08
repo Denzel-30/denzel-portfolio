@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion, MotionConfig, useScroll, useSpring } from "motion/react";
+import { motion, useScroll, useSpring } from "motion/react";
 
 const links = [
   { href: "#work", label: "Work" },
@@ -65,9 +65,7 @@ export function Nav() {
           </ul>
         </nav>
       </header>
-      <MotionConfig reducedMotion="user">
-        <MobileIsland />
-      </MotionConfig>
+      <MobileIsland />
     </>
   );
 }
@@ -93,15 +91,11 @@ function useActiveSection() {
 /**
  * Phone nav. A small glass pill sits at the bottom, showing the section you're
  * in and how far down the page you are. Tapping it grows the pill into a sheet
- * with every section and a Contact button.
+ * with every section and a Contact button. No open/close animation, per
+ * Denzel's call — it snaps instantly.
  */
 function MobileIsland() {
   const [open, setOpen] = useState(false);
-  // Drives the container's size. Grows the instant you open (no size
-  // animation — avoids the "empty box growing" look). Only shrinks back
-  // once the closing sheet has fully faded out, via onExitComplete below,
-  // so the sheet is never clipped by a container shrinking under it.
-  const [big, setBig] = useState(false);
   const active = useActiveSection();
   const pill = useRef<HTMLButtonElement>(null);
   const sheet = useRef<HTMLDivElement>(null);
@@ -116,7 +110,7 @@ function MobileIsland() {
   // replaces leaves the DOM). Focus the dialog itself, not the first link:
   // that avoids a visible focus ring blowing up around "Work" on every tap
   // open, while real Tab-key users inside the sheet still get normal rings.
-  // Resize past the desktop breakpoint closes too, so state doesn't leak
+  // Resize past the desktop breakpoint closes too, so the state doesn't leak
   // when rotating.
   useEffect(() => {
     if (!open) return;
@@ -142,42 +136,26 @@ function MobileIsland() {
 
   return (
     <div className="md:hidden">
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            key="scrim"
-            aria-hidden="true"
-            onClick={() => close()}
-            className="fixed inset-0 z-[60] bg-black/55"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.22 }}
-          />
-        )}
-      </AnimatePresence>
+      {open && (
+        <div aria-hidden="true" onClick={() => close()} className="fixed inset-0 z-[60] bg-black/55" />
+      )}
 
       <div className="pointer-events-none fixed inset-x-0 bottom-0 z-[61] flex justify-center px-3 pb-[max(14px,env(safe-area-inset-bottom))]">
         <div
           style={{ borderRadius: 28 }}
-          className={`island pointer-events-auto relative grid overflow-hidden border border-line bg-[#141317]/95 backdrop-blur-xl backdrop-saturate-150 ${
-            big ? "w-full max-w-[440px]" : ""
+          className={`island pointer-events-auto relative flex flex-col overflow-hidden border border-line bg-[#141317]/95 backdrop-blur-xl backdrop-saturate-150 ${
+            open ? "w-full max-w-[440px]" : ""
           }`}
         >
-          <AnimatePresence initial={false} onExitComplete={() => { if (!open) setBig(false); }}>
           {open ? (
-            <motion.div
-              key="sheet"
+            <div
               ref={sheet}
               id="island-sheet"
               role="dialog"
               aria-modal="true"
               aria-label="Sections"
               tabIndex={-1}
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0, transition: { duration: 0.32, ease: "easeOut" } }}
-              exit={{ opacity: 0, y: 10, transition: { duration: 0.22, ease: "easeIn" } }}
-              className="relative col-start-1 row-start-1 p-2 pt-12 outline-none"
+              className="relative p-2 pt-12 outline-none"
             >
               {/* Top row: section-name eyebrow, floating close. */}
               <span className="absolute top-[18px] left-5 text-eyebrow font-semibold tracking-[0.06em] text-text-subtle uppercase">
@@ -242,39 +220,20 @@ function MobileIsland() {
                   </svg>
                 </span>
               </a>
-            </motion.div>
+            </div>
           ) : (
-            <motion.button
-              key="pill"
+            <button
               ref={pill}
               type="button"
-              onClick={() => {
-                setOpen(true);
-                setBig(true);
-              }}
+              onClick={() => setOpen(true)}
               aria-expanded={false}
               aria-controls="island-sheet"
               aria-label={`Open sections. Now in: ${label}`}
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.16 }}
-              className="col-start-1 row-start-1 flex h-[52px] items-center gap-3 self-start pr-1.5 pl-5 text-text"
+              className="flex h-[52px] items-center gap-3 pr-1.5 pl-5 text-text"
             >
               <span aria-hidden="true" className="island-dot" />
               <span className="relative block h-5 min-w-[76px] overflow-hidden text-left text-label font-medium tracking-[-0.01em]">
-                <AnimatePresence mode="popLayout" initial={false}>
-                  <motion.span
-                    key={label}
-                    className="block"
-                    initial={{ y: 14, opacity: 0 }}
-                    animate={{ y: 0, opacity: 1 }}
-                    exit={{ y: -14, opacity: 0 }}
-                    transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-                  >
-                    {label}
-                  </motion.span>
-                </AnimatePresence>
+                <span className="block">{label}</span>
               </span>
               <span aria-hidden="true" className="inline-flex size-10 items-center justify-center rounded-full bg-white/[0.07]">
                 <span className="relative block h-2.5 w-4">
@@ -282,12 +241,11 @@ function MobileIsland() {
                   <span className="absolute right-0 bottom-0 h-[1.5px] w-2.5 rounded-full bg-current" />
                 </span>
               </span>
-            </motion.button>
+            </button>
           )}
-          </AnimatePresence>
 
           {/* Scroll progress rides the bottom of the pill while closed. */}
-          {!big && (
+          {!open && (
             <span aria-hidden="true" className="absolute inset-x-5 bottom-0 h-px">
               <motion.span
                 className="block h-full origin-left bg-[image:var(--gradient-ember)]"
