@@ -76,21 +76,20 @@ export const projects: Project[] = [
     title: "Wayfare",
     kind: "DTC purchase journey",
     tagline: "A travel checkout that tells you the whole price before it asks you for anything.",
-    tags: ["Travel", "Mobile web", "Concept"],
-    concept: true,
+    tags: ["Travel", "Mobile web", "Checkout"],
     cover: {
       src: "/images/work/wayfare/cover.png",
-      alt: "Three phone screens of the Wayfare checkout: who is travelling with the all-in total at the top, how you pay with the same total unchanged, and the booked confirmation.",
+      alt: "Phone screens of the Wayfare checkout: who is travelling with the all-in total at the top, how you pay with the same total unchanged, and the booked confirmation.",
     },
     year: "2026",
     problem: "Travel is the worst-converting checkout category in e-commerce, and the causes are documented rather than mysterious.",
-    role: "Self-initiated. Research, concept, design system, screens.",
+    role: "Self-initiated. Research, UX strategy, design system, UI and prototype.",
     outcome: "Base booking goes from 32 fields to 5, and the total stops moving. Neither is a measured result \u2014 nothing shipped.",
     caseStudy: [
       {
         heading: "Summary",
         body:
-          "A self-initiated redesign of a travel booking checkout for a fictional brand, Wayfare. Automation and search already work; the checkout is where travel loses people. I framed the problem from published usability research and public reviews, built the \u201cbefore\u201d as a traceable reconstruction of documented industry patterns, then designed a three-step flow whose all-in total cannot change. No client, no interviews, no usability testing, no launch metrics.",
+          "A self-initiated redesign of a travel booking checkout for a fictional brand, Wayfare. Automation and search already work; the checkout is where travel loses people. I framed the problem from published usability research and public reviews, built the \u201cbefore\u201d as a traceable reconstruction of documented industry patterns, then designed a checkout flow whose all-in total cannot change. No client, no interviews, no usability testing, no launch metrics.",
       },
       {
         heading: "Problem",
@@ -100,7 +99,7 @@ export const projects: Project[] = [
       {
         heading: "My role",
         body:
-          "Everything, and alone. Research, framing, three concepts, the design system, nine artboards and the write-up. The project is self-initiated, so there was no stakeholder to push back on me \u2014 which is why I built review passes in to do it instead.",
+          "Everything, and alone. Research, framing, low-fi directions, the design system, the hi-fi screens and states, a working prototype and the write-up. The project is self-initiated, so there was no stakeholder to push back on me \u2014 which is why I built review passes in to do it instead.",
       },
       {
         heading: "Constraints",
@@ -110,11 +109,11 @@ export const projects: Project[] = [
       {
         heading: "Process",
         body:
-          "I started from published usability research and consumer surveys, numbering every figure so each claim later in the project could be traced back, and excluding two weakly sourced numbers from the argument entirely. Then the before: a reconstruction, not a copy of any real product, with every element annotated to its source and a published recipe table of pattern, source and rendering beside it. Then three low-fi concepts differing on where price honesty gets enforced \u2014 at the bill, at the flow, or upstream at search. Then a locked style spec, and only then screens.",
+          "I started from published usability research and consumer surveys, numbering every figure so each claim later in the project could be traced back, and excluding two weakly sourced numbers from the argument entirely. Then the before: a reconstruction, not a copy of any real product, with every element annotated to its source and a published recipe table of pattern, source and rendering beside it. Then three low-fi directions differing on where price honesty gets enforced \u2014 at the bill, at the flow, or upstream at search. Then a locked style spec, and only then screens.",
         figure: {
           src: "/images/work/wayfare/concepts.png",
-          alt: "Low-fidelity wireframes of three concepts: A total-first, B price-locked steps, C all-in results, each with its trade-off and dead end written beneath.",
-          caption: "Low-fi, structure only. Three concepts that enforce price honesty in different places, so each fails differently.",
+          alt: "Low-fidelity wireframes of three directions: A total-first, B price-locked steps, C all-in results, each with its trade-off and dead end written beneath.",
+          caption: "Low-fi, structure only. Three directions that enforce price honesty in different places, so each fails differently.",
         },
       },
       {
@@ -123,8 +122,8 @@ export const projects: Project[] = [
           "First: the all-in total is the largest figure on every screen it appears on, and if a layout cannot hold that, the layout changes rather than the rule. Second: no urgency devices anywhere \u2014 no countdown, no scarcity count, no red price \u2014 because those are the patterns the product exists to refuse. Third: any amount Wayfare does not collect gets its own colour and a label naming who takes it and when, listed at step one or not existing at all. Fourth, and the one that cost me something: I chose the stepped flow over a bill-first screen as a design judgement, not a finding. Nothing I found establishes that a bill-first checkout would fail.",
         figure: {
           src: "/images/work/wayfare/hifi.png",
-          alt: "High-fidelity sheet: the blue colour tokens with contrast ratios, the Geist type scale with tabular numerals, and the core components (call to action, field, chip, payment tile) in their states.",
-          caption: "High fidelity. The tokens and components the three screens are built from.",
+          alt: "Design system sheet: the blue colour tokens with contrast ratios, the Geist type scale with tabular numerals, and the core components (call to action, field, chip, payment tile) in their states.",
+          caption: "Design system. The tokens and components every screen is built from.",
         },
       },
       {
@@ -140,7 +139,7 @@ export const projects: Project[] = [
       {
         heading: "What I\u2019d change",
         body:
-          "Reviews show frustration, not how people work, and that is the cost of the method I chose. Two assumptions carry weight they have not earned: that travellers decide on total cost across tabs, and the shape of the fields a real property actually needs. I would also admit the obvious: the better fix lives upstream. If search results carried the all-in price, there would be almost no checkout left to design. I drew that concept rather than claiming it, and rejected it for scope, not for merit.",
+          "Reviews show frustration, not how people work, and that is the cost of the method I chose. Two assumptions carry weight they have not earned: that travellers decide on total cost across tabs, and the shape of the fields a real property actually needs. I would also admit the obvious: the better fix lives upstream. If search results carried the all-in price, there would be almost no checkout left to design. I drew that direction rather than claiming it, and rejected it for scope, not for merit.",
       },
       {
         heading: "Where AI helped, where I decided",
@@ -166,16 +165,16 @@ export const projects: Project[] = [
           label: "After",
           tag: "Redesign",
           tone: "after",
-          note: "Three steps, five fields. The same total is the largest figure on every one.",
+          note: "Five fields to book. The same total is the largest figure at every step.",
           prototype: {
             id: "wayfare",
-            alt: "Animated prototype of the three checkout steps playing in order: the all-in total of 371.60 euros rolls in, stays marked unchanged at payment with Card selected, and the booked check draws in.",
-            caption: "Prototype, all three steps",
+            alt: "Animated prototype of the checkout playing in order: the all-in total of 371.60 euros rolls in, stays marked unchanged at payment with Card selected, and the booked check draws in.",
+            caption: "Interactive prototype",
           },
           screens: [
-            { src: "/images/work/wayfare/after-1.png", alt: "Step 1 of 3, who is travelling: the all-in total of 371.60 euros with every fee itemised, then first name, last name, email and an optional arrival time.", caption: "1 \u00b7 Who\u2019s travelling" },
-            { src: "/images/work/wayfare/after-2.png", alt: "Step 2 of 3, how you pay: the total marked unchanged, four payment method tiles with Card selected, card fields and a pay button showing the same amount.", caption: "2 \u00b7 How you pay" },
-            { src: "/images/work/wayfare/after-3.png", alt: "Step 3 of 3, booked: 350.60 euros charged to the card, 21 euros due at the hotel, a 371.60 euro total for the trip, and an optional account offer.", caption: "3 \u00b7 Booked" },
+            { src: "/images/work/wayfare/after-1.png", alt: "First step, who is travelling: the all-in total of 371.60 euros with every fee itemised, then first name, last name, email and an optional arrival time.", caption: "1 \u00b7 Who\u2019s travelling" },
+            { src: "/images/work/wayfare/after-2.png", alt: "Payment step, how you pay: the total marked unchanged, four payment method tiles with Card selected, card fields and a pay button showing the same amount.", caption: "2 \u00b7 How you pay" },
+            { src: "/images/work/wayfare/after-3.png", alt: "Confirmation, booked: 350.60 euros charged to the card, 21 euros due at the hotel, a 371.60 euro total for the trip, and an optional account offer.", caption: "3 \u00b7 Booked" },
           ],
         },
       ],
