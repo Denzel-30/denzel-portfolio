@@ -5,7 +5,7 @@ import type { ScreenRow as Row } from "@/content/projects";
 
 const WayfarePrototype = dynamic(() => import("./wayfare/WayfarePrototype").then((m) => m.WayfarePrototype), {
   ssr: false,
-  loading: () => <div className="aspect-[390/844] w-[260px] shrink-0 rounded-lg border border-line bg-surface-raised" />,
+  loading: () => <div className="aspect-[390/844] w-[260px] shrink-0 snap-start rounded-lg border border-line bg-surface-raised" />,
 });
 
 /**
