@@ -81,7 +81,7 @@ export const projects: Project[] = [
       src: "/images/work/wayfare/cover.png",
       alt: "Phone screens of the Wayfare checkout: who is travelling with the all-in total at the top, how you pay with the same total unchanged, and the booked confirmation.",
     },
-    year: "2026",
+    year: "2025",
     problem: "Travel is the worst-converting checkout category in e-commerce, and the causes are documented rather than mysterious.",
     role: "Self-initiated. Research, UX strategy, design system, UI and prototype.",
     outcome: "Base booking goes from 32 fields to 5, and the total stops moving. Neither is a measured result \u2014 nothing shipped.",
