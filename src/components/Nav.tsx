@@ -180,8 +180,20 @@ function MobileIsland() {
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
                 transition={sheetFade}
-                className="p-2"
+                className="relative p-2 pt-12"
               >
+                {/* Small floating close, subtle enough not to anchor the layout. */}
+                <button
+                  type="button"
+                  onClick={() => close(true)}
+                  aria-label="Close sections"
+                  className="absolute top-3 right-3 z-10 inline-flex size-9 items-center justify-center rounded-full bg-white/[0.06] text-text-muted transition-colors hover:bg-white/10 hover:text-text"
+                >
+                  <svg aria-hidden="true" viewBox="0 0 16 16" className="size-3.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
+                    <path d="M3.5 3.5l9 9M12.5 3.5l-9 9" />
+                  </svg>
+                </button>
+
                 <nav aria-label="Sections">
                   <ul className="m-0 list-none p-0">
                     {sections.map((s, i) => {
@@ -211,14 +223,28 @@ function MobileIsland() {
                   </ul>
                 </nav>
 
-                <a
+                <motion.a
                   href="#contact"
                   onClick={() => close()}
-                  className="mt-2 flex min-h-[52px] items-center justify-between rounded-[20px] bg-[image:var(--gradient-ember)] px-5 text-label font-semibold text-on-ember no-underline shadow-glow-ember"
+                  whileTap={{ scale: 0.98 }}
+                  className="group relative mt-3 flex min-h-[60px] items-center justify-between overflow-hidden rounded-[22px] bg-[image:var(--gradient-ember)] pr-2 pl-5 text-on-ember no-underline shadow-glow-ember"
                 >
-                  Contact
-                  <span aria-hidden="true">→</span>
-                </a>
+                  <span className="flex items-center gap-3">
+                    <svg aria-hidden="true" viewBox="0 0 20 20" className="size-5 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+                      <rect x="2.5" y="4.5" width="15" height="11" rx="2" />
+                      <path d="M3 6l7 5 7-5" />
+                    </svg>
+                    <span className="text-[17px] font-semibold tracking-[-0.01em]">Get in touch</span>
+                  </span>
+                  <span
+                    aria-hidden="true"
+                    className="inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-white/20 transition-transform duration-300 ease-out-expo group-hover:translate-x-0.5"
+                  >
+                    <svg viewBox="0 0 16 16" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M3 8h10M9 4l4 4-4 4" />
+                    </svg>
+                  </span>
+                </motion.a>
               </motion.div>
             ) : (
               <motion.button
