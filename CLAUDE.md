@@ -28,7 +28,8 @@ Asset scripts (sharp, run from the repo root):
 
 - Static only: no backend, API routes, server actions, database or CMS. Anything that needs a server breaks `output: "export"`. Images are unoptimized (`next/image` does no resizing), so ship pre-sized assets.
 - Free only: ask before adding any dependency or service with a paid tier.
-- Content: never invent metrics, research, testimonials or clients. Missing content uses visible `[bracketed]` placeholders; concept projects are labelled as concepts. About has no bio text by Denzel's choice; don't add one or a placeholder for it.
+- Content: never invent metrics, research, testimonials or clients. Missing content uses visible `[bracketed]` placeholders; the only ones left are the `[Project A]`/`[Project B]` cards, which Denzel chose to keep until real projects exist. About has no bio text by Denzel's choice; don't add one or a placeholder for it.
+- Wayfare (the one real case study) is self-initiated: Denzel asked that it never be called a concept or "concept project", and that no copy counts its screens or steps ("three screens", "Step 1 of 3", "nine artboards"), so it doesn't read as a small project. Low-fi alternatives are "directions". Keep the honest lines that it is self-initiated, uses a fictional brand and never shipped. Year is 2025.
 - No class or id names starting with `ad-`/`ad_` or containing `banner`, `sponsor`, `promo`: ad blockers (EasyList) hide them. The How I adapt icons were renamed from `ad-*` to `gly-*` for this reason.
 - SVG gradients on perfectly horizontal or vertical lines need `gradientUnits="userSpaceOnUse"`; the default bounding-box units have zero height/width and render nothing (seen on the How I use AI "Final call" connector).
 
@@ -49,7 +50,19 @@ These pieces depend on each other; change one with the others in mind.
 - Motion (`motion/react`) handles element-level effects such as `Reveal.tsx` (lighter, no blur, on coarse pointers).
 - `AnimPause.tsx` adds `.anim-off` to any `[data-anim]` element that is off screen, pausing its CSS loops. Mark new looping artwork with `data-anim`.
 - Every animation needs a `prefers-reduced-motion` fallback (CSS `@media` blocks or `useReducedMotion`).
+- Desktop work cards are deliberately compact: track `lg:h-[62svh] lg:max-h-[600px]`, cards `lg:w-[28vw]` clamped 360-440px (Denzel found the earlier 38vw/600px too big).
+
+### Wayfare case study
+
+- Assets in `public/images/work/wayfare/`: `cover.png` (1600x1000), `before-{1,2}.png`, `after-{1,2,3}.png` (780x1688, blue redesign), `concepts.png` (low-fi sheet, heading "Three directions..."), `hifi.png` (design system sheet titled "Design System"), `icons/c-*.svg` (card, PayPal, Apple Pay, iDEAL logos from SVG Repo).
+- The After row starts with a live prototype, then the static screens. `ScreenRow` renders it when a row has `prototype: { id: "wayfare", ... }`, lazy-loaded with `next/dynamic` (`ssr: false`).
+- `work/wayfare/WayfarePrototype.tsx` plays the three screens in a loop with a tap on each call to action. Motion drives step changes and the tap; the screens' own CSS keyframes run inside. Per Denzel: autoplay and loop always, no Pause/Play or step buttons (the static screens are the still reference). With reduced motion it still loops, as a plain crossfade with no slide, tap or keyframes. It rests while off screen (`useInView`). Geist is loaded there via `next/font` with `preload: false`.
+- `work/wayfare/screens.ts` (markup) and `wayfare-proto.css` were generated from the Claude Design canvas artboards After 1-3 (https://claude.ai/artifact/35u47ALu8chb5Kg4igRKP2). Every class is prefixed `wf-` and all CSS is scoped under `.wfp`, keyframes `wfp-*`: unprefixed names collided with Tailwind utilities (a `.ring` class drew a box-shadow square). Keep the prefix on any edit; ids and `for` attributes are stripped and the stage is `inert`.
+- Case study has no outbound links now; the canvas and design system appear as the single `hifi.png` figure in Key decisions.
+- Footer is just the copyright on the left and Back to top on the right (no Manila clock).
 
 ## Deployment
 
-Cloudflare Workers Builds deploys from a git branch on push; `wrangler.jsonc` serves `./out` with the 404 page. Ask Denzel before pushing to the deploy branch or running `wrangler deploy`.
+Cloudflare Workers Builds deploys from the `claude/project-thread-429are` branch on push (live at https://denzelescoto.site); `wrangler.jsonc` serves `./out` with the 404 page. Ask Denzel before pushing to the deploy branch or running `wrangler deploy`.
+
+Workflow that has worked: commit on a feature branch, push, open a PR into `claude/project-thread-429are` (from Claude Code use `gh api repos/Denzel-30/denzel-portfolio/pulls`, GraphQL is blocked), then merge with `gh api -X PUT .../pulls/<n>/merge -f merge_method=squash` only after Denzel says "merge" for that PR. The deploy shows as the `Workers Builds: denzel-portfolio` check run on the merge commit and takes about a minute.
