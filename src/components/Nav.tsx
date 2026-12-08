@@ -19,8 +19,6 @@ const sections = [
   { id: "about", label: "About", sub: "Experience" },
 ];
 
-const spring = { type: "spring", bounce: 0.18, duration: 0.55 } as const;
-
 /**
  * Desktop: floating top nav that turns to frosted glass once the page scrolls.
  * Phones: the Island, a glass pill at the bottom (see MobileIsland).
@@ -105,16 +103,12 @@ function MobileIsland() {
   const { scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, { stiffness: 220, damping: 32, restDelta: 0.001 });
   const reducedMotion = useReducedMotion();
-  // Fade timings coordinate with the container's layout animation so content
-  // doesn't flash while the box is still growing. With reduced motion, the
-  // layout animation is skipped, so skip the delay too.
-  const sheetFade = reducedMotion ? { duration: 0 } : { duration: 0.22, delay: 0.22 };
-  const pillFade = reducedMotion ? { duration: 0 } : { duration: 0.2 };
 
   const label =
     active === "top" ? "Menu" : active === "contact" ? "Contact" : sections.find((s) => s.id === active)?.label ?? "Menu";
 
-  // Escape or a tap outside closes it; focus moves into the sheet on open.
+  // Escape closes; focus the first section when the sheet opens. Resize past
+  // the desktop breakpoint closes too, so the state doesn't leak when rotating.
   useEffect(() => {
     if (!open) return;
     sheet.current?.querySelector("a")?.focus();
@@ -137,6 +131,12 @@ function MobileIsland() {
     if (refocus) requestAnimationFrame(() => pill.current?.focus());
   };
 
+  // One spring drives every size / rotate so the box feels like a single piece.
+  const ease = { type: "spring", bounce: 0.1, duration: 0.45 } as const;
+  const sheetFade = reducedMotion
+    ? { duration: 0 }
+    : ({ duration: 0.2, ease: [0.22, 1, 0.36, 1] as const });
+
   return (
     <div className="md:hidden">
       <AnimatePresence>
@@ -149,7 +149,7 @@ function MobileIsland() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.3 }}
+            transition={{ duration: 0.25 }}
           />
         )}
       </AnimatePresence>
@@ -157,145 +157,130 @@ function MobileIsland() {
       <div className="pointer-events-none fixed inset-x-0 bottom-0 z-[61] flex justify-center px-3 pb-[max(14px,env(safe-area-inset-bottom))]">
         <motion.div
           layout
-          transition={spring}
+          transition={ease}
           initial={{ y: 90, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
-          style={{ borderRadius: open ? 30 : 28 }}
-          className={`island pointer-events-auto relative overflow-hidden border border-line ${
+          style={{ borderRadius: 28 }}
+          className={`island pointer-events-auto relative flex flex-col overflow-hidden border border-line ${
             open
               ? "w-full max-w-[440px] bg-[#141317]/95"
               : "bg-[#141317]/80 backdrop-blur-xl backdrop-saturate-150"
           }`}
         >
-          <AnimatePresence mode="wait" initial={false}>
-          {open ? (
-            <motion.div
-              key="sheet"
-              ref={sheet}
-              id="island-sheet"
-              role="dialog"
-              aria-modal="true"
-              aria-label="Sections"
-              className="p-2"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ opacity: sheetFade }}
-            >
-              <div className="flex items-center justify-between py-1 pr-0 pl-4">
-                <span className="text-eyebrow font-semibold tracking-[0.06em] text-text-subtle uppercase">Sections</span>
-                <button
-                  type="button"
-                  onClick={() => close(true)}
-                  aria-label="Close sections"
-                  className="inline-flex size-tap items-center justify-center rounded-full bg-white/[0.06] text-text transition-colors hover:bg-white/10"
-                >
-                  <svg aria-hidden="true" viewBox="0 0 16 16" className="size-3.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round">
-                    <path d="M3.5 3.5l9 9M12.5 3.5l-9 9" />
-                  </svg>
-                </button>
-              </div>
-
-              <nav aria-label="Sections">
-                <ul className="m-0 list-none p-0">
-                  {sections.map((s, i) => {
-                    const on = active === s.id;
-                    return (
-                      <motion.li
-                        key={s.id}
-                        initial={{ opacity: 0, y: 14 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: 0.06 + i * 0.035, duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-                      >
-                        <a
-                          href={`#${s.id}`}
-                          onClick={() => close()}
-                          aria-current={on ? "location" : undefined}
-                          className={`group flex min-h-[60px] items-center gap-4 rounded-[20px] px-4 no-underline transition-colors ${
-                            on ? "bg-white/[0.06]" : "hover:bg-white/[0.04]"
-                          }`}
-                        >
-                          <span className="w-5 text-caption text-text-subtle tabular-nums">{String(i + 1).padStart(2, "0")}</span>
-                          <span className="flex flex-1 flex-col">
-                            <span className={`text-[26px] leading-[30px] font-medium tracking-[-0.03em] ${on ? "text-text" : "text-text-muted"}`}>
-                              {on ? <em className="font-serif font-light">{s.label}</em> : s.label}
-                            </span>
-                            <span className="text-caption text-text-subtle">{s.sub}</span>
-                          </span>
-                          {on && <span aria-hidden="true" className="island-dot" />}
-                        </a>
-                      </motion.li>
-                    );
-                  })}
-                </ul>
-              </nav>
-
-              <motion.a
-                href="#contact"
-                onClick={() => close()}
-                initial={{ opacity: 0, y: 14 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.06 + sections.length * 0.035, duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-                className="mt-2 flex min-h-[56px] items-center justify-between rounded-[22px] bg-[image:var(--gradient-ember)] px-5 text-label font-semibold text-on-ember no-underline shadow-glow-ember"
+          {/* Sheet grows above the pill when open: the box smoothly expands. */}
+          <AnimatePresence initial={false}>
+            {open && (
+              <motion.div
+                key="sheet"
+                ref={sheet}
+                id="island-sheet"
+                role="dialog"
+                aria-modal="true"
+                aria-label="Sections"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={sheetFade}
+                className="p-2 pb-0"
               >
-                Contact
-                <span aria-hidden="true">→</span>
-              </motion.a>
-            </motion.div>
-          ) : (
-            <motion.button
-              key="pill"
-              ref={pill}
-              type="button"
-              onClick={() => setOpen(true)}
-              aria-expanded={false}
-              aria-label={`Open sections. Now in: ${label}`}
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={pillFade}
-              className="flex h-[52px] items-center gap-3 pr-1.5 pl-5 text-text"
-            >
-              <span aria-hidden="true" className="island-dot" />
-              <span className="relative block h-5 min-w-[76px] overflow-hidden text-left text-label font-medium tracking-[-0.01em]">
-                <AnimatePresence mode="popLayout" initial={false}>
-                  <motion.span
-                    key={label}
-                    className="block"
-                    initial={{ y: 20, opacity: 0 }}
-                    animate={{ y: 0, opacity: 1 }}
-                    exit={{ y: -20, opacity: 0 }}
-                    transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-                  >
-                    {label}
-                  </motion.span>
-                </AnimatePresence>
-              </span>
-              <span aria-hidden="true" className="inline-flex size-10 items-center justify-center rounded-full bg-white/[0.07]">
-                <span className="relative block h-2.5 w-4">
-                  <span className="absolute inset-x-0 top-0 h-[1.5px] rounded-full bg-current" />
-                  <span className="absolute right-0 bottom-0 h-[1.5px] w-2.5 rounded-full bg-current" />
-                </span>
-              </span>
-            </motion.button>
-          )}
+                <nav aria-label="Sections">
+                  <ul className="m-0 list-none p-0">
+                    {sections.map((s, i) => {
+                      const on = active === s.id;
+                      return (
+                        <li key={s.id}>
+                          <a
+                            href={`#${s.id}`}
+                            onClick={() => close()}
+                            aria-current={on ? "location" : undefined}
+                            className={`group flex min-h-[56px] items-center gap-4 rounded-[18px] px-4 no-underline transition-colors ${
+                              on ? "bg-white/[0.06]" : "hover:bg-white/[0.04]"
+                            }`}
+                          >
+                            <span className="w-5 text-caption text-text-subtle tabular-nums">{String(i + 1).padStart(2, "0")}</span>
+                            <span className="flex flex-1 flex-col">
+                              <span className={`text-[22px] leading-[28px] font-medium tracking-[-0.03em] ${on ? "text-text" : "text-text-muted"}`}>
+                                {on ? <em className="font-serif font-light">{s.label}</em> : s.label}
+                              </span>
+                              <span className="text-caption text-text-subtle">{s.sub}</span>
+                            </span>
+                            {on && <span aria-hidden="true" className="island-dot" />}
+                          </a>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </nav>
+
+                <a
+                  href="#contact"
+                  onClick={() => close()}
+                  className="mt-2 flex min-h-[52px] items-center justify-between rounded-[20px] bg-[image:var(--gradient-ember)] px-5 text-label font-semibold text-on-ember no-underline shadow-glow-ember"
+                >
+                  Contact
+                  <span aria-hidden="true">→</span>
+                </a>
+              </motion.div>
+            )}
           </AnimatePresence>
 
-          {/* Scroll progress along the bottom edge of the pill */}
-          {!open && (
+          {/* Pill (toggle) is always at the bottom of the island. */}
+          <button
+            ref={pill}
+            type="button"
+            onClick={() => setOpen((v) => !v)}
+            aria-expanded={open}
+            aria-controls="island-sheet"
+            aria-label={open ? "Close sections" : `Open sections. Now in: ${label}`}
+            className={`flex h-[52px] w-full items-center gap-3 pr-1.5 pl-5 text-text ${open ? "border-t border-line" : ""}`}
+          >
+            <span aria-hidden="true" className="island-dot" />
+            <span className="relative block h-5 min-w-[76px] flex-1 overflow-hidden text-left text-label font-medium tracking-[-0.01em]">
+              <AnimatePresence mode="popLayout" initial={false}>
+                <motion.span
+                  key={open ? "menu-open" : label}
+                  className="block"
+                  initial={{ y: 18, opacity: 0 }}
+                  animate={{ y: 0, opacity: 1 }}
+                  exit={{ y: -18, opacity: 0 }}
+                  transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+                >
+                  {open ? "Menu" : label}
+                </motion.span>
+              </AnimatePresence>
+            </span>
             <motion.span
               aria-hidden="true"
-              className="absolute inset-x-5 bottom-0 h-px"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.3, delay: 0.45 }}
+              animate={{ rotate: open ? 45 : 0 }}
+              transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+              className="inline-flex size-10 items-center justify-center rounded-full bg-white/[0.07]"
             >
-              <motion.span
-                className="block h-full origin-left bg-[image:var(--gradient-ember)]"
-                style={{ scaleX: progress }}
-              />
+              <span className="relative block h-3.5 w-3.5">
+                <span className="absolute inset-x-0 top-1/2 h-[1.5px] -translate-y-1/2 rounded-full bg-current" />
+                <span className="absolute inset-y-0 left-1/2 w-[1.5px] -translate-x-1/2 rounded-full bg-current" />
+              </span>
             </motion.span>
-          )}
+          </button>
+
+          {/* Scroll progress rides the bottom of the pill while closed. */}
+          <AnimatePresence>
+            {!open && (
+              <motion.span
+                key="progress"
+                aria-hidden="true"
+                className="absolute inset-x-5 bottom-0 h-px"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.2 }}
+              >
+                <motion.span
+                  className="block h-full origin-left bg-[image:var(--gradient-ember)]"
+                  style={{ scaleX: progress }}
+                />
+              </motion.span>
+            )}
+          </AnimatePresence>
         </motion.div>
       </div>
     </div>
