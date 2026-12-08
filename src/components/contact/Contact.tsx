@@ -95,7 +95,7 @@ export function Contact() {
       </div>
 
       {/* Footer */}
-      <footer className="mx-auto mt-28 flex max-w-page items-center justify-between gap-4 border-t border-line px-6 py-8 text-caption text-text-subtle md:mt-40 md:px-12">
+      <footer className="mx-auto mt-28 flex max-w-page items-center justify-between gap-4 border-t border-line px-6 pt-8 pb-28 text-caption text-text-subtle md:mt-40 md:px-12 md:pb-8">
         <span>© {new Date().getFullYear()} Denzel</span>
         <a href="#top" className="group inline-flex min-h-tap shrink-0 items-center gap-2 text-text-muted no-underline hover:text-text">
           Back to top
