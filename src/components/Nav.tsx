@@ -272,9 +272,16 @@ function MobileIsland() {
           {!open && (
             <motion.span
               aria-hidden="true"
-              className="absolute inset-x-5 bottom-0 h-px origin-left bg-[image:var(--gradient-ember)]"
-              style={{ scaleX: progress }}
-            />
+              className="absolute inset-x-5 bottom-0 h-px"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.3, delay: 0.45 }}
+            >
+              <motion.span
+                className="block h-full origin-left bg-[image:var(--gradient-ember)]"
+                style={{ scaleX: progress }}
+              />
+            </motion.span>
           )}
         </motion.div>
       </div>
