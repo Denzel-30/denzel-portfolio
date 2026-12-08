@@ -223,28 +223,14 @@ function MobileIsland() {
                   </ul>
                 </nav>
 
-                <motion.a
+                <a
                   href="#contact"
                   onClick={() => close()}
-                  whileTap={{ scale: 0.98 }}
-                  className="group relative mt-3 flex min-h-[60px] items-center justify-between overflow-hidden rounded-[22px] bg-[image:var(--gradient-ember)] pr-2 pl-5 text-on-ember no-underline shadow-glow-ember"
+                  className="mt-2 flex min-h-[52px] items-center justify-between rounded-[20px] bg-[linear-gradient(90deg,#c25518,#c23064)] px-5 text-label font-semibold text-on-ember no-underline"
                 >
-                  <span className="flex items-center gap-3">
-                    <svg aria-hidden="true" viewBox="0 0 20 20" className="size-5 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-                      <rect x="2.5" y="4.5" width="15" height="11" rx="2" />
-                      <path d="M3 6l7 5 7-5" />
-                    </svg>
-                    <span className="text-[17px] font-semibold tracking-[-0.01em]">Get in touch</span>
-                  </span>
-                  <span
-                    aria-hidden="true"
-                    className="inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-white/20 transition-transform duration-300 ease-out-expo group-hover:translate-x-0.5"
-                  >
-                    <svg viewBox="0 0 16 16" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                      <path d="M3 8h10M9 4l4 4-4 4" />
-                    </svg>
-                  </span>
-                </motion.a>
+                  Contact
+                  <span aria-hidden="true">→</span>
+                </a>
               </motion.div>
             ) : (
               <motion.button
