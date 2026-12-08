@@ -130,7 +130,7 @@ export function HeroContent({ lens = false }: { lens?: boolean }) {
 
       {/* Bottom meta row */}
       <div className="hero-vanish">
-      <div className="hero-fade mx-auto w-full max-w-page px-6 pb-6 md:px-12" style={{ animationDelay: "800ms" }}>
+      <div className="hero-fade mx-auto w-full max-w-page px-6 pb-24 md:px-12 md:pb-6" style={{ animationDelay: "800ms" }}>
         <div className="flex items-center justify-between gap-6 border-t border-line pt-5 text-body-sm text-text-subtle">
           <p className="m-0">
             Based in Metro Manila{" "}
