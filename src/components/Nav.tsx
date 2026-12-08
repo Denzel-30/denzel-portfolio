@@ -104,11 +104,16 @@ function MobileIsland() {
   const label =
     active === "top" ? "Menu" : active === "contact" ? "Contact" : sections.find((s) => s.id === active)?.label ?? "Menu";
 
-  // Escape closes; focus the first section when the sheet opens. Resize past
-  // the desktop breakpoint closes too, so the state doesn't leak when rotating.
+  // Escape closes; move focus into the sheet when it opens (so a screen
+  // reader announces it, and keyboard focus isn't lost when the pill it
+  // replaces leaves the DOM). Focus the dialog itself, not the first link:
+  // that avoids a visible focus ring blowing up around "Work" on every tap
+  // open, while real Tab-key users inside the sheet still get normal rings.
+  // Resize past the desktop breakpoint closes too, so state doesn't leak
+  // when rotating.
   useEffect(() => {
     if (!open) return;
-    sheet.current?.querySelector("a")?.focus();
+    sheet.current?.focus();
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setOpen(false);
     };
@@ -148,7 +153,8 @@ function MobileIsland() {
               role="dialog"
               aria-modal="true"
               aria-label="Sections"
-              className="relative p-2 pt-12"
+              tabIndex={-1}
+              className="relative p-2 pt-12 outline-none"
             >
               {/* Top row: section-name eyebrow, floating close. */}
               <span className="absolute top-[18px] left-5 text-eyebrow font-semibold tracking-[0.06em] text-text-subtle uppercase">
