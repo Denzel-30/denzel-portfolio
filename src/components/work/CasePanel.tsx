@@ -46,6 +46,8 @@ export function CasePanel({ project, onClose, returnFocus }: Props) {
     tl.current?.timeScale(1).play(0);
     window.__lenis?.stop();
     document.documentElement.style.overflow = "hidden";
+    if (panel.current) panel.current.scrollTop = 0;
+    panel.current?.querySelectorAll<HTMLElement>('[role="region"]').forEach((r) => { r.scrollLeft = 0; });
     const id = requestAnimationFrame(() => {
       panel.current?.querySelector<HTMLElement>("[data-close]")?.focus({ preventScroll: true });
     });
