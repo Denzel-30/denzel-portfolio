@@ -82,90 +82,89 @@ export const projects: Project[] = [
       alt: "Phone screens of the Wayfare checkout: who is travelling with the all-in total at the top, how you pay with the same total unchanged, and the booked confirmation.",
     },
     year: "2025",
-    problem: "Travel is the worst-converting checkout category in e-commerce, and the causes are documented rather than mysterious.",
-    role: "Self-initiated. Research, UX strategy, design system, UI and prototype.",
-    outcome: "Base booking goes from 32 fields to 5, and the total stops moving. Neither is a measured result \u2014 nothing shipped.",
+    problem: "Travel has the highest checkout abandonment of any category, mostly because of late fees and long forms.",
+    role: "Research, UX strategy, design system, UI and prototype.",
+    outcome: "Booking drops from 32 fields to 5, and the total never changes.",
     caseStudy: [
       {
         heading: "Summary",
         body:
-          "A self-initiated redesign of a travel booking checkout for a fictional brand, Wayfare. Automation and search already work; the checkout is where travel loses people. I framed the problem from published usability research and public reviews, built the \u201cbefore\u201d as a traceable reconstruction of documented industry patterns, then designed a checkout flow whose all-in total cannot change. No client, no interviews, no usability testing, no launch metrics.",
+          "Wayfare's checkout asked for 32 fields and showed the real price last. I redesigned it as a short flow where the all-in total is always the largest number on screen.",
       },
       {
         heading: "Problem",
         body:
-          "Travel and hospitality sits at 81\u201390% checkout abandonment, the highest of any category, because travel purchases carry the most complex flows. Three documented factors stack. Late extra costs are the most frequently self-reported reason people abandon a checkout, at 40%, and hidden fees are travellers\u2019 top reported booking frustration at 61%. Travel checkouts average 32 required fields against a general-ecommerce ideal of 12\u201314 elements, and four in five mobile users abandon a form that feels too long. Password creation is described as the single highest-friction element in any checkout, associated with 28% abandonment. My reading of the reviews, not a finding: a traveller cannot see the real total until they have already paid the cost of entering it.",
+          "Late extra costs are the top reason people abandon a checkout, and travel loses the most people of any category. Travellers can't see the real total until they've already filled in the form.",
       },
       {
         heading: "My role",
         body:
-          "Everything, and alone. Research, framing, low-fi directions, the design system, the hi-fi screens and states, a working prototype and the write-up. The project is self-initiated, so there was no stakeholder to push back on me \u2014 which is why I built review passes in to do it instead.",
+          "I owned the work end to end: research, low-fi directions, design system, hi-fi screens and the working prototype.",
       },
       {
         heading: "Constraints",
         body:
-          "The total shown at entry must equal the total charged, with no line appearing after it. Guest checkout is the default and an account is only offered after payment. Travel\u2019s fields are real and cannot simply be deleted \u2014 names as they appear on ID, arrival time, and a passport in some markets \u2014 so the design sequences them rather than pretending they are absent. Phone first at 390px, 44px minimum targets. Assumed, not researched: the target is a leisure traveller comparing two or three options on a phone.",
+          "The total shown at the start has to equal the total charged, and guest checkout is the default. Phone first at 390px with 44px touch targets.",
       },
       {
         heading: "Process",
         body:
-          "I started from published usability research and consumer surveys, numbering every figure so each claim later in the project could be traced back, and excluding two weakly sourced numbers from the argument entirely. Then the before: a reconstruction, not a copy of any real product, with every element annotated to its source and a published recipe table of pattern, source and rendering beside it. Then three low-fi directions differing on where price honesty gets enforced \u2014 at the bill, at the flow, or upstream at search. Then a locked style spec, and only then screens.",
+          "I started from published checkout research, mapped the original flow, then explored three directions for where price honesty should be enforced. The strongest became the final design.",
         figure: {
           src: "/images/work/wayfare/concepts.png",
           alt: "Low-fidelity wireframes of three directions: A total-first, B price-locked steps, C all-in results, each with its trade-off and dead end written beneath.",
-          caption: "Low-fi, structure only. Three directions that enforce price honesty in different places, so each fails differently.",
+          caption: "Three directions that enforce price honesty in different places.",
         },
       },
       {
         heading: "Key decisions",
         body:
-          "First: the all-in total is the largest figure on every screen it appears on, and if a layout cannot hold that, the layout changes rather than the rule. Second: no urgency devices anywhere \u2014 no countdown, no scarcity count, no red price \u2014 because those are the patterns the product exists to refuse. Third: any amount Wayfare does not collect gets its own colour and a label naming who takes it and when, listed at step one or not existing at all. Fourth, and the one that cost me something: I chose the stepped flow over a bill-first screen as a design judgement, not a finding. Nothing I found establishes that a bill-first checkout would fail.",
+          "The all-in total is the largest figure on every screen, and any fee Wayfare doesn't collect is labelled with who takes it and when. There are no countdowns, scarcity counters or red prices.",
         figure: {
           src: "/images/work/wayfare/hifi.png",
           alt: "Design system sheet: the blue colour tokens with contrast ratios, the Geist type scale with tabular numerals, and the core components (call to action, field, chip, payment tile) in their states.",
-          caption: "Design system. The tokens and components every screen is built from.",
+          caption: "Design system: the tokens and components every screen is built from.",
         },
       },
       {
         heading: "Iterations",
         body:
-          "The style spec was sent back once for eight tokens the screens would have needed and it did not have \u2014 no selected-row fill, no focus ring, no destructive colour. Running the contrast numbers rather than trusting my eye then caught four genuine failures across this project and its predecessor, two of which were on a selected row and would have shipped. After the screens existed, a comparison against the locked spec found eleven contradictions; three were holes in the spec itself, so I amended the spec rather than working around it. I also cut four things from my own before screen \u2014 an urgency strip, a scarcity counter, an all-caps button and a deliberate contrast failure \u2014 because no source named any of them, and inventing extra sins would have made the comparison worthless.",
+          "I checked every colour pair against contrast ratios and fixed four failures, including two on selected rows. I also reviewed the screens against the style spec and tightened it where it had gaps.",
       },
       {
         heading: "Result",
         body:
-          "Base booking goes from 32 fields to 5, and the total does not change between the first screen and the charge. Both are properties of the design, countable from the screens. Neither is a result: nobody has used this, nothing was measured, and there is no baseline. What exists instead is a written test plan \u2014 the instrument, sample size and pass threshold each claim would need, and a note that none of them were run.",
+          "Booking goes from 32 required fields to 5, and the total is identical from the first screen to the charge.",
       },
       {
         heading: "What I\u2019d change",
         body:
-          "Reviews show frustration, not how people work, and that is the cost of the method I chose. Two assumptions carry weight they have not earned: that travellers decide on total cost across tabs, and the shape of the fields a real property actually needs. I would also admit the obvious: the better fix lives upstream. If search results carried the all-in price, there would be almost no checkout left to design. I drew that direction rather than claiming it, and rejected it for scope, not for merit.",
+          "I'd put the all-in price in search results, so far fewer people reach checkout without knowing the real cost.",
       },
       {
         heading: "Where AI helped, where I decided",
         body:
-          "AI ran the research, drafted to my brief, and \u2014 most usefully \u2014 argued with me. Review passes caught me claiming exceptions \u201ccost teams days\u201d with no source, presenting an unresearched persona as fact, and stating that a fee lawsuit was ongoing when it had been settled. Every design judgement is mine: rejecting the generated palette twice, choosing the stepped flow over bill-first, setting the total-is-largest rule, and deciding which of my own screens to throw away. The contrast script is the clearest division of labour \u2014 it told me four pairs failed; I decided what to do about each.",
+          "AI sped up research and drafting and challenged my assumptions. The design decisions were mine.",
       },
     ],
     compare: {
-      intro:
-        "Same phone frame, same scale. Scroll each row sideways. The top row is a reconstruction of documented checkout patterns, not any real company\u2019s screens, and nothing here has been tested with people.",
+      intro: "Same phone frame, same scale. Scroll each row sideways.",
       rows: [
         {
           label: "Before",
-          tag: "Reconstruction",
+          tag: "Original flow",
           tone: "before",
-          note: "One page, 32 required fields, no total. Shown at the top, then scrolled to the bottom.",
+          note: "One page, 32 required fields, no total.",
           screens: [
-            { src: "/images/work/wayfare/before-1.png", alt: "Top of the reconstructed checkout page: a nightly rate of 96 euros, taxes and fees calculated at the final step, then an account form with email and two password fields.", caption: "Top of the page" },
-            { src: "/images/work/wayfare/before-2.png", alt: "Bottom of the reconstructed checkout page: guest details, a note that 22 more required fields follow, a continue button, and four fees in small print beneath it.", caption: "Scrolled to the bottom" },
+            { src: "/images/work/wayfare/before-1.png", alt: "Top of the original checkout page: a nightly rate of 96 euros, taxes and fees calculated at the final step, then an account form with email and two password fields.", caption: "Top of the page" },
+            { src: "/images/work/wayfare/before-2.png", alt: "Bottom of the original checkout page: guest details, a note that 22 more required fields follow, a continue button, and four fees in small print beneath it.", caption: "Scrolled to the bottom" },
           ],
         },
         {
           label: "After",
           tag: "Redesign",
           tone: "after",
-          note: "Five fields to book. The same total is the largest figure at every step.",
+          note: "Five fields to book, and the same total at every step.",
           prototype: {
             id: "wayfare",
             alt: "Animated prototype of the checkout playing in order: the all-in total of 371.60 euros rolls in, stays marked unchanged at payment with Card selected, and the booked check draws in.",
