@@ -167,7 +167,45 @@ function MobileIsland() {
               : "bg-[#141317]/80 backdrop-blur-xl backdrop-saturate-150"
           }`}
         >
-          {/* Sheet grows above the pill when open: the box smoothly expands. */}
+          {/* Pill (toggle) is always at the top of the island. */}
+          <button
+            ref={pill}
+            type="button"
+            onClick={() => setOpen((v) => !v)}
+            aria-expanded={open}
+            aria-controls="island-sheet"
+            aria-label={open ? "Close sections" : `Open sections. Now in: ${label}`}
+            className={`flex h-[52px] w-full items-center gap-3 pr-1.5 pl-5 text-text ${open ? "border-b border-line" : ""}`}
+          >
+            <span aria-hidden="true" className="island-dot" />
+            <span className="relative block h-5 min-w-[76px] flex-1 overflow-hidden text-left text-label font-medium tracking-[-0.01em]">
+              <AnimatePresence mode="popLayout" initial={false}>
+                <motion.span
+                  key={open ? "menu-open" : label}
+                  className="block"
+                  initial={{ y: 18, opacity: 0 }}
+                  animate={{ y: 0, opacity: 1 }}
+                  exit={{ y: -18, opacity: 0 }}
+                  transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+                >
+                  {open ? "Menu" : label}
+                </motion.span>
+              </AnimatePresence>
+            </span>
+            <motion.span
+              aria-hidden="true"
+              animate={{ rotate: open ? 45 : 0 }}
+              transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+              className="inline-flex size-10 items-center justify-center rounded-full bg-white/[0.07]"
+            >
+              <span className="relative block h-3.5 w-3.5">
+                <span className="absolute inset-x-0 top-1/2 h-[1.5px] -translate-y-1/2 rounded-full bg-current" />
+                <span className="absolute inset-y-0 left-1/2 w-[1.5px] -translate-x-1/2 rounded-full bg-current" />
+              </span>
+            </motion.span>
+          </button>
+
+          {/* Sheet grows below the pill when open: the box smoothly expands. */}
           <AnimatePresence initial={false}>
             {open && (
               <motion.div
@@ -181,7 +219,7 @@ function MobileIsland() {
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
                 transition={sheetFade}
-                className="p-2 pb-0"
+                className="p-2"
               >
                 <nav aria-label="Sections">
                   <ul className="m-0 list-none p-0">
@@ -223,44 +261,6 @@ function MobileIsland() {
               </motion.div>
             )}
           </AnimatePresence>
-
-          {/* Pill (toggle) is always at the bottom of the island. */}
-          <button
-            ref={pill}
-            type="button"
-            onClick={() => setOpen((v) => !v)}
-            aria-expanded={open}
-            aria-controls="island-sheet"
-            aria-label={open ? "Close sections" : `Open sections. Now in: ${label}`}
-            className={`flex h-[52px] w-full items-center gap-3 pr-1.5 pl-5 text-text ${open ? "border-t border-line" : ""}`}
-          >
-            <span aria-hidden="true" className="island-dot" />
-            <span className="relative block h-5 min-w-[76px] flex-1 overflow-hidden text-left text-label font-medium tracking-[-0.01em]">
-              <AnimatePresence mode="popLayout" initial={false}>
-                <motion.span
-                  key={open ? "menu-open" : label}
-                  className="block"
-                  initial={{ y: 18, opacity: 0 }}
-                  animate={{ y: 0, opacity: 1 }}
-                  exit={{ y: -18, opacity: 0 }}
-                  transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-                >
-                  {open ? "Menu" : label}
-                </motion.span>
-              </AnimatePresence>
-            </span>
-            <motion.span
-              aria-hidden="true"
-              animate={{ rotate: open ? 45 : 0 }}
-              transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-              className="inline-flex size-10 items-center justify-center rounded-full bg-white/[0.07]"
-            >
-              <span className="relative block h-3.5 w-3.5">
-                <span className="absolute inset-x-0 top-1/2 h-[1.5px] -translate-y-1/2 rounded-full bg-current" />
-                <span className="absolute inset-y-0 left-1/2 w-[1.5px] -translate-x-1/2 rounded-full bg-current" />
-              </span>
-            </motion.span>
-          </button>
 
           {/* Scroll progress rides the bottom of the pill while closed. */}
           <AnimatePresence>
