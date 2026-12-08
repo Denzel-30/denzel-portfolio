@@ -96,13 +96,7 @@ export function Contact() {
 
       {/* Footer */}
       <footer className="mx-auto mt-28 flex max-w-page items-center justify-between gap-4 border-t border-line px-6 py-8 text-caption text-text-subtle md:mt-40 md:px-12">
-        <div className="flex flex-col gap-1 md:flex-row md:items-center md:gap-6">
-          <span className="flex items-center gap-2">
-            <span className="size-1.5 rounded-full bg-ember-orange shadow-[0_0_8px_#ff6a1a]" />
-            Manila
-          </span>
-          <span>© {new Date().getFullYear()} Denzel</span>
-        </div>
+        <span>© {new Date().getFullYear()} Denzel</span>
         <a href="#top" className="group inline-flex min-h-tap shrink-0 items-center gap-2 text-text-muted no-underline hover:text-text">
           Back to top
           <span className="transition-transform duration-500 ease-out-expo group-hover:-translate-y-1">↑</span>
