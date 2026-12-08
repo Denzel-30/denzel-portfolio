@@ -16,7 +16,7 @@ export type Project = {
   /** Card and panel cover. Falls back to a placeholder when absent. */
   cover?: { src: string; alt: string };
   /** Full case study, shown in the side panel. A section can carry one figure. */
-  caseStudy: { heading: string; body: string; figure?: { src: string; alt: string; caption: string } }[];
+  caseStudy: { heading: string; body: string; figure?: { src: string; alt: string; caption: string; /** Optional screen recording; src is then its poster frame. */ video?: string } }[];
   /** Rows of screens shown side by side in the panel, each scrolling sideways. */
   compare?: { intro: string; rows: ScreenRow[] };
   /** Live artefacts for this project: a design canvas, a design system, a prototype. */
@@ -119,6 +119,12 @@ export const projects: Project[] = [
         heading: "Key decisions",
         body:
           "First: the all-in total is the largest figure on every screen it appears on, and if a layout cannot hold that, the layout changes rather than the rule. Second: no urgency devices anywhere \u2014 no countdown, no scarcity count, no red price \u2014 because those are the patterns the product exists to refuse. Third: any amount Wayfare does not collect gets its own colour and a label naming who takes it and when, listed at step one or not existing at all. Fourth, and the one that cost me something: I chose the stepped flow over a bill-first screen as a design judgement, not a finding. Nothing I found establishes that a bill-first checkout would fail.",
+        figure: {
+          src: "/images/work/wayfare/after-1.png",
+          video: "/images/work/wayfare/motion.mp4",
+          alt: "Screen recording of the three checkout steps: the all-in total of 371.60 euros rolls in digit by digit, stays marked unchanged at payment, and the booked check draws in.",
+          caption: "The three steps in motion. The total lands first and then stays put; the rest of the movement only confirms. A prototype recording, not a shipped product.",
+        },
       },
       {
         heading: "Iterations",
@@ -162,14 +168,14 @@ export const projects: Project[] = [
           note: "Three steps, five fields. The same total is the largest figure on every one.",
           screens: [
             { src: "/images/work/wayfare/after-1.png", alt: "Step 1 of 3, who is travelling: the all-in total of 371.60 euros with every fee itemised, then first name, last name, email and an optional arrival time.", caption: "1 \u00b7 Who\u2019s travelling" },
-            { src: "/images/work/wayfare/after-2.png", alt: "Step 2 of 3, how you pay: the total marked unchanged, payment method choices, card fields and a pay button showing the same amount.", caption: "2 \u00b7 How you pay" },
+            { src: "/images/work/wayfare/after-2.png", alt: "Step 2 of 3, how you pay: the total marked unchanged, four payment method tiles with Card selected, card fields and a pay button showing the same amount.", caption: "2 \u00b7 How you pay" },
             { src: "/images/work/wayfare/after-3.png", alt: "Step 3 of 3, booked: 350.60 euros charged to the card, 21 euros due at the hotel, a 371.60 euro total for the trip, and an optional account offer.", caption: "3 \u00b7 Booked" },
           ],
         },
       ],
     },
     links: [
-      { label: "Design canvas \u2014 9 artboards", href: "https://claude.ai/artifact/35u47ALu8chb5Kg4igRKP2" },
+      { label: "Design canvas \u2014 10 artboards", href: "https://claude.ai/artifact/35u47ALu8chb5Kg4igRKP2" },
       { label: "Wayfare design system", href: "https://claude.ai/artifact/HMqHUDRRaQpuB3CQetzB45" },
     ],
   },

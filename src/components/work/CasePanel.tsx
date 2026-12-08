@@ -4,6 +4,7 @@ import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { useEffect, useRef } from "react";
 import type { Project } from "@/content/projects";
+import { CaseVideo } from "./CaseVideo";
 import { ScreenRow } from "./ScreenRow";
 
 type Props = { project: Project | null; onClose: () => void; returnFocus: HTMLElement | null };
@@ -171,8 +172,12 @@ export function CasePanel({ project, onClose, returnFocus }: Props) {
               <p className="m-0 mt-3 max-w-measure text-body text-text-muted">{s.body}</p>
               {s.figure ? (
                 <figure className="m-0 mt-6">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={s.figure.src} alt={s.figure.alt} loading="lazy" decoding="async" className="block w-full rounded-md border border-line" />
+                  {s.figure.video ? (
+                    <CaseVideo src={s.figure.video} poster={s.figure.src} label={s.figure.alt} />
+                  ) : (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={s.figure.src} alt={s.figure.alt} loading="lazy" decoding="async" className="block w-full rounded-md border border-line" />
+                  )}
                   <figcaption className="mt-3 max-w-measure text-caption text-text-subtle">{s.figure.caption}</figcaption>
                 </figure>
               ) : null}
