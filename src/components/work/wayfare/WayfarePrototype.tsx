@@ -26,8 +26,10 @@ const slide: Variants = {
 /**
  * The Wayfare checkout as a small live prototype: the three real screens, played
  * in order with a tap on each call to action. Screen content animates with the
- * canvas's own CSS; Motion handles the step changes and the tap. It pauses off
- * screen, can be paused or stepped by hand, and waits on step 1 with reduced motion.
+ * canvas's own CSS; Motion handles the step changes and the tap. It loops on its
+ * own and rests while off screen. With reduced motion the screens crossfade with
+ * no slide, tap or entrance animation; the static screens beside it stay as the
+ * still reference.
  */
 export function WayfarePrototype({ alt, caption }: { alt: string; caption: string }) {
   const root = useRef<HTMLDivElement>(null);
@@ -37,15 +39,13 @@ export function WayfarePrototype({ alt, caption }: { alt: string; caption: strin
   const [run, setRun] = useState(0);
   const [dir, setDir] = useState(1);
   const [tapAt, setTapAt] = useState<number | null>(null);
-  const [userPaused, setUserPaused] = useState<boolean | null>(null);
-  const paused = userPaused ?? !!reduce;
-  const playing = !paused && inView;
+  const playing = inView;
 
   const go = useCallback((next: number, from: number) => {
-    setDir(next === from + 1 ? 1 : 0);
+    setDir(!reduce && next === from + 1 ? 1 : 0);
     setStep(next);
     setRun((r) => r + 1);
-  }, []);
+  }, [reduce]);
 
   useEffect(() => {
     if (!playing) return;
@@ -89,7 +89,7 @@ export function WayfarePrototype({ alt, caption }: { alt: string; caption: strin
             />
           </AnimatePresence>
           <AnimatePresence>
-            {playing && tapAt === run ? (
+            {playing && !reduce && tapAt === run ? (
               <motion.span
                 key={`tap-${run}`}
                 className="pointer-events-none absolute z-10 block h-14 w-14 rounded-full border-2 border-white/90 bg-[rgba(17,26,38,0.22)]"
@@ -104,36 +104,6 @@ export function WayfarePrototype({ alt, caption }: { alt: string; caption: strin
         </div>
       </div>
       <figcaption className="mt-2 text-caption text-text-subtle">{caption}</figcaption>
-      <div className="mt-1 flex items-center gap-1">
-        <button
-          type="button"
-          onClick={() => setUserPaused(!paused)}
-          className="inline-flex min-h-tap items-center gap-2 rounded-pill pr-3 text-caption font-medium text-text-muted hover:text-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-text"
-        >
-          <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
-            {paused ? <path d="M4 2.5v9l7.5-4.5z" fill="currentColor" /> : <path d="M4 2.5h2v9H4zM8 2.5h2v9H8z" fill="currentColor" />}
-          </svg>
-          {paused ? "Play" : "Pause"}
-        </button>
-        <div className="ml-auto flex" role="group" aria-label="Prototype step">
-          {STEPS.map((name, i) => (
-            <button
-              key={name}
-              type="button"
-              aria-label={`Step ${i + 1}, ${name}`}
-              aria-pressed={i === step}
-              onClick={() => go(i, step)}
-              className="group grid h-tap w-9 place-items-center rounded-pill focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-accent-text"
-            >
-              <span
-                className={`block h-2 rounded-pill transition-[width,background-color] duration-300 motion-reduce:transition-none ${
-                  i === step ? "w-5 bg-text" : "w-2 bg-line-strong group-hover:bg-text-muted"
-                }`}
-              />
-            </button>
-          ))}
-        </div>
-      </div>
     </figure>
   );
 }
