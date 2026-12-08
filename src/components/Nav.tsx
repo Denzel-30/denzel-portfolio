@@ -131,11 +131,11 @@ function MobileIsland() {
     if (refocus) requestAnimationFrame(() => pill.current?.focus());
   };
 
-  // One spring drives every size / rotate so the box feels like a single piece.
-  const ease = { type: "spring", bounce: 0.1, duration: 0.45 } as const;
-  const sheetFade = reducedMotion
-    ? { duration: 0 }
-    : ({ duration: 0.2, ease: [0.22, 1, 0.36, 1] as const });
+  // One critically-damped spring drives container size, opacity and scrim so
+  // open and close feel like one piece settling — no mixed easings, no bounce.
+  const spring = reducedMotion
+    ? ({ duration: 0 })
+    : ({ type: "spring" as const, bounce: 0, duration: 0.5 });
 
   return (
     <div className="md:hidden">
@@ -149,7 +149,7 @@ function MobileIsland() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.25 }}
+            transition={spring}
           />
         )}
       </AnimatePresence>
@@ -157,14 +157,12 @@ function MobileIsland() {
       <div className="pointer-events-none fixed inset-x-0 bottom-0 z-[61] flex justify-center px-3 pb-[max(14px,env(safe-area-inset-bottom))]">
         <motion.div
           layout
-          transition={ease}
+          transition={spring}
           initial={{ y: 90, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           style={{ borderRadius: 28 }}
-          className={`island pointer-events-auto relative flex flex-col overflow-hidden border border-line ${
-            open
-              ? "w-full max-w-[440px] bg-[#141317]/95"
-              : "bg-[#141317]/80 backdrop-blur-xl backdrop-saturate-150"
+          className={`island pointer-events-auto relative flex flex-col overflow-hidden border border-line bg-[#141317]/95 backdrop-blur-xl backdrop-saturate-150 ${
+            open ? "w-full max-w-[440px]" : ""
           }`}
         >
           <AnimatePresence mode="popLayout" initial={false}>
@@ -179,7 +177,7 @@ function MobileIsland() {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
-                transition={sheetFade}
+                transition={spring}
                 className="relative p-2 pt-12"
               >
                 {/* Top row: section-name eyebrow, floating close. */}
@@ -258,7 +256,7 @@ function MobileIsland() {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
-                transition={{ duration: 0.18 }}
+                transition={spring}
                 className="flex h-[52px] items-center gap-3 pr-1.5 pl-5 text-text"
               >
                 <span aria-hidden="true" className="island-dot" />
