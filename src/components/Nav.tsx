@@ -182,7 +182,10 @@ function MobileIsland() {
                 transition={sheetFade}
                 className="relative p-2 pt-12"
               >
-                {/* Small floating close, subtle enough not to anchor the layout. */}
+                {/* Top row: section-name eyebrow, floating close. */}
+                <span className="absolute top-[18px] left-5 text-eyebrow font-semibold tracking-[0.06em] text-text-subtle uppercase">
+                  Sections
+                </span>
                 <button
                   type="button"
                   onClick={() => close(true)}
