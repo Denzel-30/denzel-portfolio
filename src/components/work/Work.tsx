@@ -110,7 +110,7 @@ export function Work() {
   return (
     <section ref={root} id="work" aria-labelledby="work-title" className="relative">
       <div data-work-pin className="relative lg:flex lg:h-svh lg:items-center lg:overflow-hidden">
-        <div data-track className="relative flex flex-col gap-6 px-6 py-24 md:px-12 lg:mt-12 lg:h-[74svh] lg:flex-row lg:gap-8 lg:py-0 lg:pr-[8vw] lg:[perspective:1400px]">
+        <div data-track className="relative flex flex-col gap-6 px-6 py-24 md:px-12 lg:mt-12 lg:h-[62svh] lg:max-h-[600px] lg:flex-row lg:gap-8 lg:py-0 lg:pr-[8vw] lg:[perspective:1400px]">
           {/* Intro panel */}
           <div className="flex shrink-0 flex-col justify-between lg:w-[34vw] lg:max-w-[520px] lg:pr-8">
             <div>
@@ -132,7 +132,7 @@ export function Work() {
           </div>
 
           {projects.map((p) => (
-            <div key={p.slug} data-work-item className="shrink-0 lg:h-full lg:w-[38vw] lg:max-w-[600px] lg:min-w-[440px]">
+            <div key={p.slug} data-work-item className="shrink-0 lg:h-full lg:w-[28vw] lg:max-w-[440px] lg:min-w-[360px]">
               <WorkCard
                 project={p}
                 onOpen={(el) => { setOpener(el); setOpen(p); }}
