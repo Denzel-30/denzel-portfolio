@@ -313,11 +313,14 @@ export const projects: Project[] = [
     },
     gallery: {
       title: "On the desktop",
-      intro: "The same system with more room: the trade list with a detail panel, the full log form, and a trade reviewed against its rules.",
+      intro: "Each desktop screen at a normal window size, with its scrolled-down view beneath.",
       shots: [
-        { src: "/images/work/truline/desktop-trades.png", alt: "Trades on desktop: a sidebar, the full trade list with result in R, rules kept and a thumbnail per row, and a detail panel grading the selected trade.", caption: "Trade list with a detail panel — the view you live in." },
-        { src: "/images/work/truline/desktop-log.png", alt: "Logging a trade on desktop: the trade form with instrument, prices and R computed, rule grading as Kept, Broken or N/A, and an optional context section for setup, feeling and a chart screenshot.", caption: "The full log form: prices, rule grades and optional context, with R computed live." },
-        { src: "/images/work/truline/desktop.png", alt: "A trade reviewed on desktop: the result in R, the ring of rules kept, the scorecard, and a panel explaining the broken rule.", caption: "A trade reviewed against your own rules." },
+        { src: "/images/work/truline/desktop-trades-top.png", alt: "Trades on desktop: a sidebar, the trade list with result in R, rules kept and a thumbnail per row, and a detail panel grading the selected trade on the right.", caption: "Trade list, with the selected trade graded on the right." },
+        { src: "/images/work/truline/desktop-trades-scroll.png", alt: "The same trades screen scrolled down, showing more rows of the list above the footer.", caption: "Scrolled down through the list." },
+        { src: "/images/work/truline/desktop-log-top.png", alt: "Logging a trade on desktop: the trade form with instrument, direction, prices, and R computed live in a panel on the right.", caption: "Log a trade: the form, with R computed live on the right." },
+        { src: "/images/work/truline/desktop-log-scroll.png", alt: "The log screen scrolled down to rule grading as Kept, Broken or N/A and an optional context section for setup, feeling, a chart screenshot and a note.", caption: "Scrolled down: rule grading and optional context." },
+        { src: "/images/work/truline/desktop-review-top.png", alt: "A trade reviewed on desktop: result in R, rules kept, a mentor question, and a panel explaining why a rule broke.", caption: "A trade reviewed: result, rules kept, and why a rule broke." },
+        { src: "/images/work/truline/desktop-review-scroll.png", alt: "The review screen scrolled down to the full scorecard, a candlestick chart kept as evidence, and the trade note.", caption: "Scrolled down: the scorecard, chart evidence and note." },
       ],
     },
   },
