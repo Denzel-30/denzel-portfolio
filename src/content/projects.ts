@@ -189,7 +189,7 @@ export const projects: Project[] = [
     tags: ["Trading", "Mobile & desktop", "Design system"],
     cover: {
       src: "/images/work/truline/cover.png",
-      alt: "Truline's Mentor dashboard on a laptop, dark mode: trade count, win rate, average R and rules kept, above an edge-drift chart, each figure marked Tentative.",
+      alt: "Truline's dark dashboard under the wordmark: total R over 46 trades with a green-and-red bar chart of R per trade, an 86% rules-kept ring, and a breakdown of win rate and average R by rule.",
     },
     year: "2026",
     problem: "Most trading journals hand out generic advice or sit there as a spreadsheet, and none check a trade against the rules you set for yourself.",
@@ -315,7 +315,6 @@ export const projects: Project[] = [
         { src: "/images/work/truline/desktop-review-top.png", alt: "A trade reviewed on desktop: result in R, rules kept, a mentor question, and a panel explaining why a rule broke.", caption: "A trade reviewed: result, rules kept, and why a rule broke." },
         { src: "/images/work/truline/desktop-review-scroll.png", alt: "The review screen scrolled down to the full scorecard, a candlestick chart kept as evidence, and the trade note.", caption: "Scrolled down: the scorecard, chart evidence and note." },
         { src: "/images/work/truline/desktop-mentor-top.png", alt: "Mentor on desktop: total R over 46 trades with a green-and-red bar chart of R per trade, a rules-kept ring at 86 percent, win rate and average R, and a reflective question.", caption: "Mentor: R per trade, the rules-kept ring, and a question to sit with." },
-        { src: "/images/work/truline/desktop-mentor-scroll.png", alt: "The Mentor screen scrolled down to the all-rules table, with broken counts and average R when a rule is kept versus broken, and results broken down by setup.", caption: "Scrolled down: rule-by-rule grading and results by setup." },
       ],
     },
   },
