@@ -19,6 +19,8 @@ export type Project = {
   caseStudy: { heading: string; body: string; figure?: { src: string; alt: string; caption: string } }[];
   /** Rows of screens shown side by side in the panel, each scrolling sideways. */
   compare?: { title?: string; intro: string; rows: ScreenRow[] };
+  /** Full-width shots stacked in the panel, for wide (desktop) layouts. */
+  gallery?: { title: string; intro?: string; shots: { src: string; alt: string; caption: string }[] };
   /** Live artefacts for this project: a design canvas, a design system, a prototype. */
   links?: { label: string; href: string }[];
 };
@@ -229,9 +231,9 @@ export const projects: Project[] = [
         body:
           "Two calls shaped everything. Trades are graded against your own rules, not a generic checklist. And the mentor only counts and asks — it marks anything under a real sample size “Tentative” and never tells you what to trade.",
         figure: {
-          src: "/images/work/truline/desktop.png",
-          alt: "A trade reviewed on desktop: the result in R, the ring of rules kept, and the scorecard marking each rule kept, broken or N/A, with the same components as the phone.",
-          caption: "The same system on desktop: a trade reviewed against its own rules.",
+          src: "/images/work/truline/mentor-46.png",
+          alt: "Mentor at 46 trades: trade count, win rate and average R, every figure marked Tentative, above a note that the rolling average has drifted.",
+          caption: "Even at 46 trades the mentor marks everything “Tentative” — it counts and asks, never advises.",
         },
       },
       {
@@ -307,6 +309,15 @@ export const projects: Project[] = [
             { src: "/images/work/truline/settings.png", alt: "Settings: local storage use and an export reminder, since the data never leaves the device.", caption: "Settings & backup" },
           ],
         },
+      ],
+    },
+    gallery: {
+      title: "On the desktop",
+      intro: "The same system with more room: the trade list with a detail panel, the full log form, and a trade reviewed against its rules.",
+      shots: [
+        { src: "/images/work/truline/desktop-trades.png", alt: "Trades on desktop: a sidebar, the full trade list with result in R, rules kept and a thumbnail per row, and a detail panel grading the selected trade.", caption: "Trade list with a detail panel — the view you live in." },
+        { src: "/images/work/truline/desktop-log.png", alt: "Logging a trade on desktop: the trade form with instrument, prices and R computed, rule grading as Kept, Broken or N/A, and an optional context section for setup, feeling and a chart screenshot.", caption: "The full log form: prices, rule grades and optional context, with R computed live." },
+        { src: "/images/work/truline/desktop.png", alt: "A trade reviewed on desktop: the result in R, the ring of rules kept, the scorecard, and a panel explaining the broken rule.", caption: "A trade reviewed against your own rules." },
       ],
     },
   },

@@ -167,6 +167,24 @@ export function CasePanel({ project, onClose, returnFocus }: Props) {
             </section>
           ) : null}
 
+          {project.gallery ? (
+            <section data-panel-item className="mt-12">
+              <h3 className="m-0 text-h4 font-medium">{project.gallery.title}</h3>
+              {project.gallery.intro ? (
+                <p className="m-0 mt-3 max-w-measure text-body text-text-muted">{project.gallery.intro}</p>
+              ) : null}
+              <div className="mt-6 flex flex-col gap-8">
+                {project.gallery.shots.map((shot) => (
+                  <figure key={shot.src} className="m-0">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={shot.src} alt={shot.alt} loading="lazy" decoding="async" className="block w-full rounded-md border border-line" />
+                    <figcaption className="mt-3 max-w-measure text-caption text-text-subtle">{shot.caption}</figcaption>
+                  </figure>
+                ))}
+              </div>
+            </section>
+          ) : null}
+
           {project.caseStudy.map((s) => (
             <section key={s.heading} data-panel-item className="mt-12">
               <h3 className="m-0 text-h4 font-medium">{s.heading}</h3>
