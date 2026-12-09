@@ -159,7 +159,7 @@ export function CasePanel({ project, onClose, returnFocus }: Props) {
 
           {project.compare ? (
             <section data-panel-item className="mt-12">
-              <h3 className="m-0 text-h4 font-medium">Before and after</h3>
+              <h3 className="m-0 text-h4 font-medium">{project.compare.title ?? "Before and after"}</h3>
               <p className="m-0 mt-3 max-w-measure text-body text-text-muted">{project.compare.intro}</p>
               {project.compare.rows.map((r) => (
                 <ScreenRow key={r.label} row={r} />

@@ -18,7 +18,7 @@ export type Project = {
   /** Full case study, shown in the side panel. A section can carry one figure. */
   caseStudy: { heading: string; body: string; figure?: { src: string; alt: string; caption: string } }[];
   /** Rows of screens shown side by side in the panel, each scrolling sideways. */
-  compare?: { intro: string; rows: ScreenRow[] };
+  compare?: { title?: string; intro: string; rows: ScreenRow[] };
   /** Live artefacts for this project: a design canvas, a design system, a prototype. */
   links?: { label: string; href: string }[];
 };
@@ -29,7 +29,7 @@ export type ScreenRow = {
   note: string;
   tone: "before" | "after";
   /** A live prototype shown first in the row, before the static screens. */
-  prototype?: { id: "wayfare"; alt: string; caption: string };
+  prototype?: { id: "wayfare" | "truline"; alt: string; caption: string };
   screens: { src: string; alt: string; caption: string }[];
 };
 
@@ -174,6 +174,137 @@ export const projects: Project[] = [
             { src: "/images/work/wayfare/after-1.png", alt: "First step, who is travelling: the all-in total of 371.60 euros with every fee itemised, then first name, last name, email and an optional arrival time.", caption: "1 \u00b7 Who\u2019s travelling" },
             { src: "/images/work/wayfare/after-2.png", alt: "Payment step, how you pay: the total marked unchanged, four payment method tiles with Card selected, card fields and a pay button showing the same amount.", caption: "2 \u00b7 How you pay" },
             { src: "/images/work/wayfare/after-3.png", alt: "Confirmation, booked: 350.60 euros charged to the card, 21 euros due at the hotel, a 371.60 euro total for the trip, and an optional account offer.", caption: "3 \u00b7 Booked" },
+          ],
+        },
+      ],
+    },
+  },
+  {
+    slug: "truline-journal",
+    title: "Truline",
+    kind: "Trading journal app",
+    tagline: "A trading journal that grades every trade against your own rules, then asks instead of preaching.",
+    tags: ["Trading", "Mobile & desktop", "Design system"],
+    cover: {
+      src: "/images/work/truline/cover.png",
+      alt: "Truline's Mentor dashboard on a laptop, dark mode: trade count, win rate, average R and rules kept, above an edge-drift chart, each figure marked Tentative.",
+    },
+    year: "2026",
+    problem: "Most trading journals hand out generic advice or sit there as a spreadsheet, and none check a trade against the rules you set for yourself.",
+    role: "Research, the Night design system, hi-fi screens and the working prototype.",
+    outcome: "Every trade is graded against your own rules, and the mentor stays quiet until the sample is large enough to mean anything.",
+    caseStudy: [
+      {
+        heading: "Summary",
+        body:
+          "Truline is a free, local trading journal that grades each trade against your own written rules and acts as a quiet mentor. I designed it dark-only, with one violet accent and colour reserved for money.",
+      },
+      {
+        heading: "Problem",
+        body:
+          "A journal only helps if you trust it. Most either preach with generic advice or are just a spreadsheet, and none of them check a trade against the rules you actually set. I wanted feedback that is specific, honest about small samples, and never scolding.",
+      },
+      {
+        heading: "My role",
+        body:
+          "I owned it end to end: the research, the Night design system, the hi-fi screens across phone, tablet and desktop, and the working prototype. The screens shown use clearly labelled sample data.",
+      },
+      {
+        heading: "Constraints",
+        body:
+          "Dark only, one violet accent, and green and red reserved for profit and loss — never decoration. Every figure is set in mono so numbers line up. It stays free and local: your data never leaves the device.",
+      },
+      {
+        heading: "Process",
+        body:
+          "I built the Night design system first — tokens, type and components — so every screen was assembled from the same parts. Then I designed the core loop and the edge cases around it.",
+        figure: {
+          src: "/images/work/truline/system.png",
+          alt: "The Truline Night design system sheet: surface and text colours with hex values, the violet and money palettes, the Geist and Chivo Mono type scale, and buttons, controls and rule-grade components.",
+          caption: "The Night design system: the tokens, type and components every screen is built from.",
+        },
+      },
+      {
+        heading: "Key decisions",
+        body:
+          "Two calls shaped everything. Trades are graded against your own rules, not a generic checklist. And the mentor only counts and asks — it marks anything under a real sample size “Tentative” and never tells you what to trade.",
+        figure: {
+          src: "/images/work/truline/desktop.png",
+          alt: "A trade reviewed on desktop: the result in R, the ring of rules kept, and the scorecard marking each rule kept, broken or N/A, with the same components as the phone.",
+          caption: "The same system on desktop: a trade reviewed against its own rules.",
+        },
+      },
+      {
+        heading: "Iterations",
+        body:
+          "I checked every colour pair against contrast ratios and added colour-blind and greyscale modes, so profit and loss never rest on colour alone. Correlations carry a standing footnote: they show what happened together, not what caused it.",
+      },
+      {
+        heading: "Result",
+        body:
+          "The core loop is tight: log a trade, see it graded against your rules, and read the mentor's questions. Colour means one thing, figures stay legible, and the app is honest about how little a handful of trades can tell you.",
+      },
+      {
+        heading: "What I’d change",
+        body:
+          "I'd add a weekly review that gathers the mentor's open questions in one place, so reflection has a natural home.",
+      },
+      {
+        heading: "Where AI helped, where I decided",
+        body:
+          "AI sped up research and draft copy and pushed back on my assumptions. The design decisions — the colour discipline, the rules-based grading, the mentor's restraint — were mine.",
+      },
+    ],
+    compare: {
+      title: "A walk through the product",
+      intro: "Phone screens at the same scale. Scroll each row sideways.",
+      rows: [
+        {
+          label: "The core loop",
+          tag: "Log → review → mentor",
+          tone: "after",
+          note: "The loop you run on every trade: log it, see it graded against your rules, then hear the mentor.",
+          prototype: {
+            id: "truline",
+            alt: "Animated prototype of Truline's core loop: logging a trade with R computed to +1.50, the scorecard grading 2 of 3 rules kept, then the mentor's tentative stats and a question.",
+            caption: "Interactive prototype",
+          },
+          screens: [
+            { src: "/images/work/truline/rules.png", alt: "The Rules screen: entry, risk and management groups, each holding the trader's own written rules, graded across 46 trades.", caption: "Your rules" },
+            { src: "/images/work/truline/log.png", alt: "The Log a trade sheet: R multiple computed to +1.50 R, direction Long selected, with instrument, entry, stop and exit prices.", caption: "Log a trade" },
+            { src: "/images/work/truline/review.png", alt: "A trade review: result +1.50 R, a ring showing 2 of 3 rules kept with one N/A not counted, a mentor question and the scorecard.", caption: "Scorecard" },
+          ],
+        },
+        {
+          label: "The mentor earns its voice",
+          tag: "14 → 26 → 46 trades",
+          tone: "after",
+          note: "With few trades it only counts. Averages and drift stay hidden and small samples read “Tentative”, until there is enough to mean something.",
+          screens: [
+            { src: "/images/work/truline/mentor-14.png", alt: "Mentor at 14 trades: counts only, with no averages, drift or advice shown yet.", caption: "14 trades" },
+            { src: "/images/work/truline/mentor-26.png", alt: "Mentor at 26 trades: tentative averages appear, groups under ten trades still show counts only, and drift stays hidden.", caption: "26 trades" },
+            { src: "/images/work/truline/mentor-46.png", alt: "Mentor at 46 trades: trade count, win rate, average R and an edge-drift note, every figure still marked Tentative.", caption: "46 trades" },
+          ],
+        },
+        {
+          label: "Colour that survives any eyes",
+          tag: "Three P/L modes",
+          tone: "after",
+          note: "The same trade list in the default palette, a colour-blind-safe one, and greyscale where the sign and a triangle carry the meaning.",
+          screens: [
+            { src: "/images/work/truline/pl-default.png", alt: "A trade list in the default palette: gains in green, losses in red.", caption: "Green / red (default)" },
+            { src: "/images/work/truline/pl-cvd.png", alt: "The same trade list in a colour-blind-safe palette: gains in blue, losses in orange.", caption: "Colour-blind-safe" },
+            { src: "/images/work/truline/pl-greyscale.png", alt: "The same trade list in greyscale, where a sign and a triangle, not colour, carry profit and loss.", caption: "Greyscale" },
+          ],
+        },
+        {
+          label: "Everyday screens",
+          tag: "Trades · Settings",
+          tone: "after",
+          note: "The trade list you live in, and settings that keep your data local with a reminder to export.",
+          screens: [
+            { src: "/images/work/truline/trades.png", alt: "The trade list: each row shows instrument, direction, result in R and how many rules were kept, with filters above.", caption: "Trade list" },
+            { src: "/images/work/truline/settings.png", alt: "Settings: local storage use and an export reminder, since the data never leaves the device.", caption: "Settings & backup" },
           ],
         },
       ],
