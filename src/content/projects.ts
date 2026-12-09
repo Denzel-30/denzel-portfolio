@@ -19,6 +19,8 @@ export type Project = {
   caseStudy: { heading: string; body: string; figure?: { src: string; alt: string; caption: string } }[];
   /** Rows of screens shown side by side in the panel, each scrolling sideways. */
   compare?: { title?: string; intro: string; rows: ScreenRow[] };
+  /** Full-width shots stacked in the panel, for wide (desktop) layouts. */
+  gallery?: { title: string; intro?: string; shots: { src: string; alt: string; caption: string }[] };
   /** Live artefacts for this project: a design canvas, a design system, a prototype. */
   links?: { label: string; href: string }[];
 };
@@ -229,9 +231,9 @@ export const projects: Project[] = [
         body:
           "Two calls shaped everything. Trades are graded against your own rules, not a generic checklist. And the mentor only counts and asks — it marks anything under a real sample size “Tentative” and never tells you what to trade.",
         figure: {
-          src: "/images/work/truline/desktop.png",
-          alt: "A trade reviewed on desktop: the result in R, the ring of rules kept, and the scorecard marking each rule kept, broken or N/A, with the same components as the phone.",
-          caption: "The same system on desktop: a trade reviewed against its own rules.",
+          src: "/images/work/truline/mentor-46.png",
+          alt: "Mentor at 46 trades: trade count, win rate and average R, every figure marked Tentative, above a note that the rolling average has drifted.",
+          caption: "Even at 46 trades the mentor marks everything “Tentative” — it counts and asks, never advises.",
         },
       },
       {
@@ -307,6 +309,20 @@ export const projects: Project[] = [
             { src: "/images/work/truline/settings.png", alt: "Settings: local storage use and an export reminder, since the data never leaves the device.", caption: "Settings & backup" },
           ],
         },
+      ],
+    },
+    gallery: {
+      title: "On the desktop",
+      intro: "Each desktop screen at a normal window size, with its scrolled-down view beneath.",
+      shots: [
+        { src: "/images/work/truline/desktop-trades-top.png", alt: "Trades on desktop: a sidebar, the trade list with result in R, rules kept and a thumbnail per row, and a detail panel grading the selected trade on the right.", caption: "Trade list, with the selected trade graded on the right." },
+        { src: "/images/work/truline/desktop-trades-scroll.png", alt: "The same trades screen scrolled down, showing more rows of the list above the footer.", caption: "Scrolled down through the list." },
+        { src: "/images/work/truline/desktop-log-top.png", alt: "Logging a trade on desktop: the trade form with instrument, direction, prices, and R computed live in a panel on the right.", caption: "Log a trade: the form, with R computed live on the right." },
+        { src: "/images/work/truline/desktop-log-scroll.png", alt: "The log screen scrolled down to rule grading as Kept, Broken or N/A and an optional context section for setup, feeling, a chart screenshot and a note.", caption: "Scrolled down: rule grading and optional context." },
+        { src: "/images/work/truline/desktop-review-top.png", alt: "A trade reviewed on desktop: result in R, rules kept, a mentor question, and a panel explaining why a rule broke.", caption: "A trade reviewed: result, rules kept, and why a rule broke." },
+        { src: "/images/work/truline/desktop-review-scroll.png", alt: "The review screen scrolled down to the full scorecard, a candlestick chart kept as evidence, and the trade note.", caption: "Scrolled down: the scorecard, chart evidence and note." },
+        { src: "/images/work/truline/desktop-mentor-top.png", alt: "Mentor on desktop: total R over 46 trades with a green-and-red bar chart of R per trade, a rules-kept ring at 86 percent, win rate and average R, and a reflective question.", caption: "Mentor: R per trade, the rules-kept ring, and a question to sit with." },
+        { src: "/images/work/truline/desktop-mentor-scroll.png", alt: "The Mentor screen scrolled down to the all-rules table, with broken counts and average R when a rule is kept versus broken, and results broken down by setup.", caption: "Scrolled down: rule-by-rule grading and results by setup." },
       ],
     },
   },
