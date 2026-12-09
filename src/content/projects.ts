@@ -189,7 +189,7 @@ export const projects: Project[] = [
     tags: ["Trading", "Mobile & desktop", "Design system"],
     cover: {
       src: "/images/work/truline/cover.png",
-      alt: "Truline's Mentor dashboard on a laptop, dark mode: trade count, win rate, average R and rules kept, above an edge-drift chart, each figure marked Tentative.",
+      alt: "Truline's dark dashboard under the wordmark: total R over 46 trades with a green-and-red bar chart of R per trade, an 86% rules-kept ring, and a breakdown of win rate and average R by rule.",
     },
     year: "2026",
     problem: "Most trading journals hand out generic advice or sit there as a spreadsheet, and none check a trade against the rules you set for yourself.",
