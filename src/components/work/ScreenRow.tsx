@@ -3,9 +3,16 @@
 import dynamic from "next/dynamic";
 import type { ScreenRow as Row } from "@/content/projects";
 
+const protoFallback = () => <div className="aspect-[390/844] w-[260px] shrink-0 snap-start rounded-lg border border-line bg-surface-raised" />;
+
 const WayfarePrototype = dynamic(() => import("./wayfare/WayfarePrototype").then((m) => m.WayfarePrototype), {
   ssr: false,
-  loading: () => <div className="aspect-[390/844] w-[260px] shrink-0 snap-start rounded-lg border border-line bg-surface-raised" />,
+  loading: protoFallback,
+});
+
+const TrulinePrototype = dynamic(() => import("./truline/TrulinePrototype").then((m) => m.TrulinePrototype), {
+  ssr: false,
+  loading: protoFallback,
 });
 
 /**
@@ -34,6 +41,7 @@ export function ScreenRow({ row }: { row: Row }) {
         className="-mx-6 mt-4 flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain scroll-px-6 px-6 pb-3 [scrollbar-width:thin] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-text md:-mx-10 md:scroll-px-10 md:px-10"
       >
         {row.prototype?.id === "wayfare" ? <WayfarePrototype alt={row.prototype.alt} caption={row.prototype.caption} /> : null}
+        {row.prototype?.id === "truline" ? <TrulinePrototype alt={row.prototype.alt} caption={row.prototype.caption} /> : null}
         {row.screens.map((sc) => (
           <figure key={sc.src} className="m-0 w-[260px] shrink-0 snap-start">
             {/* eslint-disable-next-line @next/next/no-img-element */}
