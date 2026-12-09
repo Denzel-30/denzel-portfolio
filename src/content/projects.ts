@@ -230,11 +230,6 @@ export const projects: Project[] = [
         heading: "Key decisions",
         body:
           "Two calls shaped everything. Trades are graded against your own rules, not a generic checklist. And the mentor only counts and asks — it marks anything under a real sample size “Tentative” and never tells you what to trade.",
-        figure: {
-          src: "/images/work/truline/mentor-46.png",
-          alt: "Mentor at 46 trades: trade count, win rate and average R, every figure marked Tentative, above a note that the rolling average has drifted.",
-          caption: "Even at 46 trades the mentor marks everything “Tentative” — it counts and asks, never advises.",
-        },
       },
       {
         heading: "Iterations",
@@ -313,12 +308,10 @@ export const projects: Project[] = [
     },
     gallery: {
       title: "On the desktop",
-      intro: "Each desktop screen at a normal window size, with its scrolled-down view beneath.",
+      intro: "Key desktop screens at a normal window size; the longer ones also show a scrolled-down view.",
       shots: [
         { src: "/images/work/truline/desktop-trades-top.png", alt: "Trades on desktop: a sidebar, the trade list with result in R, rules kept and a thumbnail per row, and a detail panel grading the selected trade on the right.", caption: "Trade list, with the selected trade graded on the right." },
-        { src: "/images/work/truline/desktop-trades-scroll.png", alt: "The same trades screen scrolled down, showing more rows of the list above the footer.", caption: "Scrolled down through the list." },
         { src: "/images/work/truline/desktop-log-top.png", alt: "Logging a trade on desktop: the trade form with instrument, direction, prices, and R computed live in a panel on the right.", caption: "Log a trade: the form, with R computed live on the right." },
-        { src: "/images/work/truline/desktop-log-scroll.png", alt: "The log screen scrolled down to rule grading as Kept, Broken or N/A and an optional context section for setup, feeling, a chart screenshot and a note.", caption: "Scrolled down: rule grading and optional context." },
         { src: "/images/work/truline/desktop-review-top.png", alt: "A trade reviewed on desktop: result in R, rules kept, a mentor question, and a panel explaining why a rule broke.", caption: "A trade reviewed: result, rules kept, and why a rule broke." },
         { src: "/images/work/truline/desktop-review-scroll.png", alt: "The review screen scrolled down to the full scorecard, a candlestick chart kept as evidence, and the trade note.", caption: "Scrolled down: the scorecard, chart evidence and note." },
         { src: "/images/work/truline/desktop-mentor-top.png", alt: "Mentor on desktop: total R over 46 trades with a green-and-red bar chart of R per trade, a rules-kept ring at 86 percent, win rate and average R, and a reflective question.", caption: "Mentor: R per trade, the rules-kept ring, and a question to sit with." },
