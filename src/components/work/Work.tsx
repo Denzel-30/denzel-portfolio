@@ -113,7 +113,10 @@ export function Work() {
   return (
     <section ref={root} id="work" aria-labelledby="work-title" className="relative">
       <div data-work-pin className="relative lg:flex lg:h-svh lg:items-center lg:overflow-hidden">
-        <div data-track className="relative flex flex-col gap-6 px-6 py-24 md:px-12 lg:mt-12 lg:h-[62svh] lg:max-h-[600px] lg:flex-row lg:gap-8 lg:py-0 lg:pr-[8vw] lg:[perspective:1400px]">
+        {/* On desktop the whole track is pushed in so its left edge lines up with
+            the max-w-page container the other sections use, while still bleeding
+            full-width to the right for the horizontal scroll. */}
+        <div data-track className="relative flex flex-col gap-6 px-6 py-24 md:px-12 lg:mt-12 lg:h-[62svh] lg:max-h-[600px] lg:flex-row lg:gap-8 lg:py-0 lg:pr-[8vw] lg:pl-[max(3rem,calc((100vw-var(--container-page))/2+3rem))] lg:[perspective:1400px]">
           {/* Intro panel */}
           <div className="flex shrink-0 flex-col justify-between lg:w-[34vw] lg:max-w-[520px] lg:pr-8">
             <div>

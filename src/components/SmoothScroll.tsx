@@ -51,6 +51,10 @@ export function SmoothScroll() {
       const pts = new Set<number>([0]);
       const vh = window.innerHeight;
       document.querySelectorAll<HTMLElement>("main section[id]").forEach((s) => {
+        // "How I adapt" reveals its rows one by one as they cross the middle of
+        // the screen, so it must scroll freely: settling onto a fixed point
+        // lands you mid-sequence and lights a row other than the first.
+        if (s.id === "adapt") return;
         const r = s.getBoundingClientRect();
         const top = r.top + y0;
         // Pinned sections rest on their top edge (their pin points do the rest).
