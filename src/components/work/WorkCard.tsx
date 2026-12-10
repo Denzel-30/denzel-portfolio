@@ -45,8 +45,8 @@ export function WorkCard({ project, onOpen }: Props) {
           <span className="text-h3 font-medium">{project.title}</span>
           <span className="font-serif text-[18px] font-light text-text-muted italic">{project.year}</span>
         </span>
-        {/* Reserve three lines on desktop: the cover fills what the text leaves, so equal text keeps covers equal. */}
-        <span className="mt-2 block text-body text-text-muted lg:min-h-[3lh]">{project.tagline}</span>
+        {/* Reserve one line on desktop: the cover fills what the text leaves, so equal text keeps covers equal. */}
+        <span className="mt-2 block text-body text-text-muted lg:min-h-[1lh]">{project.tagline}</span>
         <span className="mt-5 flex flex-wrap gap-2">
           {project.tags.map((t) => (
             <span key={t} className="inline-flex min-h-7 items-center rounded-pill border border-line bg-surface px-3 text-caption font-medium text-text-muted">
