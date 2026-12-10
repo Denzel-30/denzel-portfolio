@@ -36,7 +36,7 @@ export type ScreenRow = {
   note: string;
   tone: "before" | "after";
   /** A live prototype shown first in the row, before the static screens. */
-  prototype?: { id: "wayfare" | "truline" | "freshfields"; alt: string; caption: string };
+  prototype?: { id: "wayfare" | "truline"; alt: string; caption: string };
   screens: { src: string; alt: string; caption: string }[];
 };
 
@@ -333,6 +333,11 @@ export const projects: Project[] = [
         heading: "Key decisions",
         body:
           "A few calls shaped it. One app for both roles, sharing a single design system. A wallet and digital payments to answer the cash-only pain on both sides. A premium tier — monthly discounts and free delivery — to bring buyers back. The main trade-off was density: simple browsing for buyers, denser data for vendors.",
+        figure: {
+          src: "/images/work/freshfields/ds/design-system.webp",
+          alt: "The Freshfields design system in one sheet: the colour ramps (brand green plus Neutral, Primary, Auxiliary, Danger, Warning, Success and Info, each 50 to 700), the Mulish type scale, the outline icon library across eight categories, and the bottom navigation bar with each tab active.",
+          caption: "The shared design system — colour, type, icons and navigation in one place.",
+        },
       },
       {
         heading: "Result",
@@ -358,7 +363,7 @@ export const projects: Project[] = [
     compare: {
       title: "From wireframes to the final UI",
       intro:
-        "I explored the whole app in low fidelity first, then brought the core flows up to the final interface. The buy flow is here as a live prototype — it plays on its own.",
+        "I explored the whole app in low fidelity first, then brought every flow up to the final interface — onboarding, the customer journey, the vendor side, logistics and the account.",
       rows: [
         {
           label: "Wireframes",
@@ -389,30 +394,16 @@ export const projects: Project[] = [
             { src: "/images/work/freshfields/hifi/login.webp", alt: "Sign-in screen: an email field with a green Continue button, and Continue with Apple, Google or Email below.", caption: "Sign in" },
           ],
         },
-        {
-          label: "Customer buy flow",
-          tag: "Prototype",
-          tone: "after",
-          note: "Browse the market, open a product, add it to the basket, and pay from the wallet — the core loop a buyer runs, as a live prototype.",
-          prototype: {
-            id: "freshfields",
-            alt: "Animated prototype of the Freshfields customer buy flow: the market home with fresh picks, a kale product page, the basket totalling 11.50 euros with free Premium delivery, and paying from the Freshfields wallet.",
-            caption: "Interactive prototype",
-          },
-          screens: [],
-        },
       ],
     },
     gallery: {
-      title: "Design system",
+      title: "User flows, in the final UI",
       intro:
-        "One app, two audiences, one system. A brand green with eight functional ramps, the Mulish type scale, a shared icon library and one bottom navigation bar keep the buyer and vendor sides consistent.",
+        "Every flow carried through to the finished interface — the customer journey, the vendor side, and logistics and the account.",
       shots: [
-        {
-          src: "/images/work/freshfields/ds/design-system.webp",
-          alt: "The Freshfields design system in one sheet: the colour ramps (brand green plus Neutral, Primary, Auxiliary, Danger, Warning, Success and Info, each 50 to 700), the Mulish type scale, the outline icon library across eight categories, and the bottom navigation bar with each tab active.",
-          caption: "Colour, type, icons and navigation in one system.",
-        },
+        { src: "/images/work/freshfields/flows/customer.webp", alt: "Customer user flow in the final UI: the market home with a free-delivery banner and featured produce, a services list of farmers-market vendors, a lettuce product page with a quantity stepper and Add to basket, and the basket with orders ready to view.", caption: "Customer — home, services, product and basket." },
+        { src: "/images/work/freshfields/flows/vendor.webp", alt: "Vendor user flow in the final UI: a dashboard of total revenue, products sold, customers and a yearly-revenue chart; the vendor menu; and an orders tab with a transactions table and payout overview.", caption: "Vendor — dashboard, menu and orders." },
+        { src: "/images/work/freshfields/flows/logistics.webp", alt: "Logistics and account flows in the final UI: package and shipping details with a delivery timeline, live map tracking of an order, the account screen with membership and settings, and linked payment methods and e-wallets.", caption: "Logistics and account — tracking, delivery, profile and payments." },
       ],
     },
   },
