@@ -132,7 +132,7 @@ export function Work() {
           </div>
 
           {projects.map((p) => (
-            <div key={p.slug} data-work-item className="shrink-0 lg:h-full lg:w-[28vw] lg:max-w-[440px] lg:min-w-[360px]">
+            <div key={p.slug} data-work-item data-accent={p.theme?.accent} className="shrink-0 lg:h-full lg:w-[28vw] lg:max-w-[440px] lg:min-w-[360px]">
               <WorkCard
                 project={p}
                 onOpen={(el) => { setOpener(el); setOpen(p); }}
