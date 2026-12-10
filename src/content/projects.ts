@@ -36,7 +36,7 @@ export type ScreenRow = {
   note: string;
   tone: "before" | "after";
   /** A live prototype shown first in the row, before the static screens. */
-  prototype?: { id: "wayfare" | "truline"; alt: string; caption: string };
+  prototype?: { id: "wayfare" | "truline" | "freshfields"; alt: string; caption: string };
   screens: { src: string; alt: string; caption: string }[];
 };
 
@@ -351,5 +351,24 @@ export const projects: Project[] = [
           "AI helped turn my original project slides into this written case study. The design work and the decisions here are mine; I reviewed and approved the write-up.",
       },
     ],
+    compare: {
+      title: "A walk through the customer flow",
+      intro:
+        "The buyer's path as a live prototype: browse the market, open a product, fill the basket, and pay from the wallet. It plays on its own.",
+      rows: [
+        {
+          label: "Customer buy flow",
+          tag: "Home → Pay",
+          tone: "after",
+          note: "Browse the market, open a product, add it to the basket, and pay from the wallet — the core loop a buyer runs.",
+          prototype: {
+            id: "freshfields",
+            alt: "Animated prototype of the Freshfields customer buy flow: the market home with fresh picks, a kale product page, the basket totalling 11.50 euros with free Premium delivery, and paying from the Freshfields wallet.",
+            caption: "Interactive prototype",
+          },
+          screens: [],
+        },
+      ],
+    },
   },
 ];

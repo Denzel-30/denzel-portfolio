@@ -15,6 +15,11 @@ const TrulinePrototype = dynamic(() => import("./truline/TrulinePrototype").then
   loading: protoFallback,
 });
 
+const FreshfieldsPrototype = dynamic(() => import("./freshfields/FreshfieldsPrototype").then((m) => m.FreshfieldsPrototype), {
+  ssr: false,
+  loading: protoFallback,
+});
+
 /**
  * One labelled row of screens that scrolls sideways. Rows are stacked in the
  * panel so a visitor can compare them at the same scale.
@@ -42,6 +47,7 @@ export function ScreenRow({ row }: { row: Row }) {
       >
         {row.prototype?.id === "wayfare" ? <WayfarePrototype alt={row.prototype.alt} caption={row.prototype.caption} /> : null}
         {row.prototype?.id === "truline" ? <TrulinePrototype alt={row.prototype.alt} caption={row.prototype.caption} /> : null}
+        {row.prototype?.id === "freshfields" ? <FreshfieldsPrototype alt={row.prototype.alt} caption={row.prototype.caption} /> : null}
         {row.screens.map((sc) => (
           <figure key={sc.src} className="m-0 w-[260px] shrink-0 snap-start">
             {/* eslint-disable-next-line @next/next/no-img-element */}
