@@ -1,0 +1,8 @@
+# Personal data and live browser session — never commit these.
+profile.json
+answers.json
+unanswered.json
+state/
+logs/
+jobs.json
+node_modules/

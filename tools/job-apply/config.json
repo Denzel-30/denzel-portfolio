@@ -1,0 +1,28 @@
+{
+  "_comment": "Search filters and pacing. Safe to commit; holds no personal data.",
+
+  "searches": [
+    {
+      "keywords": "UX Designer",
+      "location": "[Your city or country]",
+      "remote": true,
+      "postedWithinHours": 24,
+      "experienceLevels": ["entry", "associate", "mid-senior"]
+    },
+    {
+      "keywords": "Product Designer",
+      "location": "[Your city or country]",
+      "remote": true,
+      "postedWithinHours": 24,
+      "experienceLevels": ["entry", "associate", "mid-senior"]
+    }
+  ],
+
+  "titleMustMatch": "(ux|product|ui|interaction|experience)\\s*(designer|design)",
+  "titleMustNotMatch": "(senior staff|principal|director|head of|manager|engineer|developer|intern)",
+
+  "maxDraftsPerNight": 10,
+  "minSecondsBetweenJobs": 25,
+  "maxSecondsBetweenJobs": 95,
+  "headless": false
+}

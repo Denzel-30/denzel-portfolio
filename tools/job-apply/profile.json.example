@@ -1,0 +1,61 @@
+{
+  "_comment": "Copy to profile.json and fill every [bracketed] value. profile.json is gitignored. Read it once, carefully: these answers get written into real applications.",
+
+  "firstName": "Denzel",
+  "lastName": "[Last name]",
+  "email": "denzelescoto30@gmail.com",
+  "phone": "[Phone, digits only, no country code]",
+  "phoneCountry": "[e.g. Philippines (+63)]",
+  "city": "[City, Country as LinkedIn autocompletes it]",
+  "linkedin": "[https://www.linkedin.com/in/your-handle]",
+  "website": "https://denzelescoto.site",
+
+  "yearsExperience": 3,
+  "yearsExperienceByTool": {
+    "figma": 3,
+    "ux design": 3,
+    "product design": 3,
+    "user research": 2,
+    "prototyping": 3,
+    "design systems": 2,
+    "html": 2,
+    "css": 2,
+    "javascript": 1
+  },
+
+  "workAuthorized": "Yes",
+  "requiresSponsorship": "No",
+  "willingToRelocate": "[Yes or No]",
+  "willingToTravel": "[Yes or No]",
+  "remoteOk": "Yes",
+  "hybridOk": "[Yes or No]",
+  "onsiteOk": "[Yes or No]",
+  "noticePeriodDays": 30,
+  "startDate": "[e.g. Immediately, or 2027-01-15]",
+  "salaryExpectation": "[Number only, no currency symbol or commas]",
+  "salaryCurrency": "[e.g. PHP]",
+  "degree": "[e.g. Bachelor's Degree]",
+  "highestEducation": "[e.g. Bachelor's Degree]",
+  "gpa": "[GPA or leave empty string]",
+  "driversLicense": "[Yes or No]",
+  "backgroundCheckConsent": "Yes",
+  "drugTestConsent": "Yes",
+  "over18": "Yes",
+  "criminalRecord": "No",
+  "currentEmployer": "[Current employer, or empty string]",
+  "currentTitle": "[Current title]",
+  "noticeText": "[One sentence on availability, used for open-ended availability questions]",
+  "coverBlurb": "[2-3 sentences you are happy to send to any company. Used only for open-ended 'why this role' textareas. Leave empty to have these flagged for you instead.]",
+
+  "_demographics": "LinkedIn sometimes asks these. Set each to the exact wording you want, or 'SKIP' to leave blank and have it flagged.",
+  "gender": "SKIP",
+  "race": "SKIP",
+  "veteranStatus": "SKIP",
+  "disabilityStatus": "SKIP",
+
+  "_rules": "Your own overrides, checked before the built-in patterns. 'match' is a case-insensitive regular expression tested against the question text.",
+  "rules": [
+    { "match": "years.*(react|angular|vue)", "answer": "1" },
+    { "match": "do you have a portfolio", "answer": "https://denzelescoto.site" }
+  ]
+}
