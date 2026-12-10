@@ -45,7 +45,7 @@ export const projects: Project[] = [
     slug: "truline-journal",
     title: "Truline",
     kind: "Trading journal app",
-    tagline: "A trading journal that grades every trade against your own rules.",
+    tagline: "A rules first trading journal.",
     tags: ["Trading", "Mobile & desktop", "Design system"],
     cover: {
       src: "/images/work/truline/cover.png",
@@ -182,7 +182,7 @@ export const projects: Project[] = [
     slug: "wayfare-checkout",
     title: "Wayfare",
     kind: "DTC purchase journey",
-    tagline: "Travel checkout where the first price you see is the price you pay.",
+    tagline: "Book a trip with transparency.",
     tags: ["Travel", "Mobile web", "Checkout"],
     cover: {
       src: "/images/work/wayfare/cover.png",
@@ -290,7 +290,7 @@ export const projects: Project[] = [
     slug: "freshfields",
     title: "Freshfields",
     kind: "Farmers market app",
-    tagline: "A farmers market app where local vendors get found, and paid.",
+    tagline: "A local farmers market app.",
     tags: ["Marketplace", "Mobile app", "Two-sided"],
     year: "2024",
     theme: { accent: "freshfields" },
