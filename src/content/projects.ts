@@ -294,6 +294,10 @@ export const projects: Project[] = [
     tags: ["Marketplace", "Mobile app", "Two-sided"],
     year: "2024",
     theme: { accent: "freshfields" },
+    cover: {
+      src: "/images/work/freshfields/cover.webp",
+      alt: "Freshfields case-study cover: the app's pin-and-field logo and wordmark beside a fan of real screens — the market home, the get-started and login flow, the vendor dashboard and a lettuce product page — on a green backdrop.",
+    },
     problem:
       "The market's website was outdated and hard to use, so vendors stayed invisible and buyers couldn't find produce, events or who was selling.",
     role: "Lead Designer — research, wireframes, design system and UI.",
