@@ -356,21 +356,62 @@ export const projects: Project[] = [
       },
     ],
     compare: {
-      title: "A walk through the customer flow",
+      title: "From wireframes to the final UI",
       intro:
-        "The buyer's path as a live prototype: browse the market, open a product, fill the basket, and pay from the wallet. It plays on its own.",
+        "I explored the whole app in low fidelity first, then brought the core flows up to the final interface. The buy flow is here as a live prototype — it plays on its own.",
       rows: [
         {
-          label: "Customer buy flow",
-          tag: "Home → Pay",
+          label: "Wireframes",
+          tag: "Low fidelity",
+          tone: "before",
+          note: "The full app sketched in grayscale — browsing, product, basket, payment, delivery, orders, tracking, the account and the vendor dashboard — before any colour or type.",
+          screens: [
+            { src: "/images/work/freshfields/wireframes/home.webp", alt: "Wireframe of the market home: a search field, a promo banner, category chips, and rows of vendor and produce cards grouped under Featured and Direct to Farmers Market.", caption: "Home" },
+            { src: "/images/work/freshfields/wireframes/product.webp", alt: "Wireframe of a product page: a large image placeholder, title, category and rating, a quantity stepper, a description, related shops, and an Add to basket bar.", caption: "Product" },
+            { src: "/images/work/freshfields/wireframes/basket.webp", alt: "Wireframe of the basket: stacked order cards, each with a shop, a rating, and View order and View shop actions.", caption: "Basket" },
+            { src: "/images/work/freshfields/wireframes/payment.webp", alt: "Wireframe of payment methods: a linked wallet with a balance, bank accounts and other e-wallets in grouped lists.", caption: "Payment" },
+            { src: "/images/work/freshfields/wireframes/shipping.webp", alt: "Wireframe of the shipping details screen.", caption: "Shipping" },
+            { src: "/images/work/freshfields/wireframes/orders.webp", alt: "Wireframe of the orders tab, listing a buyer's past and active orders.", caption: "Orders" },
+            { src: "/images/work/freshfields/wireframes/tracking.webp", alt: "Wireframe of live order tracking, following a delivery on its way.", caption: "Tracking" },
+            { src: "/images/work/freshfields/wireframes/account.webp", alt: "Wireframe of the account details screen.", caption: "Account" },
+            { src: "/images/work/freshfields/wireframes/services.webp", alt: "Wireframe of the services screen.", caption: "Services" },
+            { src: "/images/work/freshfields/wireframes/vendor.webp", alt: "Wireframe of the vendor dashboard: summary tiles and a revenue chart for the seller side.", caption: "Vendor dashboard" },
+          ],
+        },
+        {
+          label: "Onboarding",
+          tag: "High fidelity",
           tone: "after",
-          note: "Browse the market, open a product, add it to the basket, and pay from the wallet — the core loop a buyer runs.",
+          note: "The entry flow in the final interface: a brand splash, a get-started screen, and sign-in with email or a social account.",
+          screens: [
+            { src: "/images/work/freshfields/hifi/splash.webp", alt: "Final splash screen: the white Freshfields pin-and-field logo and wordmark centred on the brand green.", caption: "Splash" },
+            { src: "/images/work/freshfields/hifi/get-started.webp", alt: "Get-started screen: a photograph of fresh tomatoes with the Freshfields mark, the line Get started with Freshfields, and a green Continue button.", caption: "Get started" },
+            { src: "/images/work/freshfields/hifi/login.webp", alt: "Sign-in screen: an email field with a green Continue button, and Continue with Apple, Google or Email below.", caption: "Sign in" },
+          ],
+        },
+        {
+          label: "Customer buy flow",
+          tag: "Prototype",
+          tone: "after",
+          note: "Browse the market, open a product, add it to the basket, and pay from the wallet — the core loop a buyer runs, as a live prototype.",
           prototype: {
             id: "freshfields",
             alt: "Animated prototype of the Freshfields customer buy flow: the market home with fresh picks, a kale product page, the basket totalling 11.50 euros with free Premium delivery, and paying from the Freshfields wallet.",
             caption: "Interactive prototype",
           },
           screens: [],
+        },
+      ],
+    },
+    gallery: {
+      title: "Design system",
+      intro:
+        "One app, two audiences, one system. A brand green with eight functional ramps, the Mulish type scale, a shared icon library and one bottom navigation bar keep the buyer and vendor sides consistent.",
+      shots: [
+        {
+          src: "/images/work/freshfields/ds/design-system.webp",
+          alt: "The Freshfields design system in one sheet: the colour ramps (brand green plus Neutral, Primary, Auxiliary, Danger, Warning, Success and Info, each 50 to 700), the Mulish type scale, the outline icon library across eight categories, and the bottom navigation bar with each tab active.",
+          caption: "Colour, type, icons and navigation in one system.",
         },
       ],
     },
