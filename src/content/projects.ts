@@ -363,7 +363,7 @@ export const projects: Project[] = [
     compare: {
       title: "From wireframes to the final UI",
       intro:
-        "I explored the whole app in low fidelity first, then brought every flow up to the final interface — onboarding, the customer journey, the vendor side, logistics and the account.",
+        "I sketched the whole app in low fidelity first, then built every flow in the final interface: onboarding, the customer journey, the basket, the vendor side, logistics and the account.",
       rows: [
         {
           label: "Wireframes",
@@ -394,16 +394,57 @@ export const projects: Project[] = [
             { src: "/images/work/freshfields/hifi/login.webp", alt: "Sign-in screen: an email field with a green Continue button, and Continue with Apple, Google or Email below.", caption: "Sign in" },
           ],
         },
-      ],
-    },
-    gallery: {
-      title: "User flows, in the final UI",
-      intro:
-        "Every flow carried through to the finished interface — the customer journey, the vendor side, and logistics and the account.",
-      shots: [
-        { src: "/images/work/freshfields/flows/customer.webp", alt: "Customer user flow in the final UI: the market home with a free-delivery banner and featured produce, a services list of farmers-market vendors, a lettuce product page with a quantity stepper and Add to basket, and the basket with orders ready to view.", caption: "Customer — home, services, product and basket." },
-        { src: "/images/work/freshfields/flows/vendor.webp", alt: "Vendor user flow in the final UI: a dashboard of total revenue, products sold, customers and a yearly-revenue chart; the vendor menu; and an orders tab with a transactions table and payout overview.", caption: "Vendor — dashboard, menu and orders." },
-        { src: "/images/work/freshfields/flows/logistics.webp", alt: "Logistics and account flows in the final UI: package and shipping details with a delivery timeline, live map tracking of an order, the account screen with membership and settings, and linked payment methods and e-wallets.", caption: "Logistics and account — tracking, delivery, profile and payments." },
+        {
+          label: "Customer user flow",
+          tag: "Browse",
+          tone: "after",
+          note: "Where a buyer starts: the home feed of featured produce and nearby markets, and the market list of local farms.",
+          screens: [
+            { src: "/images/work/freshfields/hifi/home.webp", alt: "Home: a search field, a free-delivery banner, category chips, and featured produce and farmers-market vendors.", caption: "Home" },
+            { src: "/images/work/freshfields/hifi/market.webp", alt: "Market: a discount banner and a list of farmers-market vendors, each with a photo, rating and short description.", caption: "Market" },
+          ],
+        },
+        {
+          label: "Basket",
+          tag: "Buy",
+          tone: "after",
+          note: "Choosing produce and checking out: a product page with quantity and price, then baskets grouped by farm.",
+          screens: [
+            { src: "/images/work/freshfields/hifi/product.webp", alt: "Product details for lettuce: photo, rating, a quantity stepper set to 3, a description, related shops and an Add 3 to basket button.", caption: "Product details" },
+            { src: "/images/work/freshfields/hifi/basket.webp", alt: "Baskets: one card per farm, with upcoming orders or item count and View order or View basket buttons.", caption: "Basket details" },
+          ],
+        },
+        {
+          label: "Vendor user flow",
+          tag: "Sell",
+          tone: "after",
+          note: "The seller side: a dashboard of sales at a glance, the vendor menu, and orders with every transaction and its status.",
+          screens: [
+            { src: "/images/work/freshfields/hifi/vendor-dashboard.webp", alt: "Vendor dashboard: tiles for revenue, products sold, customers, average order, store visitors and returned items, and a yearly revenue chart.", caption: "Vendor dashboard" },
+            { src: "/images/work/freshfields/hifi/vendor-menu.webp", alt: "Vendor menu: Dashboard, Search, Orders, Products and Chat Support, then tools and settings, with Logout at the bottom.", caption: "Menu" },
+            { src: "/images/work/freshfields/hifi/orders.webp", alt: "Orders tab: payment overview, a filterable transactions table with status for each product, and a product distribution bar.", caption: "Orders" },
+          ],
+        },
+        {
+          label: "Logistics user flow",
+          tag: "Deliver",
+          tone: "after",
+          note: "After checkout: package details with a delivery timeline, and live tracking on a map.",
+          screens: [
+            { src: "/images/work/freshfields/hifi/package.webp", alt: "Package details: an on-the-way banner with a Live Tracking button, order, shipper and recipient details, and a timeline from order confirmed to delivery attempted.", caption: "Shipping details" },
+            { src: "/images/work/freshfields/hifi/tracking.webp", alt: "Live tracking: a map with the delivery route in green to a red pin, an arrival notice, and the latest delivery steps.", caption: "Live tracking" },
+          ],
+        },
+        {
+          label: "Account details",
+          tag: "Manage",
+          tone: "after",
+          note: "The buyer's account: profile, membership and settings, and payment methods with the FreshPay wallet.",
+          screens: [
+            { src: "/images/work/freshfields/hifi/account.webp", alt: "Account: a Subscribe to Premium banner, then My Account, Membership with accumulated points, General settings and Log out.", caption: "Account details" },
+            { src: "/images/work/freshfields/hifi/payment.webp", alt: "Payment methods: the FreshPay wallet with its balance and Apple Card linked, bank accounts and cards, and other e-wallets.", caption: "Payment methods" },
+          ],
+        },
       ],
     },
   },
