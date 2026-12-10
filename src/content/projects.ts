@@ -23,6 +23,11 @@ export type Project = {
   gallery?: { title: string; intro?: string; shots: { src: string; alt: string; caption: string }[] };
   /** Live artefacts for this project: a design canvas, a design system, a prototype. */
   links?: { label: string; href: string }[];
+  /**
+   * Optional per-project accent. The key maps to a [data-accent="…"] rule in
+   * globals.css that overrides --accent-text for this project's card and panel.
+   */
+  theme?: { accent: string };
 };
 
 export type ScreenRow = {
@@ -31,7 +36,7 @@ export type ScreenRow = {
   note: string;
   tone: "before" | "after";
   /** A live prototype shown first in the row, before the static screens. */
-  prototype?: { id: "wayfare" | "truline"; alt: string; caption: string };
+  prototype?: { id: "wayfare" | "truline" | "freshfields"; alt: string; caption: string };
   screens: { src: string; alt: string; caption: string }[];
 };
 
@@ -277,6 +282,91 @@ export const projects: Project[] = [
             { src: "/images/work/wayfare/after-2.png", alt: "Payment step, how you pay: the total marked unchanged, four payment method tiles with Card selected, card fields and a pay button showing the same amount.", caption: "2 \u00b7 How you pay" },
             { src: "/images/work/wayfare/after-3.png", alt: "Confirmation, booked: 350.60 euros charged to the card, 21 euros due at the hotel, a 371.60 euro total for the trip, and an optional account offer.", caption: "3 \u00b7 Booked" },
           ],
+        },
+      ],
+    },
+  },
+  {
+    slug: "freshfields",
+    title: "Freshfields",
+    kind: "Farmers market app",
+    tagline: "One app that gets a local farmers market's vendors seen and paid, and gets buyers to them.",
+    tags: ["Marketplace", "Mobile app", "Two-sided"],
+    year: "2024",
+    theme: { accent: "freshfields" },
+    problem:
+      "The market's website was outdated and hard to use, so vendors stayed invisible and buyers couldn't find produce, events or who was selling.",
+    role: "Lead Designer — research, wireframes, design system and UI.",
+    outcome:
+      "One app serves both sides from a shared design system, with a wallet and digital payments answering the cash-only problem.",
+    caseStudy: [
+      {
+        heading: "Summary",
+        body:
+          "Freshfields is a mobile app for a local farmers market. It helps vendors get seen and get paid, and helps buyers find produce, events and the people selling them — one product serving both sides.",
+      },
+      {
+        heading: "Problem",
+        body:
+          "The market's existing website was outdated and hard to use, which kept online engagement low and vendors hard to find. Buyers had little to go on before a visit: who was selling, what they had, and when events were on.",
+      },
+      {
+        heading: "My role",
+        body:
+          "A six-week freelance engagement for a real client. I was Lead Designer across the whole project — research, wireframes, the design system, and the final UI for both the buyer and vendor sides.",
+      },
+      {
+        heading: "Constraints",
+        body:
+          "Six weeks, and two audiences in one product. Mobile app only: vendors manage stock and take payment at the stall, buyers browse on the go, so the phone fits both.",
+      },
+      {
+        heading: "Process",
+        body:
+          "I ran interviews and surveys with visitors, vendors and community members, watched how people moved through the market, and read the site analytics. Vendors struggled with visibility, tracking stock on busy days and cash-only payments; buyers struggled with cash, thin information before a visit and crowds. Two personas anchored it: Carlos, an organic farmer who wants visibility and simpler sales, and Emma, a busy parent who wants fresh produce, faster.",
+      },
+      {
+        heading: "Key decisions",
+        body:
+          "A few calls shaped it. One app for both roles, sharing a single design system. A wallet and digital payments to answer the cash-only pain on both sides. A premium tier — monthly discounts and free delivery — to bring buyers back. The main trade-off was density: simple browsing for buyers, denser data for vendors.",
+      },
+      {
+        heading: "Result",
+        body:
+          "The final app covers six flows: sign-up and login, browsing and buying, the basket, the vendor side, order tracking, and the account. The designs were validated through user testing, refined, and handed off to developers.",
+      },
+      {
+        heading: "What I’d measure next",
+        body:
+          "Vendor profile views, the share of payments made digitally, and completed orders — the signals that would show whether visibility and payments actually improved.",
+      },
+      {
+        heading: "What I’d change",
+        body:
+          "I'd swap the purple accents on the vendor side for the brand green, keeping amber and red for order status, and use consistent sample addresses and a real map location across the tracking screens.",
+      },
+      {
+        heading: "Where AI helped, where I decided",
+        body:
+          "AI helped turn my original project slides into this written case study. The design work and the decisions here are mine; I reviewed and approved the write-up.",
+      },
+    ],
+    compare: {
+      title: "A walk through the customer flow",
+      intro:
+        "The buyer's path as a live prototype: browse the market, open a product, fill the basket, and pay from the wallet. It plays on its own.",
+      rows: [
+        {
+          label: "Customer buy flow",
+          tag: "Home → Pay",
+          tone: "after",
+          note: "Browse the market, open a product, add it to the basket, and pay from the wallet — the core loop a buyer runs.",
+          prototype: {
+            id: "freshfields",
+            alt: "Animated prototype of the Freshfields customer buy flow: the market home with fresh picks, a kale product page, the basket totalling 11.50 euros with free Premium delivery, and paying from the Freshfields wallet.",
+            caption: "Interactive prototype",
+          },
+          screens: [],
         },
       ],
     },

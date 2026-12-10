@@ -81,7 +81,7 @@ export function CasePanel({ project, onClose, returnFocus }: Props) {
   if (!project) return null;
 
   return (
-    <div ref={root} className="invisible fixed inset-0 z-[70]" onKeyDown={onKeyDown}>
+    <div ref={root} data-accent={project.theme?.accent} className="invisible fixed inset-0 z-[70]" onKeyDown={onKeyDown}>
       <div data-backdrop onClick={close} className="absolute inset-0 bg-bg/70 backdrop-blur-md" />
       <div
         ref={panel}

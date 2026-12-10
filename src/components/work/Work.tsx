@@ -67,9 +67,12 @@ export function Work() {
         // and its big number drifts for parallax.
         gsap.utils.toArray<HTMLElement>("[data-work-item]").forEach((item) => {
           glow(item, { containerAnimation: slide, start: "left 85%", end: "right 15%" });
+          // Softer entrance: a gentle blur and a higher start opacity, so a card
+          // caught mid-scroll (this reveal is scrubbed to the horizontal track)
+          // never looks like a render glitch. The depth and tilt are kept.
           gsap.fromTo(
             item,
-            { opacity: 0.25, scale: 0.9, rotateY: -12, filter: "blur(6px)" },
+            { opacity: 0.5, scale: 0.9, rotateY: -12, filter: "blur(2px)" },
             {
               opacity: 1, scale: 1, rotateY: 0, filter: "blur(0px)", ease: "power2.out",
               scrollTrigger: { trigger: item, containerAnimation: slide, start: "left 100%", end: "left 55%", scrub: true },
@@ -132,7 +135,7 @@ export function Work() {
           </div>
 
           {projects.map((p) => (
-            <div key={p.slug} data-work-item className="shrink-0 lg:h-full lg:w-[28vw] lg:max-w-[440px] lg:min-w-[360px]">
+            <div key={p.slug} data-work-item data-accent={p.theme?.accent} className="shrink-0 lg:h-full lg:w-[28vw] lg:max-w-[440px] lg:min-w-[360px]">
               <WorkCard
                 project={p}
                 onOpen={(el) => { setOpener(el); setOpen(p); }}

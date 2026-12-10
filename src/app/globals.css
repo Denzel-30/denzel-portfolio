@@ -40,6 +40,21 @@
   color-scheme: light;
 }
 
+/*
+  Per-project case-study accent. A project's theme sets data-accent on its
+  card and panel; the accent token below recolours every text-accent-text
+  descendant, scoped to that subtree. Each value is contrast-checked against
+  the surface it sits on (dark bg #131216, light surface #f6f4f1).
+  Freshfields: brand green #01743A reads too dark on the near-black bg, so
+  dark mode uses a brighter #1DB265 (6.76:1); light mode keeps the brand green.
+*/
+[data-accent="freshfields"] {
+  --accent-text: #1db265;
+}
+[data-theme="light"] [data-accent="freshfields"] {
+  --accent-text: #01743a;
+}
+
 @theme inline {
   /* Colors: use as bg-bg, text-text-muted, border-line, etc. */
   --color-bg: var(--bg);
