@@ -355,16 +355,51 @@ export const projects: Project[] = [
           "AI helped turn my original project slides into this written case study. The design work and the decisions here are mine; I reviewed and approved the write-up.",
       },
     ],
+    links: [
+      {
+        label: "Open the interactive design system",
+        href: "/freshfields/design-system/",
+      },
+    ],
     compare: {
-      title: "A walk through the customer flow",
+      title: "From wireframes to the final UI",
       intro:
-        "The buyer's path as a live prototype: browse the market, open a product, fill the basket, and pay from the wallet. It plays on its own.",
+        "I explored the whole app in low fidelity first, then brought the core flows up to the final interface. The buy flow is here as a live prototype — it plays on its own.",
       rows: [
         {
-          label: "Customer buy flow",
-          tag: "Home → Pay",
+          label: "Wireframes",
+          tag: "Low fidelity",
+          tone: "before",
+          note: "The full app sketched in grayscale — browsing, product, basket, payment, delivery, orders, tracking, the account and the vendor dashboard — before any colour or type.",
+          screens: [
+            { src: "/images/work/freshfields/wireframes/home.webp", alt: "Wireframe of the market home: a search field, a promo banner, category chips, and rows of vendor and produce cards grouped under Featured and Direct to Farmers Market.", caption: "Home" },
+            { src: "/images/work/freshfields/wireframes/product.webp", alt: "Wireframe of a product page: a large image placeholder, title, category and rating, a quantity stepper, a description, related shops, and an Add to basket bar.", caption: "Product" },
+            { src: "/images/work/freshfields/wireframes/basket.webp", alt: "Wireframe of the basket: stacked order cards, each with a shop, a rating, and View order and View shop actions.", caption: "Basket" },
+            { src: "/images/work/freshfields/wireframes/payment.webp", alt: "Wireframe of payment methods: a linked wallet with a balance, bank accounts and other e-wallets in grouped lists.", caption: "Payment" },
+            { src: "/images/work/freshfields/wireframes/shipping.webp", alt: "Wireframe of the shipping details screen.", caption: "Shipping" },
+            { src: "/images/work/freshfields/wireframes/orders.webp", alt: "Wireframe of the orders tab, listing a buyer's past and active orders.", caption: "Orders" },
+            { src: "/images/work/freshfields/wireframes/tracking.webp", alt: "Wireframe of live order tracking, following a delivery on its way.", caption: "Tracking" },
+            { src: "/images/work/freshfields/wireframes/account.webp", alt: "Wireframe of the account details screen.", caption: "Account" },
+            { src: "/images/work/freshfields/wireframes/services.webp", alt: "Wireframe of the services screen.", caption: "Services" },
+            { src: "/images/work/freshfields/wireframes/vendor.webp", alt: "Wireframe of the vendor dashboard: summary tiles and a revenue chart for the seller side.", caption: "Vendor dashboard" },
+          ],
+        },
+        {
+          label: "Onboarding",
+          tag: "High fidelity",
           tone: "after",
-          note: "Browse the market, open a product, add it to the basket, and pay from the wallet — the core loop a buyer runs.",
+          note: "The entry flow in the final interface: a brand splash, a get-started screen, and sign-in with email or a social account.",
+          screens: [
+            { src: "/images/work/freshfields/hifi/splash.webp", alt: "Final splash screen: the white Freshfields pin-and-field logo and wordmark centred on the brand green.", caption: "Splash" },
+            { src: "/images/work/freshfields/hifi/get-started.webp", alt: "Get-started screen: a photograph of fresh tomatoes with the Freshfields mark, the line Get started with Freshfields, and a green Continue button.", caption: "Get started" },
+            { src: "/images/work/freshfields/hifi/login.webp", alt: "Sign-in screen: an email field with a green Continue button, and Continue with Apple, Google or Email below.", caption: "Sign in" },
+          ],
+        },
+        {
+          label: "Customer buy flow",
+          tag: "Prototype",
+          tone: "after",
+          note: "Browse the market, open a product, add it to the basket, and pay from the wallet — the core loop a buyer runs, as a live prototype.",
           prototype: {
             id: "freshfields",
             alt: "Animated prototype of the Freshfields customer buy flow: the market home with fresh picks, a kale product page, the basket totalling 11.50 euros with free Premium delivery, and paying from the Freshfields wallet.",
@@ -372,6 +407,17 @@ export const projects: Project[] = [
           },
           screens: [],
         },
+      ],
+    },
+    gallery: {
+      title: "Design system",
+      intro:
+        "One app, two audiences, one system. A brand green with eight functional ramps, the Mulish type scale, a shared icon library and one bottom navigation bar keep the buyer and vendor sides consistent — the full, interactive version is linked above.",
+      shots: [
+        { src: "/images/work/freshfields/ds/colors.webp", alt: "The Freshfields colour system: a brand green plus Neutral, Primary, Auxiliary, Danger, Warning, Success and Info ramps, each running from 50 to 700 with hex values.", caption: "Colour — a brand green and eight functional ramps, 50 to 700." },
+        { src: "/images/work/freshfields/ds/typography.webp", alt: "The Freshfields type scale set in Mulish: Header 1 through 7, three sub-header sizes and two content sizes.", caption: "Type — the Mulish scale, headers through content." },
+        { src: "/images/work/freshfields/ds/icons-sheet.webp", alt: "The Freshfields icon library: outline icons grouped into Action, Arrow, Editor, File and content, Hardware and system, Maps and nature, Multimedia and Food.", caption: "Iconography — one outline library across eight categories." },
+        { src: "/images/work/freshfields/ds/nav.webp", alt: "The Freshfields navigation bar: a bottom tab bar with Home, Market, Basket and Account, shown with each tab active in brand green.", caption: "Navigation — a shared bottom tab bar with four states." },
       ],
     },
   },
