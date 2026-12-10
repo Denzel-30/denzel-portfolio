@@ -182,7 +182,7 @@ export const projects: Project[] = [
     slug: "wayfare-checkout",
     title: "Wayfare",
     kind: "DTC purchase journey",
-    tagline: "A travel checkout that tells you the whole price before it asks you for anything.",
+    tagline: "A travel checkout that tells you the whole price up front, and never changes it before you pay.",
     tags: ["Travel", "Mobile web", "Checkout"],
     cover: {
       src: "/images/work/wayfare/cover.png",
