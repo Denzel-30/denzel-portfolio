@@ -355,12 +355,6 @@ export const projects: Project[] = [
           "AI helped turn my original project slides into this written case study. The design work and the decisions here are mine; I reviewed and approved the write-up.",
       },
     ],
-    links: [
-      {
-        label: "Open the interactive design system",
-        href: "/freshfields/design-system/",
-      },
-    ],
     compare: {
       title: "From wireframes to the final UI",
       intro:
@@ -412,12 +406,13 @@ export const projects: Project[] = [
     gallery: {
       title: "Design system",
       intro:
-        "One app, two audiences, one system. A brand green with eight functional ramps, the Mulish type scale, a shared icon library and one bottom navigation bar keep the buyer and vendor sides consistent — the full, interactive version is linked above.",
+        "One app, two audiences, one system. A brand green with eight functional ramps, the Mulish type scale, a shared icon library and one bottom navigation bar keep the buyer and vendor sides consistent.",
       shots: [
-        { src: "/images/work/freshfields/ds/colors.webp", alt: "The Freshfields colour system: a brand green plus Neutral, Primary, Auxiliary, Danger, Warning, Success and Info ramps, each running from 50 to 700 with hex values.", caption: "Colour — a brand green and eight functional ramps, 50 to 700." },
-        { src: "/images/work/freshfields/ds/typography.webp", alt: "The Freshfields type scale set in Mulish: Header 1 through 7, three sub-header sizes and two content sizes.", caption: "Type — the Mulish scale, headers through content." },
-        { src: "/images/work/freshfields/ds/icons-sheet.webp", alt: "The Freshfields icon library: outline icons grouped into Action, Arrow, Editor, File and content, Hardware and system, Maps and nature, Multimedia and Food.", caption: "Iconography — one outline library across eight categories." },
-        { src: "/images/work/freshfields/ds/nav.webp", alt: "The Freshfields navigation bar: a bottom tab bar with Home, Market, Basket and Account, shown with each tab active in brand green.", caption: "Navigation — a shared bottom tab bar with four states." },
+        {
+          src: "/images/work/freshfields/ds/design-system.webp",
+          alt: "The Freshfields design system in one sheet: the colour ramps (brand green plus Neutral, Primary, Auxiliary, Danger, Warning, Success and Info, each 50 to 700), the Mulish type scale, the outline icon library across eight categories, and the bottom navigation bar with each tab active.",
+          caption: "Colour, type, icons and navigation in one system.",
+        },
       ],
     },
   },
