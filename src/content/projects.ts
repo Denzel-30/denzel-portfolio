@@ -48,7 +48,7 @@ export const projects: Project[] = [
     tagline: "A rules first trading journal.",
     tags: ["Trading", "Mobile & desktop", "Design system"],
     cover: {
-      src: "/images/work/truline/cover.webp",
+      src: "/images/work/truline/cover.png",
       alt: "Truline's dark dashboard under the wordmark: total R over 46 trades with a green-and-red bar chart of R per trade, an 86% rules-kept ring, and a breakdown of win rate and average R by rule.",
     },
     year: "2026",
@@ -185,7 +185,7 @@ export const projects: Project[] = [
     tagline: "Book a trip with transparency.",
     tags: ["Travel", "Mobile web", "Checkout"],
     cover: {
-      src: "/images/work/wayfare/cover.webp",
+      src: "/images/work/wayfare/cover.png",
       alt: "Phone screens of the Wayfare checkout: who is travelling with the all-in total at the top, how you pay with the same total unchanged, and the booked confirmation.",
     },
     year: "2025",
