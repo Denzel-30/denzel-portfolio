@@ -1,6 +1,11 @@
+import { Adapt } from "@/components/adapt/Adapt";
+import { About } from "@/components/about/About";
+import { Contact } from "@/components/contact/Contact";
+import { AiUse } from "@/components/ai/AiUse";
 import { Hero } from "@/components/hero/Hero";
-import { LazyBelowFold } from "@/components/LazyBelowFold";
 import { Nav } from "@/components/Nav";
+import { Process } from "@/components/process/Process";
+import { Work } from "@/components/work/Work";
 
 export default function Home() {
   return (
@@ -8,7 +13,12 @@ export default function Home() {
       <Nav />
       <main>
         <Hero />
-        <LazyBelowFold />
+        <Work />
+        <Process />
+        <Adapt />
+        <AiUse />
+        <About />
+        <Contact />
       </main>
     </>
   );
