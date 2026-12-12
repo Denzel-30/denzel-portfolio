@@ -5,6 +5,7 @@ import "./globals.css";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { Starfield } from "@/components/Starfield";
 import { AnimPause } from "@/components/AnimPause";
+import { links } from "@/content/about";
 
 const manrope = Manrope({
   variable: "--font-manrope",
@@ -38,6 +39,23 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title: "Denzel Escoto · Product designer", description, images: ["/og.jpg"] },
 };
 
+/**
+ * Tells Google who the site is about, so a search for the name can show a
+ * person rather than a guess. Email is left out on purpose: it is already a
+ * mailto on the page, and this form is cheaper for scrapers to harvest.
+ */
+const personSchema = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Denzel Escoto",
+  url: "https://denzelescoto.site",
+  jobTitle: "Product designer",
+  description,
+  image: "https://denzelescoto.site/og.jpg",
+  address: { "@type": "PostalAddress", addressLocality: "Metro Manila", addressCountry: "PH" },
+  sameAs: [links.linkedin],
+};
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${manrope.variable} ${fraunces.variable} h-full`}>
@@ -45,6 +63,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <SmoothScroll />
         <Starfield />
         <AnimPause />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
+        />
         {children}
         <div aria-hidden="true" className="grain" />
       </body>
