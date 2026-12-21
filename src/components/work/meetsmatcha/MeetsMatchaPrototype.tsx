@@ -15,7 +15,7 @@ const HOLD = [14400, 3600, 3200, 4200, 4000, 5200];
 /** Centre of the call to action that is tapped on each step, in screen pixels. The
  *  last step has no tap: the receipt holds, then the loop starts over. */
 const TAP: ({ x: number; y: number } | null)[] = [
-  { x: 113, y: 383 },
+  { x: 105, y: 383 },
   { x: 195, y: 792 },
   { x: 195, y: 792 },
   { x: 195, y: 792 },
