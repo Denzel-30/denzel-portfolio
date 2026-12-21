@@ -137,63 +137,63 @@ const HOME = SHELL(`
     </div>
 
     <div class="mm-sec">
-      <h2 class="mm-dsp mm-h2 mm-rev" style="animation-delay:4.43s">how it works</h2>
-      <p class="mm-lead mm-rev" style="animation-delay:4.52s">Order on your phone, pay by QR or cash, and skip the wait.</p>
+      <h2 class="mm-dsp mm-h2 mm-rev" style="animation-delay:4.42s">how it works</h2>
+      <p class="mm-lead mm-rev" style="animation-delay:4.51s">Order on your phone, pay by QR or cash, and skip the wait.</p>
       <ol class="mm-steps">
-        <li class="mm-rev" style="animation-delay:4.61s"><p class="mm-sname">Pick your drinks</p><p class="mm-stext">Choose from the menu and set a pickup time.</p></li>
-        <li class="mm-rev" style="animation-delay:4.70s"><p class="mm-sname">Pay by QR or cash</p><p class="mm-stext">Scan with GCash or your bank app, or pay when you pick up.</p></li>
-        <li class="mm-rev" style="animation-delay:4.79s"><p class="mm-sname">Pick up at your time</p><p class="mm-stext">We whisk it fresh and have it ready.</p></li>
+        <li class="mm-rev" style="animation-delay:4.60s"><p class="mm-sname">Pick your drinks</p><p class="mm-stext">Choose from the menu and set a pickup time.</p></li>
+        <li class="mm-rev" style="animation-delay:4.69s"><p class="mm-sname">Pay by QR or cash</p><p class="mm-stext">Scan with GCash or your bank app, or pay when you pick up.</p></li>
+        <li class="mm-rev" style="animation-delay:4.78s"><p class="mm-sname">Pick up at your time</p><p class="mm-stext">We whisk it fresh and have it ready.</p></li>
       </ol>
     </div>
 
     <div class="mm-sec mm-story">
-      <div class="mm-shot mm-shot--story" style="animation-delay:5.79s"><img src="${BASE}/story.webp" alt="" /></div>
-      <p class="mm-eyebrow mm-rev" style="animation-delay:5.88s">Our story</p>
-      <h2 class="mm-dsp mm-h3 mm-rev" style="animation-delay:5.97s">Started with one whisk.</h2>
-      <p class="mm-lead mm-rev" style="animation-delay:6.06s">Meets Matcha began as a small matcha bar with one rule: whisk every cup to order. We use good matcha, keep the menu short, and take the time to get each drink right.</p>
+      <div class="mm-shot mm-shot--story" style="animation-delay:5.76s"><img src="${BASE}/story.webp" alt="" /></div>
+      <p class="mm-eyebrow mm-rev" style="animation-delay:5.85s">Our story</p>
+      <h2 class="mm-dsp mm-h3 mm-rev" style="animation-delay:5.94s">Started with one whisk.</h2>
+      <p class="mm-lead mm-rev" style="animation-delay:6.03s">Meets Matcha began as a small matcha bar with one rule: whisk every cup to order. We use good matcha, keep the menu short, and take the time to get each drink right.</p>
     </div>
 
-    <div class="mm-sec mm-sec--mist">
-      <p class="mm-eyebrow mm-rev" style="animation-delay:6.98s">The matcha list</p>
-      <h2 class="mm-dsp mm-h3 mm-rev" style="animation-delay:7.07s">Where else to try matcha</h2>
-      <p class="mm-lead mm-rev" style="animation-delay:7.16s">Places I have been to and what I thought. Nobody pays to be on this list.</p>
-      <p class="mm-link mm-rev" style="animation-delay:7.25s">See the full list ${ARROW}</p>
+    <div class="mm-sec mm-sec--mist mm-list">
+      <p class="mm-eyebrow mm-rev" style="animation-delay:6.95s">The matcha list</p>
+      <h2 class="mm-dsp mm-h3 mm-rev" style="animation-delay:7.04s">Where else to try matcha</h2>
+      <p class="mm-lead mm-rev" style="animation-delay:7.13s">Places I have been to and what I thought. Nobody pays to be on this list.</p>
+      <p class="mm-link mm-rev" style="animation-delay:7.22s">See the full list ${ARROW}</p>
     </div>
 
     <div class="mm-sec mm-band">
-      <p class="mm-eyebrow mm-eyebrow--quiet mm-rev" style="animation-delay:7.66s">For businesses</p>
-      <h2 class="mm-dsp mm-h3 mm-rev" style="animation-delay:7.75s">Matcha classes and promotion</h2>
+      <p class="mm-eyebrow mm-eyebrow--quiet mm-rev" style="animation-delay:7.70s">For businesses</p>
+      <h2 class="mm-dsp mm-h3 mm-rev" style="animation-delay:7.79s">Matcha classes and promotion</h2>
       <div class="mm-fcards">
-        <div class="mm-rev" style="animation-delay:7.84s"><p class="mm-name">Matcha classes</p><p class="mm-desc">Hands-on training for cafes and brands that want to serve matcha well.</p></div>
-        <div class="mm-rev" style="animation-delay:7.93s"><p class="mm-name">Promotion</p><p class="mm-desc">Content creation, features and curation for matcha products and shops.</p></div>
+        <div class="mm-rev" style="animation-delay:7.88s"><p class="mm-name">Matcha classes</p><p class="mm-desc">Hands-on training for cafes and brands that want to serve matcha well.</p></div>
+        <div class="mm-rev" style="animation-delay:7.97s"><p class="mm-name">Promotion</p><p class="mm-desc">Content creation, features and curation for matcha products and shops.</p></div>
       </div>
-      <span class="mm-pill mm-pill--accent mm-rev" style="animation-delay:8.02s">Send an inquiry ${ARROW}</span>
-      <p class="mm-quiet mm-rev" style="animation-delay:8.11s">We reply with a quote after a quick chat.</p>
-      <div class="mm-shot mm-shot--business" style="animation-delay:8.20s"><img src="${BASE}/business.webp" alt="" /></div>
+      <span class="mm-pill mm-pill--accent mm-rev" style="animation-delay:8.06s">Send an inquiry ${ARROW}</span>
+      <p class="mm-quiet mm-rev" style="animation-delay:8.15s">We reply with a quote after a quick chat.</p>
+      <div class="mm-shot mm-shot--business" style="animation-delay:8.24s"><img src="${BASE}/business.webp" alt="" /></div>
     </div>
 
     <div class="mm-sec mm-visit">
-      <p class="mm-status mm-rev" style="animation-delay:9.49s"><i></i>Open today &middot; 8 AM to 7 PM</p>
-      <h2 class="mm-dsp mm-h2 mm-rev" style="animation-delay:9.58s">meetcha?</h2>
+      <p class="mm-status mm-rev" style="animation-delay:9.52s"><i></i>Open today &middot; 8 AM to 7 PM</p>
+      <h2 class="mm-dsp mm-h2 mm-rev" style="animation-delay:9.61s">meetcha?</h2>
       <div class="mm-facts">
-        <div class="mm-rev" style="animation-delay:9.67s"><span class="mm-fico">${CLOCK}</span><div><p class="mm-flabel">Hours</p><p class="mm-hrow"><span>Tue to Sun</span><b>8 AM to 7 PM</b></p><p class="mm-hrow"><span>Mon</span><b>Closed</b></p></div></div>
-        <div class="mm-rev" style="animation-delay:9.76s"><span class="mm-fico">${BAG}</span><div><p class="mm-flabel">Order ahead</p><p>Pick your drinks, pay by QR or cash, and collect them ready.</p></div></div>
-        <div class="mm-rev" style="animation-delay:9.85s"><span class="mm-fico">${CHAT}</span><div><p class="mm-flabel">Say hi</p><p>Message us on <u>Instagram</u> for anything off the menu.</p></div></div>
+        <div class="mm-rev" style="animation-delay:9.70s"><span class="mm-fico">${CLOCK}</span><div><p class="mm-flabel">Hours</p><p class="mm-hrow"><span>Tue to Sun</span><b>8 AM to 7 PM</b></p><p class="mm-hrow"><span>Mon</span><b>Closed</b></p></div></div>
+        <div class="mm-rev" style="animation-delay:9.79s"><span class="mm-fico">${BAG}</span><div><p class="mm-flabel">Order ahead</p><p>Pick your drinks, pay by QR or cash, and collect them ready.</p></div></div>
+        <div class="mm-rev" style="animation-delay:9.88s"><span class="mm-fico">${CHAT}</span><div><p class="mm-flabel">Say hi</p><p>Message us on <u>Instagram</u> for anything off the menu.</p></div></div>
       </div>
-      <span class="mm-pill mm-pill--yellow mm-rev" style="animation-delay:9.94s">Order ahead ${GO}</span>
-      <div class="mm-shot mm-shot--visit" style="animation-delay:10.03s"><img src="${BASE}/visit.webp" alt="" /></div>
+      <span class="mm-pill mm-pill--yellow mm-rev" style="animation-delay:9.97s">Order ahead ${GO}</span>
+      <div class="mm-shot mm-shot--visit" style="animation-delay:10.06s"><img src="${BASE}/visit.webp" alt="" /></div>
     </div>
 
     <div class="mm-foot">
-      <p class="mm-dsp mm-foot__text mm-rev" style="animation-delay:11.74s">More than a drink. It&#8217;s a pause.</p>
-      <span class="mm-pill mm-pill--yellow mm-rev" style="animation-delay:11.83s">Order ahead ${GO}</span>
+      <p class="mm-dsp mm-foot__text mm-rev" style="animation-delay:11.75s">More than a drink. It&#8217;s a pause.</p>
+      <span class="mm-pill mm-pill--yellow mm-rev" style="animation-delay:11.84s">Order ahead ${GO}</span>
       <div class="mm-foot__rule"></div>
       <div class="mm-foot__grid">
-        <img class="mm-logo mm-rev" src="${BASE}/logo-white.svg" alt="" style="animation-delay:11.92s" />
-        <div class="mm-foot__links mm-rev" style="animation-delay:12.01s"><span>Order online</span><span>The matcha list</span><span>Business inquiry</span></div>
-        <div class="mm-foot__links mm-rev" style="animation-delay:12.01s"><span>Instagram</span></div>
+        <img class="mm-logo mm-rev" src="${BASE}/logo-white.svg" alt="" style="animation-delay:11.93s" />
+        <div class="mm-foot__links mm-rev" style="animation-delay:12.02s"><span>Order online</span><span>The matcha list</span><span>Business inquiry</span></div>
+        <div class="mm-foot__links mm-rev" style="animation-delay:12.02s"><span>Instagram</span></div>
       </div>
-      <p class="mm-foot__small mm-rev" style="animation-delay:12.10s">&copy; 2026 Meets Matcha</p>
+      <p class="mm-foot__small mm-rev" style="animation-delay:12.11s">&copy; 2026 Meets Matcha</p>
     </div>
   </div>
 `);
