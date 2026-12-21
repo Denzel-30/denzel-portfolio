@@ -21,8 +21,6 @@ export type Project = {
   cover?: { src: string; alt: string; w: number; h: number };
   /** Full case study, shown in the side panel. A section can carry one figure. */
   caseStudy: { heading: string; body: string; figure?: Shot }[];
-  /** A screen recording of the real product, shown above the screens. */
-  video?: { title: string; intro: string; src: string; poster: string; alt: string; caption: string };
   /** Rows of screens shown side by side in the panel, each scrolling sideways. */
   compare?: { title?: string; intro: string; rows: ScreenRow[] };
   /** Full-width shots stacked in the panel, for wide (desktop) layouts. */
@@ -125,14 +123,6 @@ export const projects: Project[] = [
           "I built this with Claude Code, which wrote most of the markup and the functions behind it. The brand, the design system, the flow and every call above were mine, and I reviewed what it produced screen by screen.",
       },
     ],
-    video: {
-      title: "The real thing, end to end",
-      intro: "A screen recording of the live site on a phone, at its real speed.",
-      src: "/images/work/meetsmatcha/order-flow.mp4",
-      poster: "/images/work/meetsmatcha/order-flow-poster.webp",
-      alt: "Screen recording of the Meets Matcha site on a phone: scrolling the home page, adding two drinks on the menu, the cart, pickup details, paying by QR with a reference number, the order sent, then the page turning into a confirmed receipt once the shop checks the payment.",
-      caption: "Home, menu, cart, pickup details, QR payment, then the page turning into a receipt once the shop confirms it. Sample order.",
-    },
     compare: {
       title: "A walk through the site",
       intro: "Phone screens at the same scale, with sample data. Scroll each row sideways.",

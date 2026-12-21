@@ -13,6 +13,23 @@ function roll(text: string, delay = 0.35): string {
     .join("")}</span>`;
 }
 
+/** Words that rise out of their own mask, as the hero title does on the site. */
+function rise(text: string, delay = 0.1, step = 0.07): string {
+  return text
+    .split(" ")
+    .map((w, i) => `<span class="mm-w"><i style="animation-delay:${(delay + i * step).toFixed(2)}s">${w}</i></span>`)
+    .join(" ");
+}
+
+/** Words that light up one by one, as the manifesto does when you scroll it. */
+function lightUp(text: string, delay: number, step = 0.055): string {
+  return text
+    .split(" ")
+    .map((w, i) => `<span class="mm-lw" style="animation-delay:${(delay + i * step).toFixed(2)}s">${w}</span>`)
+    .join(" ");
+}
+
+
 /** The decorative payment QR: a fixed 9x9 pattern that fades in cell by cell. */
 const QR_PATTERN = [
   "111011101",
@@ -56,18 +73,20 @@ const SHELL = (inner: string) =>
 const HOME = SHELL(`
   <div class="mm-scroll" style="--sy:-992px;--sd:3s;--sdelay:1.3s">
     ${HEAD(0)}
+    <div class="mm-herowrap">
     <div class="mm-hero">
-      <img src="${BASE}/hero.webp" alt="" />
+      <div class="mm-hero__bg"><img src="${BASE}/hero.webp" alt="" /></div>
       <span class="mm-hero__shade"></span>
       <div class="mm-hero__in">
-        <h1 class="mm-dsp mm-rise mm-d1" style="font-size:52px">Matcha, whisked to order.</h1>
-        <p class="mm-hero__lead mm-rise mm-d2">Good matcha, oat milk and a short menu. Order ahead and pick it up on your way.</p>
-        <div class="mm-btnrow mm-rise mm-d3">
+        <h1 class="mm-dsp" style="font-size:52px">${rise("Matcha, whisked to order.")}</h1>
+        <p class="mm-hero__lead mm-hrise" style="animation-delay:.45s">Good matcha, oat milk and a short menu. Order ahead and pick it up on your way.</p>
+        <div class="mm-btnrow mm-hrise" style="animation-delay:.54s">
           <span class="mm-pill mm-pill--yellow">Order ahead ${ARROW}</span>
           <span class="mm-pill mm-pill--glass">For businesses</span>
         </div>
       </div>
-      <div class="mm-float mm-up mm-d4">
+    </div>
+      <div class="mm-float mm-fcard">
         <img src="${BASE}/classic.webp" alt="" />
         <div>
           <p class="mm-float__tag">Most ordered</p>
@@ -76,35 +95,43 @@ const HOME = SHELL(`
         </div>
       </div>
     </div>
-    <div class="mm-marq"><span class="mm-dsp">Matcha, whisked to order</span><span class="mm-dsp">Matcha, whisked to order</span></div>
+
+    <div class="mm-marq">
+      <div class="mm-marq__track">
+        <span class="mm-dsp">Matcha, whisked to order</span><span class="mm-dot"></span>
+        <span class="mm-dsp">Matcha, whisked to order</span><span class="mm-dot"></span>
+        <span class="mm-dsp">Matcha, whisked to order</span><span class="mm-dot"></span>
+        <span class="mm-dsp">Matcha, whisked to order</span><span class="mm-dot"></span>
+      </div>
+    </div>
     <div class="mm-sec">
-      <p class="mm-dsp mm-mani">Every cup is whisked the moment you order it. Good matcha, oat milk, nothing rushed.</p>
+      <p class="mm-dsp mm-mani">${lightUp("Every cup is whisked the moment you order it. Good matcha, oat milk, nothing rushed.", 0.9)}</p>
       <div class="mm-stats">
-        <div><p class="mm-cap">Drinks on the menu</p><p class="mm-dsp mm-stat">3</p></div>
-        <div><p class="mm-cap">Cup whisked at a time</p><p class="mm-dsp mm-stat">1</p></div>
-        <div><p class="mm-cap">Ounces in every cup</p><p class="mm-dsp mm-stat">12</p></div>
+        <div><p class="mm-cap">Drinks on the menu</p><p class="mm-dsp mm-stat">${roll("3", 1.7)}</p></div>
+        <div><p class="mm-cap">Cup whisked at a time</p><p class="mm-dsp mm-stat">${roll("1", 1.8)}</p></div>
+        <div><p class="mm-cap">Ounces in every cup</p><p class="mm-dsp mm-stat">${roll("12", 1.9)}</p></div>
       </div>
     </div>
     <div class="mm-sec mm-sec--mist">
-      <h2 class="mm-dsp mm-h2">the menu</h2>
-      <p class="mm-sub">Three drinks, made one at a time.</p>
+      <h2 class="mm-dsp mm-h2 mm-rev" style="animation-delay:2.11s">the menu</h2>
+      <p class="mm-sub mm-rev" style="animation-delay:2.2s">Three drinks, made one at a time.</p>
       <div class="mm-tiles">
-        <div><img src="${BASE}/classic.webp" alt="" /><p class="mm-tile__name">Classic</p><p class="mm-tile__price">&#8369;200</p></div>
-        <div><img src="${BASE}/spanish.webp" alt="" /><p class="mm-tile__name">Spanish</p><p class="mm-tile__price">&#8369;220</p></div>
-        <div><img src="${BASE}/ichigo.webp" alt="" /><p class="mm-tile__name">Ichigo</p><p class="mm-tile__price">&#8369;240</p></div>
+        <div class="mm-rev" style="animation-delay:2.29s"><img src="${BASE}/classic.webp" alt="" /><p class="mm-tile__name">Classic</p><p class="mm-tile__price">&#8369;200</p></div>
+        <div class="mm-rev" style="animation-delay:2.38s"><img src="${BASE}/spanish.webp" alt="" /><p class="mm-tile__name">Spanish</p><p class="mm-tile__price">&#8369;220</p></div>
+        <div class="mm-rev" style="animation-delay:2.47s"><img src="${BASE}/ichigo.webp" alt="" /><p class="mm-tile__name">Ichigo</p><p class="mm-tile__price">&#8369;240</p></div>
       </div>
     </div>
     <div class="mm-sec">
-      <h2 class="mm-dsp mm-h2">how it works</h2>
+      <h2 class="mm-dsp mm-h2 mm-rev" style="animation-delay:2.46s">how it works</h2>
       <ol class="mm-steps">
-        <li><b>1</b><div><p class="mm-name">Pick your drinks</p><p class="mm-desc">Choose from the menu and set a pickup time.</p></div></li>
-        <li><b>2</b><div><p class="mm-name">Pay by QR or cash</p><p class="mm-desc">Scan with GCash or your bank app, or pay when you pick up.</p></div></li>
-        <li><b>3</b><div><p class="mm-name">Pick up at your time</p><p class="mm-desc">We whisk it fresh and have it ready.</p></div></li>
+        <li class="mm-rev" style="animation-delay:2.55s"><b>1</b><div><p class="mm-name">Pick your drinks</p><p class="mm-desc">Choose from the menu and set a pickup time.</p></div></li>
+        <li class="mm-rev" style="animation-delay:2.64s"><b>2</b><div><p class="mm-name">Pay by QR or cash</p><p class="mm-desc">Scan with GCash or your bank app, or pay when you pick up.</p></div></li>
+        <li class="mm-rev" style="animation-delay:2.73s"><b>3</b><div><p class="mm-name">Pick up at your time</p><p class="mm-desc">We whisk it fresh and have it ready.</p></div></li>
       </ol>
     </div>
     <div class="mm-band">
-      <p class="mm-dsp mm-band__text">More than a drink. It&#8217;s a pause.</p>
-      <span class="mm-cta mm-cta--yellow">Order ahead ${ARROW}</span>
+      <p class="mm-dsp mm-band__text mm-rev" style="animation-delay:3.08s">More than a drink. It&#8217;s a pause.</p>
+      <span class="mm-cta mm-cta--yellow mm-rev" style="animation-delay:3.17s">Order ahead ${ARROW}</span>
     </div>
   </div>
 `);
