@@ -61,6 +61,11 @@ These pieces depend on each other; change one with the others in mind.
 - Case study has no outbound links now; the canvas and design system appear as the single `hifi.png` figure in Key decisions.
 - Footer is just the copyright on the left and Back to top on the right (no Manila clock).
 
+### Meets Matcha case study
+
+- Screens in `public/images/work/meetsmatcha/` were captured from the running site at 390px and 1280px with sample orders, inquiries and matcha-list entries, then converted to webp (780px phone, 1600px desktop).
+- The case study leads with a screen recording of the live site rather than a coded prototype: `order-flow.mp4` (640px wide, muted, no audio track) with `order-flow-poster.webp`. `work/CaseVideo.tsx` plays it while it is on screen, pauses it when it leaves, and never autoplays under reduced motion. A project opts in through `video` in `projects.ts`.
+
 ## Deployment
 
 Cloudflare Workers Builds deploys from the `claude/project-thread-429are` branch on push (live at https://denzelescoto.site); `wrangler.jsonc` serves `./out` with the 404 page. Ask Denzel before pushing to the deploy branch or running `wrangler deploy`.
