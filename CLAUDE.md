@@ -61,6 +61,12 @@ These pieces depend on each other; change one with the others in mind.
 - Case study has no outbound links now; the canvas and design system appear as the single `hifi.png` figure in Key decisions.
 - Footer is just the copyright on the left and Back to top on the right (no Manila clock).
 
+### Meets Matcha prototype
+
+- `work/meetsmatcha/screens.ts` (markup) and `mm-proto.css` were authored from the live site's own screens (Menu → Cart → Pay → Confirmed), with colours taken from meetsmatcha `tokens.css` and the `#EDAF50` yellow from its `site.css`. Every class is prefixed `mm-`, all CSS is scoped under `.mmp`, keyframes `mmp-*`; keep the prefix on any edit.
+- `work/meetsmatcha/MeetsMatchaPrototype.tsx` plays the four screens in a loop with a tap on each call to action (the last step, the receipt, has no tap). Fonts are Schibsted Grotesk and Young Serif via `next/font` with `preload: false`. Same rules as the other two: autoplay and loop always, no controls, rests off screen, and with reduced motion it is a plain crossfade with no slide, tap or keyframes.
+- Prototype assets live in `public/images/work/meetsmatcha/proto/`: the drink thumbnails, and `mark.svg` copied from the Meets Matcha site. The payment QR is a drawn 9x9 pattern, decorative only, not a real code.
+
 ## Deployment
 
 Cloudflare Workers Builds deploys from the `claude/project-thread-429are` branch on push (live at https://denzelescoto.site); `wrangler.jsonc` serves `./out` with the 404 page. Ask Denzel before pushing to the deploy branch or running `wrangler deploy`.
