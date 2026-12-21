@@ -4,7 +4,6 @@ import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { useEffect, useRef } from "react";
 import type { Project } from "@/content/projects";
-import { CaseVideo } from "./CaseVideo";
 import { ScreenRow } from "./ScreenRow";
 
 type Props = { project: Project | null; onClose: () => void; returnFocus: HTMLElement | null };
@@ -168,13 +167,6 @@ export function CasePanel({ project, onClose, returnFocus }: Props) {
             </section>
           ) : null}
 
-          {project.video ? (
-            <section data-panel-item className="mt-12">
-              <h3 className="m-0 text-h4 font-medium">{project.video.title}</h3>
-              <p className="m-0 mt-3 max-w-measure text-body text-text-muted">{project.video.intro}</p>
-              <CaseVideo video={project.video} />
-            </section>
-          ) : null}
 
           {project.gallery ? (
             <section data-panel-item className="mt-12">
