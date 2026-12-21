@@ -61,11 +61,10 @@ These pieces depend on each other; change one with the others in mind.
 - Case study has no outbound links now; the canvas and design system appear as the single `hifi.png` figure in Key decisions.
 - Footer is just the copyright on the left and Back to top on the right (no Manila clock).
 
-### Meets Matcha prototype
+### Meets Matcha case study
 
-- `work/meetsmatcha/screens.ts` (markup) and `mm-proto.css` were authored from the live site's own screens (Menu → Cart → Pay → Confirmed), with colours taken from meetsmatcha `tokens.css` and the `#EDAF50` yellow from its `site.css`. Every class is prefixed `mm-`, all CSS is scoped under `.mmp`, keyframes `mmp-*`; keep the prefix on any edit.
-- `work/meetsmatcha/MeetsMatchaPrototype.tsx` plays the four screens in a loop with a tap on each call to action (the last step, the receipt, has no tap). Fonts are Schibsted Grotesk and Young Serif via `next/font` with `preload: false`. Same rules as the other two: autoplay and loop always, no controls, rests off screen, and with reduced motion it is a plain crossfade with no slide, tap or keyframes.
-- Prototype assets live in `public/images/work/meetsmatcha/proto/`: the drink thumbnails, and `mark.svg` copied from the Meets Matcha site. The payment QR is a drawn 9x9 pattern, decorative only, not a real code.
+- Screens in `public/images/work/meetsmatcha/` were captured from the running site at 390px and 1280px with sample orders, inquiries and matcha-list entries, then converted to webp (780px phone, 1600px desktop).
+- The case study leads with a screen recording of the live site rather than a coded prototype: `order-flow.mp4` (640px wide, muted, no audio track) with `order-flow-poster.webp`. `work/CaseVideo.tsx` plays it while it is on screen, pauses it when it leaves, and never autoplays under reduced motion. A project opts in through `video` in `projects.ts`.
 
 ## Deployment
 
