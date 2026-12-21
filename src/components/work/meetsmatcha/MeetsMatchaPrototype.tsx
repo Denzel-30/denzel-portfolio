@@ -9,12 +9,14 @@ import "./mm-proto.css";
 const schibsted = Schibsted_Grotesk({ subsets: ["latin"], variable: "--font-schibsted", preload: false });
 const youngSerif = Young_Serif({ subsets: ["latin"], weight: "400", variable: "--font-young-serif", preload: false });
 
-const STEPS = ["Menu", "Cart", "Pay", "Confirmed"];
+const STEPS = ["Home", "Menu", "Cart", "Pickup details", "Pay", "Confirmed"];
 /** How long each step rests before the tap, in ms. Long enough for its own entrance to finish. */
-const HOLD = [3600, 3200, 4000, 5200];
+const HOLD = [5400, 3600, 3200, 4200, 4000, 5200];
 /** Centre of the call to action that is tapped on each step, in screen pixels. The
  *  last step has no tap: the receipt holds, then the loop starts over. */
 const TAP: ({ x: number; y: number } | null)[] = [
+  { x: 195, y: 776 },
+  { x: 195, y: 792 },
   { x: 195, y: 792 },
   { x: 195, y: 792 },
   { x: 195, y: 792 },
@@ -31,13 +33,14 @@ const slide: Variants = {
 };
 
 /**
- * The Meets Matcha order flow as a small live prototype: the menu with two
- * drinks added, the cart, paying by QR, then the confirmed receipt. The four
+ * The whole Meets Matcha order flow as a small live prototype: the landing page
+ * scrolling down to its call to action, the menu with two drinks added, the
+ * cart, the pickup details, paying by QR, then the confirmed receipt. The six
  * real screens play in order with a tap on each call to action. Screen content
- * animates with its own CSS; Motion handles the step changes and the tap. It
- * loops on its own and rests while off screen. With reduced motion the screens
- * crossfade with no slide, tap or entrance animation; the static screens beside
- * it stay as the still reference.
+ * animates with its own CSS, the landing page's scroll included; Motion handles
+ * the step changes and the tap. It loops on its own and rests while off screen.
+ * With reduced motion the screens crossfade with no slide, tap, scroll or
+ * entrance animation; the static screens beside it stay as the still reference.
  */
 export function MeetsMatchaPrototype({ alt, caption }: { alt: string; caption: string }) {
   const root = useRef<HTMLDivElement>(null);

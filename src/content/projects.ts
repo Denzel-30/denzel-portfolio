@@ -147,12 +147,12 @@ export const projects: Project[] = [
         },
         {
           label: "Order ahead",
-          tag: "Menu → cart → pay",
+          tag: "Home → menu → cart → pay",
           tone: "after",
           note: "Add drinks, give a name, number and pickup time, then pay by QR or at the counter. A sticky bar carries the running total.",
           prototype: {
             id: "meetsmatcha",
-            alt: "Animated prototype of the order flow: the menu with two drinks added and a View cart bar showing 620 pesos, the cart with its total, paying 620 pesos by QR with the reference number typed in, then the confirmed receipt for order #004.",
+            alt: "Animated prototype of the whole flow: the landing page scrolling from the hero down to its Order ahead button, the menu with two drinks added and a View cart bar showing 620 pesos, the cart with its total, the pickup details with GCash or bank QR chosen, paying 620 pesos by QR with the reference number typed in, then the confirmed receipt for order #004.",
             caption: "Interactive prototype",
           },
           screens: [

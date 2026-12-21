@@ -1,4 +1,5 @@
-// Authored from the live Meets Matcha screens (Menu → Cart → Pay → Confirmed).
+// Authored from the live Meets Matcha screens (Home → Menu → Cart → Pickup details
+// → Pay → Confirmed).
 // Static markup, rendered inert. Classes are prefixed mm-; all CSS is scoped
 // under .mmp in mm-proto.css. Display type is Young Serif (var --font-young-serif),
 // everything else Schibsted Grotesk (var --font-schibsted), as on the site.
@@ -31,6 +32,9 @@ const QR = QR_PATTERN.flatMap((row, y) =>
 /** The bag icon from the site's Solar Linear set, drawn in currentColor. */
 const BAG = `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5.2 8.5h13.6l.9 10a2 2 0 0 1-2 2.2H6.3a2 2 0 0 1-2-2.2l.9-10Z"/><path d="M8.8 10.5V7.2a3.2 3.2 0 0 1 6.4 0v3.3"/></svg>`;
 
+/** The site's right arrow, used inside its calls to action. */
+const ARROW = `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12H20M20 12L14 6M20 12L14 18"/></svg>`;
+
 // The cart button only exists once the cart has something in it, as on the site.
 const HEAD = (count: number) => `
   <div class="mm-head mm-drop">
@@ -44,7 +48,68 @@ const HEAD = (count: number) => `
 const SHELL = (inner: string) =>
   `<div style="position:relative;width:390px;height:844px;box-sizing:border-box;overflow:hidden">${inner}</div>`;
 
-/** 1 — Menu: two drinks already added, the cart bar carrying the running total. */
+/** 1 — Home: the landing page, scrolling itself down from the hero to the
+ *  closing call to action. The scroll is one CSS animation on .mm-scroll,
+ *  driven by --sy (distance), --sd (duration) and --sdelay (rest before it
+ *  starts); the arrow keys of the real page are not in play, so the distance
+ *  is authored to land the footer button under the tap. */
+const HOME = SHELL(`
+  <div class="mm-scroll" style="--sy:-992px;--sd:3s;--sdelay:1.3s">
+    ${HEAD(0)}
+    <div class="mm-hero">
+      <img src="${BASE}/hero.webp" alt="" />
+      <span class="mm-hero__shade"></span>
+      <div class="mm-hero__in">
+        <h1 class="mm-dsp mm-rise mm-d1" style="font-size:52px">Matcha, whisked to order.</h1>
+        <p class="mm-hero__lead mm-rise mm-d2">Good matcha, oat milk and a short menu. Order ahead and pick it up on your way.</p>
+        <div class="mm-btnrow mm-rise mm-d3">
+          <span class="mm-pill mm-pill--yellow">Order ahead ${ARROW}</span>
+          <span class="mm-pill mm-pill--glass">For businesses</span>
+        </div>
+      </div>
+      <div class="mm-float mm-up mm-d4">
+        <img src="${BASE}/classic.webp" alt="" />
+        <div>
+          <p class="mm-float__tag">Most ordered</p>
+          <p class="mm-float__name">Meet Classic Matcha</p>
+          <p class="mm-float__price">&#8369;200</p>
+        </div>
+      </div>
+    </div>
+    <div class="mm-marq"><span class="mm-dsp">Matcha, whisked to order</span><span class="mm-dsp">Matcha, whisked to order</span></div>
+    <div class="mm-sec">
+      <p class="mm-dsp mm-mani">Every cup is whisked the moment you order it. Good matcha, oat milk, nothing rushed.</p>
+      <div class="mm-stats">
+        <div><p class="mm-cap">Drinks on the menu</p><p class="mm-dsp mm-stat">3</p></div>
+        <div><p class="mm-cap">Cup whisked at a time</p><p class="mm-dsp mm-stat">1</p></div>
+        <div><p class="mm-cap">Ounces in every cup</p><p class="mm-dsp mm-stat">12</p></div>
+      </div>
+    </div>
+    <div class="mm-sec mm-sec--mist">
+      <h2 class="mm-dsp mm-h2">the menu</h2>
+      <p class="mm-sub">Three drinks, made one at a time.</p>
+      <div class="mm-tiles">
+        <div><img src="${BASE}/classic.webp" alt="" /><p class="mm-tile__name">Classic</p><p class="mm-tile__price">&#8369;200</p></div>
+        <div><img src="${BASE}/spanish.webp" alt="" /><p class="mm-tile__name">Spanish</p><p class="mm-tile__price">&#8369;220</p></div>
+        <div><img src="${BASE}/ichigo.webp" alt="" /><p class="mm-tile__name">Ichigo</p><p class="mm-tile__price">&#8369;240</p></div>
+      </div>
+    </div>
+    <div class="mm-sec">
+      <h2 class="mm-dsp mm-h2">how it works</h2>
+      <ol class="mm-steps">
+        <li><b>1</b><div><p class="mm-name">Pick your drinks</p><p class="mm-desc">Choose from the menu and set a pickup time.</p></div></li>
+        <li><b>2</b><div><p class="mm-name">Pay by QR or cash</p><p class="mm-desc">Scan with GCash or your bank app, or pay when you pick up.</p></div></li>
+        <li><b>3</b><div><p class="mm-name">Pick up at your time</p><p class="mm-desc">We whisk it fresh and have it ready.</p></div></li>
+      </ol>
+    </div>
+    <div class="mm-band">
+      <p class="mm-dsp mm-band__text">More than a drink. It&#8217;s a pause.</p>
+      <span class="mm-cta mm-cta--yellow">Order ahead ${ARROW}</span>
+    </div>
+  </div>
+`);
+
+/** 2 — Menu: two drinks already added, the cart bar carrying the running total. */
 const MENU = SHELL(`
   ${HEAD(3)}
   <div class="mm-wrap">
@@ -95,7 +160,7 @@ const MENU = SHELL(`
   <div class="mm-bar mm-up mm-d6"><span class="mm-cta">View cart &middot; ${roll("\u20B1620", 0.9)}</span></div>
 `);
 
-/** 2 — Cart: the lines, the total, and one way forward. */
+/** 3 — Cart: the lines, the total, and one way forward. */
 const CART = SHELL(`
   ${HEAD(3)}
   <div class="mm-wrap">
@@ -139,7 +204,29 @@ const CART = SHELL(`
   <div class="mm-bar mm-up mm-d6"><span class="mm-cta">Checkout</span></div>
 `);
 
-/** 3 — Pay: the QR, the account name, and the reference number typing itself in. */
+/** 4 — Pickup details: name, number, pickup time and how to pay. The name
+ *  types itself in; QR is the choice already made, as it is by default. */
+const DETAILS = SHELL(`
+  ${HEAD(3)}
+  <div class="mm-wrap">
+    <p class="mm-back mm-rise mm-d1">&larr; Cart</p>
+    <h1 class="mm-dsp mm-h1 mm-rise mm-d1" style="font-size:40px;margin-top:10px">Pickup details</h1>
+    <p class="mm-label mm-rise mm-d2" style="margin-top:18px">Name</p>
+    <div class="mm-field mm-rise mm-d2"><span class="mm-type mm-type--name">Denzel Escoto</span></div>
+    <p class="mm-label mm-rise mm-d3">Mobile number</p>
+    <div class="mm-field mm-rise mm-d3"><span class="mm-ph">09XXXXXXXXX</span></div>
+    <p class="mm-label mm-rise mm-d4">Pickup time</p>
+    <div class="mm-field mm-rise mm-d4"><span class="mm-mono">3:30 PM</span></div>
+    <p class="mm-label mm-rise mm-d5">How do you want to pay?</p>
+    <div class="mm-choices mm-rise mm-d5">
+      <span class="mm-choice is-on"><i></i><span>GCash or bank QR<small>Scan and pay now.</small></span></span>
+      <span class="mm-choice"><i></i><span>Cash on pickup<small>Pay at the counter.</small></span></span>
+    </div>
+  </div>
+  <div class="mm-bar mm-up mm-d6"><span class="mm-cta">Continue</span></div>
+`);
+
+/** 5 — Pay: the QR, the account name, and the reference number typing itself in. */
 const PAY = SHELL(`
   ${HEAD(3)}
   <div class="mm-wrap">
@@ -157,7 +244,7 @@ const PAY = SHELL(`
   <div class="mm-bar mm-up mm-d6"><span class="mm-cta">Send order</span></div>
 `);
 
-/** 4 — Confirmed: the shop checked the payment, so the page becomes a receipt. */
+/** 6 — Confirmed: the shop checked the payment, so the page becomes a receipt. */
 const CONFIRMED = SHELL(`
   ${HEAD(0)}
   <div class="mm-wrap" style="text-align:center">
@@ -188,4 +275,4 @@ const CONFIRMED = SHELL(`
   </div>
 `);
 
-export const SCREENS: string[] = [MENU, CART, PAY, CONFIRMED];
+export const SCREENS: string[] = [HOME, MENU, CART, DETAILS, PAY, CONFIRMED];
