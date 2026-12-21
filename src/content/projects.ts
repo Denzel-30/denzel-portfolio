@@ -42,6 +42,169 @@ export type ScreenRow = {
 
 export const projects: Project[] = [
   {
+    slug: "meets-matcha",
+    title: "Meets Matcha",
+    kind: "Matcha bar site & ordering",
+    tagline: "Order ahead, whisked to order.",
+    tags: ["Food & drink", "Mobile web", "Ordering"],
+    cover: {
+      src: "/images/work/meetsmatcha/cover.webp",
+      alt: "The Meets Matcha home page: a full-screen photo of a bowl of whisked matcha under the line More than a drink. It's a pause., with an Order ahead button and a card for the most ordered drink.",
+    },
+    year: "2026",
+    problem:
+      "A small matcha bar took every order over Instagram messages, so each one was retyped by hand and nothing told the customer whether their payment had gone through.",
+    role: "Design and build: the design system, every screen, the ordering flow and the admin behind it.",
+    outcome:
+      "Customers order ahead and pay by QR or cash, and the shop confirms each order from a phone admin that the customer's page picks up on its own.",
+    caseStudy: [
+      {
+        heading: "Summary",
+        body:
+          "Meets Matcha is a matcha bar that sells three drinks, whisked one at a time. I designed and built its site: a landing page, order ahead with pickup details and QR or cash payment, a business inquiry form, a list of other matcha places I have been to, and the admin the shop runs it all from.",
+      },
+      {
+        heading: "Problem",
+        body:
+          "Orders arrived as Instagram messages and were copied out by hand, so drinks, pickup times and payment references lived in a chat thread. A customer who paid by QR had no way to know their payment had been checked.",
+      },
+      {
+        heading: "My role",
+        body:
+          "I owned it end to end: the brand-led design system, every screen on phone and desktop, the ordering flow, and the admin for orders, inquiries and the matcha list. The screens here use sample orders and spots.",
+      },
+      {
+        heading: "Constraints",
+        body:
+          "Phone first, checked at 390, 768 and 1280px. It runs as static pages with small functions behind them, so there is no app to install and nothing to log in to. The shop is one person on a phone between drinks, so the admin had to be as quick as reading a message.",
+      },
+      {
+        heading: "Process",
+        body:
+          "I set the tokens and components first — Young Serif for display, Schibsted Grotesk for everything else, matcha green on cream with one yellow for calls to action, sampled from the shop's own logo — and then assembled every page from those parts. The flow came next: menu, cart, pickup details, payment, status.",
+        figure: {
+          src: "/images/work/meetsmatcha/desktop-home-menu.webp",
+          alt: "The menu section on desktop: the oversized lowercase heading the menu beside a short paragraph, with three drink tiles showing a photo, name, description, price and an Add to cart button.",
+          caption: "The same components at desktop width: display type, drink tiles, one yellow call to action.",
+        },
+      },
+      {
+        heading: "Key decisions",
+        body:
+          "Three calls shaped it. Payment is QR or cash, the two ways the shop already gets paid, so nothing new had to be signed up for. The order page keeps checking its own status, so a confirmed order turns into a receipt without anyone being messaged. And the admin is a phone screen with two buttons per order — confirm or reject — not a dashboard.",
+      },
+      {
+        heading: "The matcha list",
+        body:
+          "The shop also reviews other matcha places. Each entry is written in the first person, carries what I ordered and what it cost, and says plainly that nobody pays to be on the list. Entries are drafted and published from the same admin.",
+      },
+      {
+        heading: "Iterations",
+        body:
+          "Colour went through the most passes. Yellow earns its place on photos and dark green but never as body text on cream, where it fails contrast. Every state the customer can land in — waiting, confirmed, rejected, empty cart, no spots yet — got its own screen rather than an error message.",
+      },
+      {
+        heading: "Result",
+        body:
+          "An order takes a menu tap, a cart, four fields and a reference number. The shop sees it on a phone, confirms it, and the customer's page turns into a receipt to show at the counter.",
+      },
+      {
+        heading: "What I’d change",
+        body:
+          "I'd let the shop set pickup times it can actually hit, so a time outside opening hours is never offered in the first place.",
+      },
+      {
+        heading: "Where AI helped, where I decided",
+        body:
+          "I built this with Claude Code, which wrote most of the markup and the functions behind it. The brand, the design system, the flow and every call above were mine, and I reviewed what it produced screen by screen.",
+      },
+    ],
+    compare: {
+      title: "A walk through the site",
+      intro: "Phone screens at the same scale, with sample data. Scroll each row sideways.",
+      rows: [
+        {
+          label: "The landing page",
+          tag: "Home",
+          tone: "after",
+          note: "A full-screen photo, the short menu, the story and where to find the shop — one scroll from hero to address.",
+          screens: [
+            { src: "/images/work/meetsmatcha/home-hero.webp", alt: "Home hero: a bowl of whisked matcha behind the line More than a drink. It's a pause., an Order ahead button, a For businesses button, and a floating card for the most ordered drink at 200 pesos.", caption: "Hero" },
+            { src: "/images/work/meetsmatcha/home-menu.webp", alt: "The menu section: an oversized lowercase heading the menu, a short paragraph, and drink tiles with photo, name, description, price and Add to cart.", caption: "The menu" },
+            { src: "/images/work/meetsmatcha/home-story.webp", alt: "Our story: a square photo above the heading Started with one whisk and a short paragraph about whisking every cup to order.", caption: "Our story" },
+            { src: "/images/work/meetsmatcha/home-visit.webp", alt: "The visit section: an Open today pill with hours, the display heading meetcha?, three rows for hours, ordering ahead and Instagram, and a yellow Order ahead button beside a photo.", caption: "Visit" },
+          ],
+        },
+        {
+          label: "Order ahead",
+          tag: "Menu → cart → pay",
+          tone: "after",
+          note: "Add drinks, give a name, number and pickup time, then pay by QR or at the counter. A sticky bar carries the running total.",
+          screens: [
+            { src: "/images/work/meetsmatcha/menu-cart-bar.webp", alt: "The menu page with two drinks added: each row shows a photo, name, description and price, with a quantity stepper, and a sticky View cart bar with the total at the bottom.", caption: "Menu" },
+            { src: "/images/work/meetsmatcha/cart.webp", alt: "The cart: two lines with quantity steppers, the total, and a Checkout button.", caption: "Cart" },
+            { src: "/images/work/meetsmatcha/details.webp", alt: "Pickup details: name, mobile number and pickup time fields, then a choice between GCash or bank QR and cash on pickup, with a Continue button.", caption: "Pickup details" },
+            { src: "/images/work/meetsmatcha/payment.webp", alt: "The payment page: the amount to pay as the heading, a QR code to scan, the account name, and a reference number field above a Send order button.", caption: "Pay by QR" },
+          ],
+        },
+        {
+          label: "After you send",
+          tag: "Waiting → confirmed",
+          tone: "after",
+          note: "The page checks its own status, so the order turns into a receipt without anyone being messaged.",
+          screens: [
+            { src: "/images/work/meetsmatcha/sent-waiting.webp", alt: "Order sent: the heading Order #004 sent, the line We are checking your payment now, a summary of the drinks, total, pickup time and payment, and a note to keep the page open.", caption: "Waiting" },
+            { src: "/images/work/meetsmatcha/sent-confirmed.webp", alt: "Order confirmed: a green check, the heading Order #004 confirmed, and a thermal-style receipt with the order number, status, name, pickup time, drink lines, payment, reference and total.", caption: "Confirmed receipt" },
+          ],
+        },
+        {
+          label: "The matcha list",
+          tag: "Browse → one spot",
+          tone: "after",
+          note: "Places the shop has been to, filtered by area, each with a score, what was ordered and what it cost.",
+          screens: [
+            { src: "/images/work/meetsmatcha/home-list.webp", alt: "The matcha list section on the home page: the heading Where else to try matcha, a short line saying nobody pays to be on the list, and spot cards with a photo, area and score.", caption: "On the home page" },
+            { src: "/images/work/meetsmatcha/list.webp", alt: "The matcha list page: the heading Where to try matcha, area filter chips, and spot cards with photo, shop name, area, score out of five and a one-line summary.", caption: "The full list" },
+            { src: "/images/work/meetsmatcha/spot.webp", alt: "A single spot: a photo, the shop name, area, visit date and score, what was ordered and its price, the notes, a Go if box and links to Instagram and the map.", caption: "One spot" },
+          ],
+        },
+        {
+          label: "For businesses",
+          tag: "Inquiry",
+          tone: "after",
+          note: "Classes and promotion on a green band, then a short form that asks for a business, a contact and what they need.",
+          screens: [
+            { src: "/images/work/meetsmatcha/business.webp", alt: "The business page: a deep green band with Work with us and cards for Matcha classes and Promotion, then an inquiry form with business name, contact, what you need and a message.", caption: "Business inquiry" },
+            { src: "/images/work/meetsmatcha/home-business.webp", alt: "The for-businesses section on the home page: a green panel with the heading Matcha classes and promotion, two feature cards and a Send an inquiry button beside a photo.", caption: "On the home page" },
+          ],
+        },
+        {
+          label: "Running the shop",
+          tag: "Admin",
+          tone: "after",
+          note: "The shop's own phone screens: today at a glance, orders to confirm or reject, inquiries to mark replied, and the matcha list editor.",
+          screens: [
+            { src: "/images/work/meetsmatcha/admin-today.webp", alt: "The admin home: the heading Today with the date, order count and takings, then links to orders waiting, new inquiries and the matcha list, and a New matcha spot button.", caption: "Today" },
+            { src: "/images/work/meetsmatcha/admin-orders.webp", alt: "Admin orders: Waiting, Confirmed and Rejected chips, then a card per order with pickup time, name and number, the drinks, total, payment reference, and Money received, confirm and Reject buttons.", caption: "Orders" },
+            { src: "/images/work/meetsmatcha/admin-inquiries.webp", alt: "Admin inquiries: a card per business with a New or Replied badge, the contact, what they need, their message and a Mark as replied button.", caption: "Inquiries" },
+            { src: "/images/work/meetsmatcha/admin-spot-edit.webp", alt: "The matcha list editor: fields for shop name, area, visit date, score, drink ordered, price, summary, notes and links, with photo slots and Publish and Save as draft buttons.", caption: "Spot editor" },
+          ],
+        },
+      ],
+    },
+    gallery: {
+      title: "On the desktop",
+      intro: "The same pages at a normal window size.",
+      shots: [
+        { src: "/images/work/meetsmatcha/desktop-home-hero.webp", alt: "The home page on desktop: a full-width photo of whisked matcha under the display line More than a drink. It's a pause., with Order ahead and For businesses buttons and a most-ordered card.", caption: "Home: one photo, one yellow call to action." },
+        { src: "/images/work/meetsmatcha/desktop-menu.webp", alt: "The menu page on desktop: the heading Menu, the line Whisked to order, 12 oz, over ice, and three drink rows with photo, name, description, price and an add button.", caption: "Menu: three drinks, one add button each." },
+        { src: "/images/work/meetsmatcha/desktop-list.webp", alt: "The matcha list on desktop: the heading Where to try matcha, area filter chips, and spot cards side by side with photo, score and summary.", caption: "The matcha list, filtered by area." },
+        { src: "/images/work/meetsmatcha/desktop-business.webp", alt: "The business page on desktop: a deep green band with Work with us and the classes and promotion cards, above the inquiry form.", caption: "Business: what's offered, then the form." },
+        { src: "/images/work/meetsmatcha/desktop-admin-orders.webp", alt: "Admin orders on desktop: status chips above order cards showing pickup time, customer, drinks, total, payment reference and the confirm and reject buttons.", caption: "Admin: confirm or reject, nothing else." },
+      ],
+    },
+  },
+  {
     slug: "truline-journal",
     title: "Truline",
     kind: "Trading journal app",
