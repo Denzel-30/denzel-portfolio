@@ -7,21 +7,22 @@ import type { Project } from "@/content/projects";
 type Video = NonNullable<Project["video"]>;
 
 /**
- * A screen recording of the real product, in a phone-shaped frame. It plays
- * muted and loops while it is on screen and pauses when it leaves, so nothing
- * runs in the background. With reduced motion it never autoplays; the poster
- * sits there until the visitor presses play. Controls are always available.
+ * A screen recording of the real product, in a phone-shaped frame. It starts
+ * muted the first time it comes into view and then loops for good, like the
+ * coded prototypes beside it, so it is always running when the visitor scrolls
+ * back to it. With reduced motion it never autoplays; the poster sits there
+ * until the visitor presses play. Controls are always available, and pausing
+ * with them sticks.
  */
 export function CaseVideo({ video }: { video: Video }) {
   const ref = useRef<HTMLVideoElement>(null);
   const reduce = useReducedMotion();
-  const inView = useInView(ref, { amount: 0.4 });
+  const inView = useInView(ref, { amount: 0.1 });
 
   useEffect(() => {
     const el = ref.current;
-    if (!el || reduce) return;
-    if (inView) void el.play().catch(() => {});
-    else el.pause();
+    if (!el || reduce || !inView) return;
+    void el.play().catch(() => {});
   }, [inView, reduce]);
 
   return (

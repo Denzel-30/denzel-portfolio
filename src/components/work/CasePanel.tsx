@@ -186,7 +186,7 @@ export function CasePanel({ project, onClose, returnFocus }: Props) {
                 {project.gallery.shots.map((shot) => (
                   <figure key={shot.src} className="m-0">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={shot.src} alt={shot.alt} loading="lazy" decoding="async" className="block w-full rounded-md border border-line" />
+                    <img src={shot.src} alt={shot.alt} width={shot.w} height={shot.h} loading="lazy" decoding="async" className="block h-auto w-full rounded-md border border-line" />
                     <figcaption className="mt-3 max-w-measure text-caption text-text-subtle">{shot.caption}</figcaption>
                   </figure>
                 ))}
@@ -201,7 +201,7 @@ export function CasePanel({ project, onClose, returnFocus }: Props) {
               {s.figure ? (
                 <figure className="m-0 mt-6">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={s.figure.src} alt={s.figure.alt} loading="lazy" decoding="async" className="block w-full rounded-md border border-line" />
+                  <img src={s.figure.src} alt={s.figure.alt} width={s.figure.w} height={s.figure.h} loading="lazy" decoding="async" className="block h-auto w-full rounded-md border border-line" />
                   <figcaption className="mt-3 max-w-measure text-caption text-text-subtle">{s.figure.caption}</figcaption>
                 </figure>
               ) : null}

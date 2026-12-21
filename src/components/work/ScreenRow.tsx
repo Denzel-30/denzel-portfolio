@@ -56,8 +56,8 @@ export function ScreenRow({ row }: { row: Row }) {
               alt={sc.alt}
               loading="lazy"
               decoding="async"
-              width={390}
-              height={844}
+              width={sc.w}
+              height={sc.h}
               className="block h-auto w-full rounded-lg border border-line bg-surface-raised"
             />
             <figcaption className="mt-2 text-caption text-text-subtle">{sc.caption}</figcaption>
