@@ -2,6 +2,10 @@
  * Selected work. Everything in [brackets] is a placeholder for Denzel's real content.
  * Plan: two product/app flows and one DTC purchase journey.
  */
+/** An image with its real pixel size, so the browser reserves the right box
+ *  before it loads and the panel does not jump as the screens come in. */
+export type Shot = { src: string; alt: string; caption: string; w: number; h: number };
+
 export type Project = {
   slug: string;
   title: string;
@@ -14,15 +18,15 @@ export type Project = {
   role: string;
   outcome: string;
   /** Card and panel cover. Falls back to a placeholder when absent. */
-  cover?: { src: string; alt: string };
+  cover?: { src: string; alt: string; w: number; h: number };
   /** Full case study, shown in the side panel. A section can carry one figure. */
-  caseStudy: { heading: string; body: string; figure?: { src: string; alt: string; caption: string } }[];
+  caseStudy: { heading: string; body: string; figure?: Shot }[];
   /** A screen recording of the real product, shown above the screens. */
   video?: { title: string; intro: string; src: string; poster: string; alt: string; caption: string };
   /** Rows of screens shown side by side in the panel, each scrolling sideways. */
   compare?: { title?: string; intro: string; rows: ScreenRow[] };
   /** Full-width shots stacked in the panel, for wide (desktop) layouts. */
-  gallery?: { title: string; intro?: string; shots: { src: string; alt: string; caption: string }[] };
+  gallery?: { title: string; intro?: string; shots: Shot[] };
   /** Live artefacts for this project: a design canvas, a design system, a prototype. */
   links?: { label: string; href: string }[];
   /**
@@ -39,7 +43,7 @@ export type ScreenRow = {
   tone: "before" | "after";
   /** A live prototype shown first in the row, before the static screens. */
   prototype?: { id: "wayfare" | "truline" | "meetsmatcha"; alt: string; caption: string };
-  screens: { src: string; alt: string; caption: string }[];
+  screens: Shot[];
 };
 
 export const projects: Project[] = [
@@ -50,7 +54,7 @@ export const projects: Project[] = [
     tagline: "Order ahead, whisked to order.",
     tags: ["Food & drink", "Mobile web", "Ordering"],
     cover: {
-      src: "/images/work/meetsmatcha/cover.webp",
+      src: "/images/work/meetsmatcha/cover.webp", w: 1600, h: 1000,
       alt: "The Meets Matcha home page: a full-screen photo of a bowl of whisked matcha under the line More than a drink. It's a pause., with an Order ahead button and a card for the most ordered drink.",
     },
     year: "2026",
@@ -85,7 +89,7 @@ export const projects: Project[] = [
         body:
           "I set the tokens and components first — Young Serif for display, Schibsted Grotesk for everything else, matcha green on cream with one yellow for calls to action, sampled from the shop's own logo — and then assembled every page from those parts. The flow came next: menu, cart, pickup details, payment, status.",
         figure: {
-          src: "/images/work/meetsmatcha/desktop-home-menu.webp",
+          src: "/images/work/meetsmatcha/desktop-home-menu.webp", w: 1600, h: 1075,
           alt: "The menu section on desktop: the oversized lowercase heading the menu beside a short paragraph, with three drink tiles showing a photo, name, description, price and an Add to cart button.",
           caption: "The same components at desktop width: display type, drink tiles, one yellow call to action.",
         },
@@ -139,10 +143,10 @@ export const projects: Project[] = [
           tone: "after",
           note: "A full-screen photo, the short menu, the story and where to find the shop — one scroll from hero to address.",
           screens: [
-            { src: "/images/work/meetsmatcha/home-hero.webp", alt: "Home hero: a bowl of whisked matcha behind the line More than a drink. It's a pause., an Order ahead button, a For businesses button, and a floating card for the most ordered drink at 200 pesos.", caption: "Hero" },
-            { src: "/images/work/meetsmatcha/home-menu.webp", alt: "The menu section: an oversized lowercase heading the menu, a short paragraph, and drink tiles with photo, name, description, price and Add to cart.", caption: "The menu" },
-            { src: "/images/work/meetsmatcha/home-story.webp", alt: "Our story: a square photo above the heading Started with one whisk and a short paragraph about whisking every cup to order.", caption: "Our story" },
-            { src: "/images/work/meetsmatcha/home-visit.webp", alt: "The visit section: an Open today pill with hours, the display heading meetcha?, three rows for hours, ordering ahead and Instagram, and a yellow Order ahead button beside a photo.", caption: "Visit" },
+            { src: "/images/work/meetsmatcha/home-hero.webp", w: 780, h: 1688, alt: "Home hero: a bowl of whisked matcha behind the line More than a drink. It's a pause., an Order ahead button, a For businesses button, and a floating card for the most ordered drink at 200 pesos.", caption: "Hero" },
+            { src: "/images/work/meetsmatcha/home-menu.webp", w: 780, h: 1688, alt: "The menu section: an oversized lowercase heading the menu, a short paragraph, and drink tiles with photo, name, description, price and Add to cart.", caption: "The menu" },
+            { src: "/images/work/meetsmatcha/home-story.webp", w: 780, h: 1688, alt: "Our story: a square photo above the heading Started with one whisk and a short paragraph about whisking every cup to order.", caption: "Our story" },
+            { src: "/images/work/meetsmatcha/home-visit.webp", w: 780, h: 1688, alt: "The visit section: an Open today pill with hours, the display heading meetcha?, three rows for hours, ordering ahead and Instagram, and a yellow Order ahead button beside a photo.", caption: "Visit" },
           ],
         },
         {
@@ -156,10 +160,10 @@ export const projects: Project[] = [
             caption: "Interactive prototype",
           },
           screens: [
-            { src: "/images/work/meetsmatcha/menu-cart-bar.webp", alt: "The menu page with two drinks added: each row shows a photo, name, description and price, with a quantity stepper, and a sticky View cart bar with the total at the bottom.", caption: "Menu" },
-            { src: "/images/work/meetsmatcha/cart.webp", alt: "The cart: two lines with quantity steppers, the total, and a Checkout button.", caption: "Cart" },
-            { src: "/images/work/meetsmatcha/details.webp", alt: "Pickup details: name, mobile number and pickup time fields, then a choice between GCash or bank QR and cash on pickup, with a Continue button.", caption: "Pickup details" },
-            { src: "/images/work/meetsmatcha/payment.webp", alt: "The payment page: the amount to pay as the heading, a QR code to scan, the account name, and a reference number field above a Send order button.", caption: "Pay by QR" },
+            { src: "/images/work/meetsmatcha/menu-cart-bar.webp", w: 780, h: 1759, alt: "The menu page with two drinks added: each row shows a photo, name, description and price, with a quantity stepper, and a sticky View cart bar with the total at the bottom.", caption: "Menu" },
+            { src: "/images/work/meetsmatcha/cart.webp", w: 780, h: 1534, alt: "The cart: two lines with quantity steppers, the total, and a Checkout button.", caption: "Cart" },
+            { src: "/images/work/meetsmatcha/details.webp", w: 780, h: 1876, alt: "Pickup details: name, mobile number and pickup time fields, then a choice between GCash or bank QR and cash on pickup, with a Continue button.", caption: "Pickup details" },
+            { src: "/images/work/meetsmatcha/payment.webp", w: 780, h: 1779, alt: "The payment page: the amount to pay as the heading, a QR code to scan, the account name, and a reference number field above a Send order button.", caption: "Pay by QR" },
           ],
         },
         {
@@ -168,8 +172,8 @@ export const projects: Project[] = [
           tone: "after",
           note: "The page checks its own status, so the order turns into a receipt without anyone being messaged.",
           screens: [
-            { src: "/images/work/meetsmatcha/sent-waiting.webp", alt: "Order sent: the heading Order #004 sent, the line We are checking your payment now, a summary of the drinks, total, pickup time and payment, and a note to keep the page open.", caption: "Waiting" },
-            { src: "/images/work/meetsmatcha/sent-confirmed.webp", alt: "Order confirmed: a green check, the heading Order #004 confirmed, and a thermal-style receipt with the order number, status, name, pickup time, drink lines, payment, reference and total.", caption: "Confirmed receipt" },
+            { src: "/images/work/meetsmatcha/sent-waiting.webp", w: 780, h: 1688, alt: "Order sent: the heading Order #004 sent, the line We are checking your payment now, a summary of the drinks, total, pickup time and payment, and a note to keep the page open.", caption: "Waiting" },
+            { src: "/images/work/meetsmatcha/sent-confirmed.webp", w: 780, h: 2222, alt: "Order confirmed: a green check, the heading Order #004 confirmed, and a thermal-style receipt with the order number, status, name, pickup time, drink lines, payment, reference and total.", caption: "Confirmed receipt" },
           ],
         },
         {
@@ -178,9 +182,9 @@ export const projects: Project[] = [
           tone: "after",
           note: "Places the shop has been to, filtered by area, each with a score, what was ordered and what it cost.",
           screens: [
-            { src: "/images/work/meetsmatcha/home-list.webp", alt: "The matcha list section on the home page: the heading Where else to try matcha, a short line saying nobody pays to be on the list, and spot cards with a photo, area and score.", caption: "On the home page" },
-            { src: "/images/work/meetsmatcha/list.webp", alt: "The matcha list page: the heading Where to try matcha, area filter chips, and spot cards with photo, shop name, area, score out of five and a one-line summary.", caption: "The full list" },
-            { src: "/images/work/meetsmatcha/spot.webp", alt: "A single spot: a photo, the shop name, area, visit date and score, what was ordered and its price, the notes, a Go if box and links to Instagram and the map.", caption: "One spot" },
+            { src: "/images/work/meetsmatcha/home-list.webp", w: 780, h: 1623, alt: "The matcha list section on the home page: the heading Where else to try matcha, a short line saying nobody pays to be on the list, and spot cards with a photo, area and score.", caption: "On the home page" },
+            { src: "/images/work/meetsmatcha/list.webp", w: 780, h: 3254, alt: "The matcha list page: the heading Where to try matcha, area filter chips, and spot cards with photo, shop name, area, score out of five and a one-line summary.", caption: "The full list" },
+            { src: "/images/work/meetsmatcha/spot.webp", w: 780, h: 3784, alt: "A single spot: a photo, the shop name, area, visit date and score, what was ordered and its price, the notes, a Go if box and links to Instagram and the map.", caption: "One spot" },
           ],
         },
         {
@@ -189,8 +193,8 @@ export const projects: Project[] = [
           tone: "after",
           note: "Classes and promotion on a green band, then a short form that asks for a business, a contact and what they need.",
           screens: [
-            { src: "/images/work/meetsmatcha/business.webp", alt: "The business page: a deep green band with Work with us and cards for Matcha classes and Promotion, then an inquiry form with business name, contact, what you need and a message.", caption: "Business inquiry" },
-            { src: "/images/work/meetsmatcha/home-business.webp", alt: "The for-businesses section on the home page: a green panel with the heading Matcha classes and promotion, two feature cards and a Send an inquiry button beside a photo.", caption: "On the home page" },
+            { src: "/images/work/meetsmatcha/business.webp", w: 780, h: 3794, alt: "The business page: a deep green band with Work with us and cards for Matcha classes and Promotion, then an inquiry form with business name, contact, what you need and a message.", caption: "Business inquiry" },
+            { src: "/images/work/meetsmatcha/home-business.webp", w: 780, h: 1688, alt: "The for-businesses section on the home page: a green panel with the heading Matcha classes and promotion, two feature cards and a Send an inquiry button beside a photo.", caption: "On the home page" },
           ],
         },
         {
@@ -199,10 +203,10 @@ export const projects: Project[] = [
           tone: "after",
           note: "The shop's own phone screens: today at a glance, orders to confirm or reject, inquiries to mark replied, and the matcha list editor.",
           screens: [
-            { src: "/images/work/meetsmatcha/admin-today.webp", alt: "The admin home: the heading Today with the date, order count and takings, then links to orders waiting, new inquiries and the matcha list, and a New matcha spot button.", caption: "Today" },
-            { src: "/images/work/meetsmatcha/admin-orders.webp", alt: "Admin orders: Waiting, Confirmed and Rejected chips, then a card per order with pickup time, name and number, the drinks, total, payment reference, and Money received, confirm and Reject buttons.", caption: "Orders" },
-            { src: "/images/work/meetsmatcha/admin-inquiries.webp", alt: "Admin inquiries: a card per business with a New or Replied badge, the contact, what they need, their message and a Mark as replied button.", caption: "Inquiries" },
-            { src: "/images/work/meetsmatcha/admin-spot-edit.webp", alt: "The matcha list editor: fields for shop name, area, visit date, score, drink ordered, price, summary, notes and links, with photo slots and Publish and Save as draft buttons.", caption: "Spot editor" },
+            { src: "/images/work/meetsmatcha/admin-today.webp", w: 780, h: 1331, alt: "The admin home: the heading Today with the date, order count and takings, then links to orders waiting, new inquiries and the matcha list, and a New matcha spot button.", caption: "Today" },
+            { src: "/images/work/meetsmatcha/admin-orders.webp", w: 780, h: 2408, alt: "Admin orders: Waiting, Confirmed and Rejected chips, then a card per order with pickup time, name and number, the drinks, total, payment reference, and Money received, confirm and Reject buttons.", caption: "Orders" },
+            { src: "/images/work/meetsmatcha/admin-inquiries.webp", w: 780, h: 2047, alt: "Admin inquiries: a card per business with a New or Replied badge, the contact, what they need, their message and a Mark as replied button.", caption: "Inquiries" },
+            { src: "/images/work/meetsmatcha/admin-spot-edit.webp", w: 780, h: 4182, alt: "The matcha list editor: fields for shop name, area, visit date, score, drink ordered, price, summary, notes and links, with photo slots and Publish and Save as draft buttons.", caption: "Spot editor" },
           ],
         },
       ],
@@ -211,11 +215,11 @@ export const projects: Project[] = [
       title: "On the desktop",
       intro: "The same pages at a normal window size.",
       shots: [
-        { src: "/images/work/meetsmatcha/desktop-home-hero.webp", alt: "The home page on desktop: a full-width photo of whisked matcha under the display line More than a drink. It's a pause., with Order ahead and For businesses buttons and a most-ordered card.", caption: "Home: one photo, one yellow call to action." },
-        { src: "/images/work/meetsmatcha/desktop-menu.webp", alt: "The menu page on desktop: the heading Menu, the line Whisked to order, 12 oz, over ice, and three drink rows with photo, name, description, price and an add button.", caption: "Menu: three drinks, one add button each." },
-        { src: "/images/work/meetsmatcha/desktop-list.webp", alt: "The matcha list on desktop: the heading Where to try matcha, area filter chips, and spot cards side by side with photo, score and summary.", caption: "The matcha list, filtered by area." },
-        { src: "/images/work/meetsmatcha/desktop-business.webp", alt: "The business page on desktop: a deep green band with Work with us and the classes and promotion cards, above the inquiry form.", caption: "Business: what's offered, then the form." },
-        { src: "/images/work/meetsmatcha/desktop-admin-orders.webp", alt: "Admin orders on desktop: status chips above order cards showing pickup time, customer, drinks, total, payment reference and the confirm and reject buttons.", caption: "Admin: confirm or reject, nothing else." },
+        { src: "/images/work/meetsmatcha/desktop-home-hero.webp", w: 1600, h: 1033, alt: "The home page on desktop: a full-width photo of whisked matcha under the display line More than a drink. It's a pause., with Order ahead and For businesses buttons and a most-ordered card.", caption: "Home: one photo, one yellow call to action." },
+        { src: "/images/work/meetsmatcha/desktop-menu.webp", w: 1600, h: 927, alt: "The menu page on desktop: the heading Menu, the line Whisked to order, 12 oz, over ice, and three drink rows with photo, name, description, price and an add button.", caption: "Menu: three drinks, one add button each." },
+        { src: "/images/work/meetsmatcha/desktop-list.webp", w: 1600, h: 1075, alt: "The matcha list on desktop: the heading Where to try matcha, area filter chips, and spot cards side by side with photo, score and summary.", caption: "The matcha list, filtered by area." },
+        { src: "/images/work/meetsmatcha/desktop-business.webp", w: 1600, h: 800, alt: "The business page on desktop: a deep green band with Work with us and the classes and promotion cards, above the inquiry form.", caption: "Business: what's offered, then the form." },
+        { src: "/images/work/meetsmatcha/desktop-admin-orders.webp", w: 1600, h: 947, alt: "Admin orders on desktop: status chips above order cards showing pickup time, customer, drinks, total, payment reference and the confirm and reject buttons.", caption: "Admin: confirm or reject, nothing else." },
       ],
     },
   },
@@ -226,7 +230,7 @@ export const projects: Project[] = [
     tagline: "A rules first trading journal.",
     tags: ["Trading", "Mobile & desktop", "Design system"],
     cover: {
-      src: "/images/work/truline/cover.webp",
+      src: "/images/work/truline/cover.webp", w: 1600, h: 1000,
       alt: "Truline's dark dashboard under the wordmark: total R over 46 trades with a green-and-red bar chart of R per trade, an 86% rules-kept ring, and a breakdown of win rate and average R by rule.",
     },
     year: "2026",
@@ -259,7 +263,7 @@ export const projects: Project[] = [
         body:
           "I built the Night design system first — tokens, type and components — so every screen was assembled from the same parts. Then I designed the core loop and the edge cases around it.",
         figure: {
-          src: "/images/work/truline/system.png",
+          src: "/images/work/truline/system.png", w: 2560, h: 3770,
           alt: "The Truline Night design system sheet: surface and text colours with hex values, the violet and money palettes, the Geist and Chivo Mono type scale, and buttons, controls and rule-grade components.",
           caption: "The Night design system: the tokens, type and components every screen is built from.",
         },
@@ -305,9 +309,9 @@ export const projects: Project[] = [
             caption: "Interactive prototype",
           },
           screens: [
-            { src: "/images/work/truline/rules.png", alt: "The Rules screen: entry, risk and management groups, each holding the trader's own written rules, graded across 46 trades.", caption: "Your rules" },
-            { src: "/images/work/truline/log.png", alt: "The Log a trade sheet: R multiple computed to +1.50 R, direction Long selected, with instrument, entry, stop and exit prices.", caption: "Log a trade" },
-            { src: "/images/work/truline/review.png", alt: "A trade review: result +1.50 R, a ring showing 2 of 3 rules kept with one N/A not counted, a mentor question and the scorecard.", caption: "Scorecard" },
+            { src: "/images/work/truline/rules.png", w: 780, h: 1688, alt: "The Rules screen: entry, risk and management groups, each holding the trader's own written rules, graded across 46 trades.", caption: "Your rules" },
+            { src: "/images/work/truline/log.png", w: 780, h: 1688, alt: "The Log a trade sheet: R multiple computed to +1.50 R, direction Long selected, with instrument, entry, stop and exit prices.", caption: "Log a trade" },
+            { src: "/images/work/truline/review.png", w: 780, h: 1688, alt: "A trade review: result +1.50 R, a ring showing 2 of 3 rules kept with one N/A not counted, a mentor question and the scorecard.", caption: "Scorecard" },
           ],
         },
         {
@@ -316,9 +320,9 @@ export const projects: Project[] = [
           tone: "after",
           note: "With few trades it only counts. Averages and drift stay hidden and small samples read “Tentative”, until there is enough to mean something.",
           screens: [
-            { src: "/images/work/truline/mentor-14.png", alt: "Mentor at 14 trades: counts only, with no averages, drift or advice shown yet.", caption: "14 trades" },
-            { src: "/images/work/truline/mentor-26.png", alt: "Mentor at 26 trades: tentative averages appear, groups under ten trades still show counts only, and drift stays hidden.", caption: "26 trades" },
-            { src: "/images/work/truline/mentor-46.png", alt: "Mentor at 46 trades: trade count, win rate, average R and an edge-drift note, every figure still marked Tentative.", caption: "46 trades" },
+            { src: "/images/work/truline/mentor-14.png", w: 780, h: 1688, alt: "Mentor at 14 trades: counts only, with no averages, drift or advice shown yet.", caption: "14 trades" },
+            { src: "/images/work/truline/mentor-26.png", w: 780, h: 1688, alt: "Mentor at 26 trades: tentative averages appear, groups under ten trades still show counts only, and drift stays hidden.", caption: "26 trades" },
+            { src: "/images/work/truline/mentor-46.png", w: 780, h: 1688, alt: "Mentor at 46 trades: trade count, win rate, average R and an edge-drift note, every figure still marked Tentative.", caption: "46 trades" },
           ],
         },
         {
@@ -327,9 +331,9 @@ export const projects: Project[] = [
           tone: "after",
           note: "The same trade list in the default palette, a colour-blind-safe one, and greyscale where the sign and a triangle carry the meaning.",
           screens: [
-            { src: "/images/work/truline/pl-default.png", alt: "A trade list in the default palette: gains in green, losses in red.", caption: "Green / red (default)" },
-            { src: "/images/work/truline/pl-cvd.png", alt: "The same trade list in a colour-blind-safe palette: gains in blue, losses in orange.", caption: "Colour-blind-safe" },
-            { src: "/images/work/truline/pl-greyscale.png", alt: "The same trade list in greyscale, where a sign and a triangle, not colour, carry profit and loss.", caption: "Greyscale" },
+            { src: "/images/work/truline/pl-default.png", w: 780, h: 1688, alt: "A trade list in the default palette: gains in green, losses in red.", caption: "Green / red (default)" },
+            { src: "/images/work/truline/pl-cvd.png", w: 780, h: 1688, alt: "The same trade list in a colour-blind-safe palette: gains in blue, losses in orange.", caption: "Colour-blind-safe" },
+            { src: "/images/work/truline/pl-greyscale.png", w: 780, h: 1688, alt: "The same trade list in greyscale, where a sign and a triangle, not colour, carry profit and loss.", caption: "Greyscale" },
           ],
         },
         {
@@ -338,8 +342,8 @@ export const projects: Project[] = [
           tone: "after",
           note: "The trade list you live in, and settings that keep your data local with a reminder to export.",
           screens: [
-            { src: "/images/work/truline/trades.png", alt: "The trade list: each row shows instrument, direction, result in R and how many rules were kept, with filters above.", caption: "Trade list" },
-            { src: "/images/work/truline/settings.png", alt: "Settings: local storage use and an export reminder, since the data never leaves the device.", caption: "Settings & backup" },
+            { src: "/images/work/truline/trades.png", w: 780, h: 800, alt: "The trade list: each row shows instrument, direction, result in R and how many rules were kept, with filters above.", caption: "Trade list" },
+            { src: "/images/work/truline/settings.png", w: 780, h: 1688, alt: "Settings: local storage use and an export reminder, since the data never leaves the device.", caption: "Settings & backup" },
           ],
         },
       ],
@@ -348,11 +352,11 @@ export const projects: Project[] = [
       title: "On the desktop",
       intro: "Key desktop screens at a normal window size; the longer ones also show a scrolled-down view.",
       shots: [
-        { src: "/images/work/truline/desktop-trades-top.png", alt: "Trades on desktop: a sidebar, the trade list with result in R, rules kept and a thumbnail per row, and a detail panel grading the selected trade on the right.", caption: "Trade list, with the selected trade graded on the right." },
-        { src: "/images/work/truline/desktop-log-top.png", alt: "Logging a trade on desktop: the trade form with instrument, direction, prices, and R computed live in a panel on the right.", caption: "Log a trade: the form, with R computed live on the right." },
-        { src: "/images/work/truline/desktop-review-top.png", alt: "A trade reviewed on desktop: result in R, rules kept, a mentor question, and a panel explaining why a rule broke.", caption: "A trade reviewed: result, rules kept, and why a rule broke." },
-        { src: "/images/work/truline/desktop-review-scroll.png", alt: "The review screen scrolled down to the full scorecard, a candlestick chart kept as evidence, and the trade note.", caption: "Scrolled down: the scorecard, chart evidence and note." },
-        { src: "/images/work/truline/desktop-mentor-top.png", alt: "Mentor on desktop: total R over 46 trades with a green-and-red bar chart of R per trade, a rules-kept ring at 86 percent, win rate and average R, and a reflective question.", caption: "Mentor: R per trade, the rules-kept ring, and a question to sit with." },
+        { src: "/images/work/truline/desktop-trades-top.png", w: 2000, h: 1143, alt: "Trades on desktop: a sidebar, the trade list with result in R, rules kept and a thumbnail per row, and a detail panel grading the selected trade on the right.", caption: "Trade list, with the selected trade graded on the right." },
+        { src: "/images/work/truline/desktop-log-top.png", w: 2000, h: 1143, alt: "Logging a trade on desktop: the trade form with instrument, direction, prices, and R computed live in a panel on the right.", caption: "Log a trade: the form, with R computed live on the right." },
+        { src: "/images/work/truline/desktop-review-top.png", w: 2000, h: 1143, alt: "A trade reviewed on desktop: result in R, rules kept, a mentor question, and a panel explaining why a rule broke.", caption: "A trade reviewed: result, rules kept, and why a rule broke." },
+        { src: "/images/work/truline/desktop-review-scroll.png", w: 2000, h: 1143, alt: "The review screen scrolled down to the full scorecard, a candlestick chart kept as evidence, and the trade note.", caption: "Scrolled down: the scorecard, chart evidence and note." },
+        { src: "/images/work/truline/desktop-mentor-top.png", w: 2000, h: 1143, alt: "Mentor on desktop: total R over 46 trades with a green-and-red bar chart of R per trade, a rules-kept ring at 86 percent, win rate and average R, and a reflective question.", caption: "Mentor: R per trade, the rules-kept ring, and a question to sit with." },
       ],
     },
   },
@@ -363,7 +367,7 @@ export const projects: Project[] = [
     tagline: "Book a trip with transparency.",
     tags: ["Travel", "Mobile web", "Checkout"],
     cover: {
-      src: "/images/work/wayfare/cover.webp",
+      src: "/images/work/wayfare/cover.webp", w: 1600, h: 1000,
       alt: "Phone screens of the Wayfare checkout: who is travelling with the all-in total at the top, how you pay with the same total unchanged, and the booked confirmation.",
     },
     year: "2025",
@@ -396,7 +400,7 @@ export const projects: Project[] = [
         body:
           "I started from published checkout research, mapped the original flow, then explored three directions for where price honesty should be enforced. The strongest became the final design.",
         figure: {
-          src: "/images/work/wayfare/concepts.png",
+          src: "/images/work/wayfare/concepts.png", w: 1600, h: 718,
           alt: "Low-fidelity wireframes of three directions: A total-first, B price-locked steps, C all-in results, each with its trade-off and dead end written beneath.",
           caption: "Three directions that enforce price honesty in different places.",
         },
@@ -406,7 +410,7 @@ export const projects: Project[] = [
         body:
           "The all-in total is the largest figure on every screen, and any fee Wayfare doesn't collect is labelled with who takes it and when. There are no countdowns, scarcity counters or red prices.",
         figure: {
-          src: "/images/work/wayfare/hifi.png",
+          src: "/images/work/wayfare/hifi.png", w: 1600, h: 731,
           alt: "Design system sheet: the blue colour tokens with contrast ratios, the Geist type scale with tabular numerals, and the core components (call to action, field, chip, payment tile) in their states.",
           caption: "Design system: the tokens and components every screen is built from.",
         },
@@ -441,8 +445,8 @@ export const projects: Project[] = [
           tone: "before",
           note: "One long page of required fields, and no total.",
           screens: [
-            { src: "/images/work/wayfare/before-1.png", alt: "Top of the original checkout page: a nightly rate of 96 euros, taxes and fees calculated at the final step, then an account form with email and two password fields.", caption: "Top of the page" },
-            { src: "/images/work/wayfare/before-2.png", alt: "Bottom of the original checkout page: guest details including passport number and billing address, a continue button, and four fees in small print beneath it.", caption: "Scrolled to the bottom" },
+            { src: "/images/work/wayfare/before-1.png", w: 780, h: 1688, alt: "Top of the original checkout page: a nightly rate of 96 euros, taxes and fees calculated at the final step, then an account form with email and two password fields.", caption: "Top of the page" },
+            { src: "/images/work/wayfare/before-2.png", w: 780, h: 1621, alt: "Bottom of the original checkout page: guest details including passport number and billing address, a continue button, and four fees in small print beneath it.", caption: "Scrolled to the bottom" },
           ],
         },
         {
@@ -456,9 +460,9 @@ export const projects: Project[] = [
             caption: "Interactive prototype",
           },
           screens: [
-            { src: "/images/work/wayfare/after-1.png", alt: "First step, who is travelling: the all-in total of 371.60 euros with every fee itemised, then first name, last name, email and an optional arrival time.", caption: "1 \u00b7 Who\u2019s travelling" },
-            { src: "/images/work/wayfare/after-2.png", alt: "Payment step, how you pay: the total marked unchanged, four payment method tiles with Card selected, card fields and a pay button showing the same amount.", caption: "2 \u00b7 How you pay" },
-            { src: "/images/work/wayfare/after-3.png", alt: "Confirmation, booked: 350.60 euros charged to the card, 21 euros due at the hotel, a 371.60 euro total for the trip, and an optional account offer.", caption: "3 \u00b7 Booked" },
+            { src: "/images/work/wayfare/after-1.png", w: 780, h: 1688, alt: "First step, who is travelling: the all-in total of 371.60 euros with every fee itemised, then first name, last name, email and an optional arrival time.", caption: "1 \u00b7 Who\u2019s travelling" },
+            { src: "/images/work/wayfare/after-2.png", w: 780, h: 1688, alt: "Payment step, how you pay: the total marked unchanged, four payment method tiles with Card selected, card fields and a pay button showing the same amount.", caption: "2 \u00b7 How you pay" },
+            { src: "/images/work/wayfare/after-3.png", w: 780, h: 1688, alt: "Confirmation, booked: 350.60 euros charged to the card, 21 euros due at the hotel, a 371.60 euro total for the trip, and an optional account offer.", caption: "3 \u00b7 Booked" },
           ],
         },
       ],
@@ -473,7 +477,7 @@ export const projects: Project[] = [
     year: "2024",
     theme: { accent: "freshfields" },
     cover: {
-      src: "/images/work/freshfields/cover.webp",
+      src: "/images/work/freshfields/cover.webp", w: 1800, h: 1053,
       alt: "Freshfields case-study cover: the app's pin-and-field logo and wordmark beside a fan of real screens — the market home, the get-started and login flow, the vendor dashboard and a lettuce product page — on a green backdrop.",
     },
     problem:
@@ -512,7 +516,7 @@ export const projects: Project[] = [
         body:
           "A few calls shaped it. One app for both roles, sharing a single design system. A wallet and digital payments to answer the cash-only pain on both sides. A premium tier — monthly discounts and free delivery — to bring buyers back. The main trade-off was density: simple browsing for buyers, denser data for vendors.",
         figure: {
-          src: "/images/work/freshfields/ds/design-system.webp",
+          src: "/images/work/freshfields/ds/design-system.webp", w: 2000, h: 2546,
           alt: "The Freshfields design system in one sheet: the colour ramps (brand green plus Neutral, Primary, Auxiliary, Danger, Warning, Success and Info, each 50 to 700), the Mulish type scale, the outline icon library across eight categories, and the bottom navigation bar with each tab active.",
           caption: "The shared design system — colour, type, icons and navigation in one place.",
         },
@@ -549,16 +553,16 @@ export const projects: Project[] = [
           tone: "before",
           note: "The full app sketched in grayscale — browsing, product, basket, payment, delivery, orders, tracking, the account and the vendor dashboard — before any colour or type.",
           screens: [
-            { src: "/images/work/freshfields/wireframes/home.webp", alt: "Wireframe of the market home: a search field, a promo banner, category chips, and rows of vendor and produce cards grouped under Featured and Direct to Farmers Market.", caption: "Home" },
-            { src: "/images/work/freshfields/wireframes/product.webp", alt: "Wireframe of a product page: a large image placeholder, title, category and rating, a quantity stepper, a description, related shops, and an Add to basket bar.", caption: "Product" },
-            { src: "/images/work/freshfields/wireframes/basket.webp", alt: "Wireframe of the basket: stacked order cards, each with a shop, a rating, and View order and View shop actions.", caption: "Basket" },
-            { src: "/images/work/freshfields/wireframes/payment.webp", alt: "Wireframe of payment methods: a linked wallet with a balance, bank accounts and other e-wallets in grouped lists.", caption: "Payment" },
-            { src: "/images/work/freshfields/wireframes/shipping.webp", alt: "Wireframe of the shipping details screen.", caption: "Shipping" },
-            { src: "/images/work/freshfields/wireframes/orders.webp", alt: "Wireframe of the orders tab, listing a buyer's past and active orders.", caption: "Orders" },
-            { src: "/images/work/freshfields/wireframes/tracking.webp", alt: "Wireframe of live order tracking, following a delivery on its way.", caption: "Tracking" },
-            { src: "/images/work/freshfields/wireframes/account.webp", alt: "Wireframe of the account details screen.", caption: "Account" },
-            { src: "/images/work/freshfields/wireframes/services.webp", alt: "Wireframe of the services screen.", caption: "Services" },
-            { src: "/images/work/freshfields/wireframes/vendor.webp", alt: "Wireframe of the vendor dashboard: summary tiles and a revenue chart for the seller side.", caption: "Vendor dashboard" },
+            { src: "/images/work/freshfields/wireframes/home.webp", w: 390, h: 844, alt: "Wireframe of the market home: a search field, a promo banner, category chips, and rows of vendor and produce cards grouped under Featured and Direct to Farmers Market.", caption: "Home" },
+            { src: "/images/work/freshfields/wireframes/product.webp", w: 390, h: 844, alt: "Wireframe of a product page: a large image placeholder, title, category and rating, a quantity stepper, a description, related shops, and an Add to basket bar.", caption: "Product" },
+            { src: "/images/work/freshfields/wireframes/basket.webp", w: 390, h: 844, alt: "Wireframe of the basket: stacked order cards, each with a shop, a rating, and View order and View shop actions.", caption: "Basket" },
+            { src: "/images/work/freshfields/wireframes/payment.webp", w: 390, h: 844, alt: "Wireframe of payment methods: a linked wallet with a balance, bank accounts and other e-wallets in grouped lists.", caption: "Payment" },
+            { src: "/images/work/freshfields/wireframes/shipping.webp", w: 390, h: 844, alt: "Wireframe of the shipping details screen.", caption: "Shipping" },
+            { src: "/images/work/freshfields/wireframes/orders.webp", w: 390, h: 844, alt: "Wireframe of the orders tab, listing a buyer's past and active orders.", caption: "Orders" },
+            { src: "/images/work/freshfields/wireframes/tracking.webp", w: 390, h: 844, alt: "Wireframe of live order tracking, following a delivery on its way.", caption: "Tracking" },
+            { src: "/images/work/freshfields/wireframes/account.webp", w: 390, h: 844, alt: "Wireframe of the account details screen.", caption: "Account" },
+            { src: "/images/work/freshfields/wireframes/services.webp", w: 390, h: 844, alt: "Wireframe of the services screen.", caption: "Services" },
+            { src: "/images/work/freshfields/wireframes/vendor.webp", w: 390, h: 844, alt: "Wireframe of the vendor dashboard: summary tiles and a revenue chart for the seller side.", caption: "Vendor dashboard" },
           ],
         },
         {
@@ -567,9 +571,9 @@ export const projects: Project[] = [
           tone: "after",
           note: "The entry flow in the final interface: a brand splash, a get-started screen, and sign-in with email or a social account.",
           screens: [
-            { src: "/images/work/freshfields/hifi/splash.webp", alt: "Final splash screen: the white Freshfields pin-and-field logo and wordmark centred on the brand green.", caption: "Splash" },
-            { src: "/images/work/freshfields/hifi/get-started.webp", alt: "Get-started screen: a photograph of fresh tomatoes with the Freshfields mark, the line Get started with Freshfields, and a green Continue button.", caption: "Get started" },
-            { src: "/images/work/freshfields/hifi/login.webp", alt: "Sign-in screen: an email field with a green Continue button, and Continue with Apple, Google or Email below.", caption: "Sign in" },
+            { src: "/images/work/freshfields/hifi/splash.webp", w: 390, h: 844, alt: "Final splash screen: the white Freshfields pin-and-field logo and wordmark centred on the brand green.", caption: "Splash" },
+            { src: "/images/work/freshfields/hifi/get-started.webp", w: 390, h: 844, alt: "Get-started screen: a photograph of fresh tomatoes with the Freshfields mark, the line Get started with Freshfields, and a green Continue button.", caption: "Get started" },
+            { src: "/images/work/freshfields/hifi/login.webp", w: 390, h: 844, alt: "Sign-in screen: an email field with a green Continue button, and Continue with Apple, Google or Email below.", caption: "Sign in" },
           ],
         },
         {
@@ -578,8 +582,8 @@ export const projects: Project[] = [
           tone: "after",
           note: "Where a buyer starts: the home feed of featured produce and nearby markets, and the market list of local farms.",
           screens: [
-            { src: "/images/work/freshfields/hifi/home.webp", alt: "Home: a search field, a free-delivery banner, category chips, and featured produce and farmers-market vendors.", caption: "Home" },
-            { src: "/images/work/freshfields/hifi/market.webp", alt: "Market: a discount banner and a list of farmers-market vendors, each with a photo, rating and short description.", caption: "Market" },
+            { src: "/images/work/freshfields/hifi/home.webp", w: 780, h: 1688, alt: "Home: a search field, a free-delivery banner, category chips, and featured produce and farmers-market vendors.", caption: "Home" },
+            { src: "/images/work/freshfields/hifi/market.webp", w: 780, h: 1688, alt: "Market: a discount banner and a list of farmers-market vendors, each with a photo, rating and short description.", caption: "Market" },
           ],
         },
         {
@@ -588,8 +592,8 @@ export const projects: Project[] = [
           tone: "after",
           note: "Choosing produce and checking out: a product page with quantity and price, then baskets grouped by farm.",
           screens: [
-            { src: "/images/work/freshfields/hifi/product.webp", alt: "Product details for lettuce: photo, rating, a quantity stepper set to 3, a description, related shops and an Add 3 to basket button.", caption: "Product details" },
-            { src: "/images/work/freshfields/hifi/basket.webp", alt: "Baskets: one card per farm, with upcoming orders or item count and View order or View basket buttons.", caption: "Basket details" },
+            { src: "/images/work/freshfields/hifi/product.webp", w: 780, h: 1688, alt: "Product details for lettuce: photo, rating, a quantity stepper set to 3, a description, related shops and an Add 3 to basket button.", caption: "Product details" },
+            { src: "/images/work/freshfields/hifi/basket.webp", w: 780, h: 1688, alt: "Baskets: one card per farm, with upcoming orders or item count and View order or View basket buttons.", caption: "Basket details" },
           ],
         },
         {
@@ -598,9 +602,9 @@ export const projects: Project[] = [
           tone: "after",
           note: "The seller side: a dashboard of sales at a glance, the vendor menu, and orders with every transaction and its status.",
           screens: [
-            { src: "/images/work/freshfields/hifi/vendor-dashboard.webp", alt: "Vendor dashboard: tiles for revenue, products sold, customers, average order, store visitors and returned items, and a yearly revenue chart.", caption: "Vendor dashboard" },
-            { src: "/images/work/freshfields/hifi/vendor-menu.webp", alt: "Vendor menu: Dashboard, Search, Orders, Products and Chat Support, then tools and settings, with Logout at the bottom.", caption: "Menu" },
-            { src: "/images/work/freshfields/hifi/orders.webp", alt: "Orders tab: payment overview, a filterable transactions table with status for each product, and a product distribution bar.", caption: "Orders" },
+            { src: "/images/work/freshfields/hifi/vendor-dashboard.webp", w: 780, h: 1688, alt: "Vendor dashboard: tiles for revenue, products sold, customers, average order, store visitors and returned items, and a yearly revenue chart.", caption: "Vendor dashboard" },
+            { src: "/images/work/freshfields/hifi/vendor-menu.webp", w: 780, h: 1688, alt: "Vendor menu: Dashboard, Search, Orders, Products and Chat Support, then tools and settings, with Logout at the bottom.", caption: "Menu" },
+            { src: "/images/work/freshfields/hifi/orders.webp", w: 780, h: 1688, alt: "Orders tab: payment overview, a filterable transactions table with status for each product, and a product distribution bar.", caption: "Orders" },
           ],
         },
         {
@@ -609,8 +613,8 @@ export const projects: Project[] = [
           tone: "after",
           note: "After checkout: package details with a delivery timeline, and live tracking on a map.",
           screens: [
-            { src: "/images/work/freshfields/hifi/package.webp", alt: "Package details: an on-the-way banner with a Live Tracking button, order, shipper and recipient details, and a timeline from order confirmed to delivery attempted.", caption: "Shipping details" },
-            { src: "/images/work/freshfields/hifi/tracking.webp", alt: "Live tracking: a map with the delivery route in green to a red pin, an arrival notice, and the latest delivery steps.", caption: "Live tracking" },
+            { src: "/images/work/freshfields/hifi/package.webp", w: 780, h: 1688, alt: "Package details: an on-the-way banner with a Live Tracking button, order, shipper and recipient details, and a timeline from order confirmed to delivery attempted.", caption: "Shipping details" },
+            { src: "/images/work/freshfields/hifi/tracking.webp", w: 780, h: 1688, alt: "Live tracking: a map with the delivery route in green to a red pin, an arrival notice, and the latest delivery steps.", caption: "Live tracking" },
           ],
         },
         {
@@ -619,8 +623,8 @@ export const projects: Project[] = [
           tone: "after",
           note: "The buyer's account: profile, membership and settings, and payment methods with the FreshPay wallet.",
           screens: [
-            { src: "/images/work/freshfields/hifi/account.webp", alt: "Account: a Subscribe to Premium banner, then My Account, Membership with accumulated points, General settings and Log out.", caption: "Account details" },
-            { src: "/images/work/freshfields/hifi/payment.webp", alt: "Payment methods: the FreshPay wallet with its balance and Apple Card linked, bank accounts and cards, and other e-wallets.", caption: "Payment methods" },
+            { src: "/images/work/freshfields/hifi/account.webp", w: 780, h: 1688, alt: "Account: a Subscribe to Premium banner, then My Account, Membership with accumulated points, General settings and Log out.", caption: "Account details" },
+            { src: "/images/work/freshfields/hifi/payment.webp", w: 780, h: 1688, alt: "Payment methods: the FreshPay wallet with its balance and Apple Card linked, bank accounts and cards, and other e-wallets.", caption: "Payment methods" },
           ],
         },
       ],
