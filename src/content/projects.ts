@@ -38,7 +38,7 @@ export type ScreenRow = {
   note: string;
   tone: "before" | "after";
   /** A live prototype shown first in the row, before the static screens. */
-  prototype?: { id: "wayfare" | "truline"; alt: string; caption: string };
+  prototype?: { id: "wayfare" | "truline" | "meetsmatcha"; alt: string; caption: string };
   screens: { src: string; alt: string; caption: string }[];
 };
 
@@ -122,8 +122,8 @@ export const projects: Project[] = [
       },
     ],
     video: {
-      title: "The whole flow, end to end",
-      intro: "A recording of the live site on a phone, at its real speed.",
+      title: "The real thing, end to end",
+      intro: "A screen recording of the live site on a phone, at its real speed.",
       src: "/images/work/meetsmatcha/order-flow.mp4",
       poster: "/images/work/meetsmatcha/order-flow-poster.webp",
       alt: "Screen recording of the Meets Matcha site on a phone: scrolling the home page, adding two drinks on the menu, the cart, pickup details, paying by QR with a reference number, the order sent, then the page turning into a confirmed receipt once the shop checks the payment.",
@@ -150,6 +150,11 @@ export const projects: Project[] = [
           tag: "Menu → cart → pay",
           tone: "after",
           note: "Add drinks, give a name, number and pickup time, then pay by QR or at the counter. A sticky bar carries the running total.",
+          prototype: {
+            id: "meetsmatcha",
+            alt: "Animated prototype of the order flow: the menu with two drinks added and a View cart bar showing 620 pesos, the cart with its total, paying 620 pesos by QR with the reference number typed in, then the confirmed receipt for order #004.",
+            caption: "Interactive prototype",
+          },
           screens: [
             { src: "/images/work/meetsmatcha/menu-cart-bar.webp", alt: "The menu page with two drinks added: each row shows a photo, name, description and price, with a quantity stepper, and a sticky View cart bar with the total at the bottom.", caption: "Menu" },
             { src: "/images/work/meetsmatcha/cart.webp", alt: "The cart: two lines with quantity steppers, the total, and a Checkout button.", caption: "Cart" },
