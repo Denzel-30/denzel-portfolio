@@ -46,8 +46,9 @@ const QR = QR_PATTERN.flatMap((row, y) =>
   [...row].map((cell, x) => `<i class="${cell === "1" ? "on" : ""}" style="animation-delay:${(0.35 + (x + y) * 0.03).toFixed(2)}s"></i>`),
 ).join("");
 
-/** The bag icon from the site's Solar Linear set, drawn in currentColor. */
-const BAG = `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5.2 8.5h13.6l.9 10a2 2 0 0 1-2 2.2H6.3a2 2 0 0 1-2-2.2l.9-10Z"/><path d="M8.8 10.5V7.2a3.2 3.2 0 0 1 6.4 0v3.3"/></svg>`;
+/** The bag and menu icons from the site's header (Solar Linear), drawn in currentColor. */
+const BAG = `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3.74181 20.5545C4.94143 22 7.17414 22 11.6395 22H12.3607C16.8261 22 19.0589 22 20.2585 20.5545M3.74181 20.5545C2.54219 19.1091 2.95365 16.9146 3.77657 12.5257C4.36179 9.40452 4.65441 7.84393 5.7653 6.92196M20.2585 20.5545C21.4581 19.1091 21.0466 16.9146 20.2237 12.5257C19.6385 9.40452 19.3459 7.84393 18.235 6.92196M18.235 6.92196C17.1241 6 15.5363 6 12.3607 6H11.6395C8.46398 6 6.8762 6 5.7653 6.92196"/><path d="M15 11L16 17" stroke-linecap="round"/><path d="M9 11L8 17" stroke-linecap="round"/><path d="M9 6V5C9 3.34315 10.3431 2 12 2C13.6569 2 15 3.34315 15 5V6" stroke-linecap="round"/></svg>`;
+const MENU_ICON = `<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M20 7L4 7"/><path d="M20 12L4 12"/><path d="M20 17L4 17"/></svg>`;
 
 /** The site's right arrow, used inside its calls to action. */
 const ARROW = `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12H20M20 12L14 6M20 12L14 18"/></svg>`;
@@ -61,13 +62,14 @@ const CLOCK = `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" strok
 /** The message bubble on the visit section, from the site's Solar Linear set. */
 const CHAT = `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 12H8.009M11.991 12H12M15.991 12H16" stroke-width="2"/><path d="M12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2C6.48 2 2 6.48 2 12C2 13.6 2.38 15.11 3.04 16.45C3.22 16.81 3.28 17.22 3.18 17.6L2.58 19.83C2.32 20.79 3.21 21.68 4.17 21.42L6.4 20.82C6.78 20.72 7.19 20.78 7.55 20.96C8.89 21.62 10.4 22 12 22Z"/></svg>`;
 
-// The cart button only exists once the cart has something in it, as on the site.
+// The site's header at 390px: logo, the cart button only once the cart has
+// something in it, and the menu button.
 const HEAD = (count: number) => `
   <div class="mm-head mm-drop">
-    <span class="mm-brand"><img src="${BASE}/mark.svg" alt="" /> Meets Matcha</span>
-    <span style="display:flex;align-items:center;gap:14px">
+    <img class="mm-logo-dark" src="${BASE}/logo.svg" alt="" />
+    <span class="mm-head__end">
       ${count ? `<span class="mm-cartpill">${BAG}<b>${count}</b></span>` : ""}
-      <span class="mm-burger"><i></i><i></i><i></i></span>
+      <span class="mm-menubtn">${MENU_ICON}</span>
     </span>
   </div>`;
 
@@ -173,7 +175,7 @@ const HOME = SHELL(`
     </div>
 
     <div class="mm-sec mm-visit">
-      <p class="mm-status mm-rev" style="animation-delay:9.52s"><i></i>Open today &middot; 8 AM to 7 PM</p>
+      <p class="mm-status mm-rev" style="animation-delay:9.52s"><i></i>Open today, 8 AM to 7 PM</p>
       <h2 class="mm-dsp mm-h2 mm-rev" style="animation-delay:9.61s">meetcha?</h2>
       <div class="mm-facts">
         <div class="mm-rev" style="animation-delay:9.70s"><span class="mm-fico">${CLOCK}</span><div><p class="mm-flabel">Hours</p><p class="mm-hrow"><span>Tue to Sun</span><b>8 AM to 7 PM</b></p><p class="mm-hrow"><span>Mon</span><b>Closed</b></p></div></div>
@@ -198,17 +200,17 @@ const HOME = SHELL(`
   </div>
 `);
 
-/** 2 — Menu: two drinks already added, the cart bar carrying the running total. */
+/** 2 — Menu: two drinks already added, the sticky bar carrying the running total. */
 const MENU = SHELL(`
   ${HEAD(3)}
   <div class="mm-wrap">
     <p class="mm-back mm-rise mm-d1">&larr; Home</p>
-    <h1 class="mm-dsp mm-h1 mm-rise mm-d1" style="text-align:center;margin-top:18px">Menu</h1>
-    <p class="mm-sub mm-rise mm-d2" style="text-align:center">Whisked to order. 12 oz, over ice.</p>
-    <div class="mm-rule mm-rise mm-d2"></div>
+    <h1 class="mm-dsp mm-h1 mm-rise mm-d1" style="text-align:center">Menu</h1>
+    <p class="mm-sub mm-sub--cap mm-rise mm-d2" style="text-align:center">Whisked to order. 12 oz, over ice.</p>
+    <div class="mm-rows">
     <div class="mm-item mm-rise mm-d3">
       <img src="${BASE}/classic.webp" alt="" />
-      <div>
+      <div class="mm-item__body">
         <p class="mm-name">Meet Classic Matcha</p>
         <p class="mm-desc">Our everyday matcha. Matcha, oat milk and agave, over ice.</p>
         <div class="mm-row">
@@ -221,10 +223,9 @@ const MENU = SHELL(`
         </div>
       </div>
     </div>
-    <div class="mm-rule" style="margin:4px 0"></div>
     <div class="mm-item mm-rise mm-d4">
       <img src="${BASE}/spanish.webp" alt="" />
-      <div>
+      <div class="mm-item__body">
         <p class="mm-name">Meet Spanish Matcha</p>
         <p class="mm-desc">Sweet and creamy. Matcha, oat milk and condensed cream, over ice.</p>
         <div class="mm-row">
@@ -237,30 +238,34 @@ const MENU = SHELL(`
         </div>
       </div>
     </div>
-    <div class="mm-rule" style="margin:4px 0"></div>
     <div class="mm-item mm-rise mm-d5">
       <img src="${BASE}/ichigo.webp" alt="" />
-      <div>
+      <div class="mm-item__body">
         <p class="mm-name">Meet Ichigo Matcha</p>
         <p class="mm-desc">Strawberry and matcha. Strawberry pur&eacute;e, matcha and oat milk, layered over ice.</p>
+        <div class="mm-row">
+          <span class="mm-price">&#8369;230</span>
+          <span class="mm-ico mm-ico--plus">+</span>
+        </div>
       </div>
     </div>
+    </div>
   </div>
-  <div class="mm-bar mm-up mm-d6"><span class="mm-cta">View cart &middot; ${roll("\u20B1620", 0.9)}</span></div>
+  <div class="mm-bar mm-up mm-d6"><span class="mm-cta">View cart &middot;&nbsp;${roll("\u20B1620", 0.9)}</span></div>
 `);
 
-/** 3 — Cart: the lines, the total, and one way forward. */
+/** 3 — Cart: the lines, the total, and Checkout right under it, as on the site. */
 const CART = SHELL(`
   ${HEAD(3)}
   <div class="mm-wrap">
     <p class="mm-back mm-rise mm-d1">&larr; Menu</p>
-    <h1 class="mm-dsp mm-h1 mm-rise mm-d1" style="margin-top:14px">Your cart</h1>
-    <div class="mm-rule mm-rise mm-d2"></div>
-    <div class="mm-line mm-rise mm-d3">
+    <h1 class="mm-dsp mm-h1 mm-rise mm-d1">Your cart</h1>
+    <div class="mm-rows">
+    <div class="mm-item mm-item--line mm-rise mm-d3">
       <img src="${BASE}/classic.webp" alt="" />
-      <div>
+      <div class="mm-item__body">
         <p class="mm-name">Meet Classic Matcha</p>
-        <p class="mm-each">&#8369;200 each</p>
+        <p class="mm-desc">&#8369;200 each</p>
         <div class="mm-row">
           <span class="mm-step">
             <span class="mm-ico mm-ico--minus">&minus;</span>
@@ -271,12 +276,11 @@ const CART = SHELL(`
         </div>
       </div>
     </div>
-    <div class="mm-rule" style="margin:2px 0"></div>
-    <div class="mm-line mm-rise mm-d4">
+    <div class="mm-item mm-item--line mm-rise mm-d4">
       <img src="${BASE}/spanish.webp" alt="" />
-      <div>
+      <div class="mm-item__body">
         <p class="mm-name">Meet Spanish Matcha</p>
-        <p class="mm-each">&#8369;220 each</p>
+        <p class="mm-desc">&#8369;220 each</p>
         <div class="mm-row">
           <span class="mm-step">
             <span class="mm-ico mm-ico--minus">&minus;</span>
@@ -287,50 +291,58 @@ const CART = SHELL(`
         </div>
       </div>
     </div>
-    <div class="mm-rule" style="margin:2px 0 14px"></div>
+    </div>
     <div class="mm-total mm-rise mm-d5"><span>Total</span><b class="mm-count">&#8369;620</b></div>
+    <span class="mm-cta mm-cta--inline mm-rise mm-d6">Checkout</span>
   </div>
-  <div class="mm-bar mm-up mm-d6"><span class="mm-cta">Checkout</span></div>
+  <div class="mm-footpeek"></div>
 `);
 
 /** 4 — Pickup details: name, number, pickup time and how to pay. The name
- *  types itself in; QR is the choice already made, as it is by default. */
+ *  types itself in; QR is the choice already made, as it is by default. The
+ *  page then scrolls to Continue, which sits below the fold on a phone. */
 const DETAILS = SHELL(`
+  <div class="mm-pan mm-pan--details">
   ${HEAD(3)}
   <div class="mm-wrap">
     <p class="mm-back mm-rise mm-d1">&larr; Cart</p>
-    <h1 class="mm-dsp mm-h1 mm-rise mm-d1" style="font-size:40px;margin-top:10px">Pickup details</h1>
-    <p class="mm-label mm-rise mm-d2" style="margin-top:18px">Name</p>
-    <div class="mm-field mm-rise mm-d2"><span class="mm-type mm-type--name">Denzel Escoto</span></div>
-    <p class="mm-label mm-rise mm-d3">Mobile number</p>
-    <div class="mm-field mm-rise mm-d3"><span class="mm-ph">09XXXXXXXXX</span></div>
-    <p class="mm-label mm-rise mm-d4">Pickup time</p>
-    <div class="mm-field mm-rise mm-d4"><span class="mm-mono">3:30 PM</span></div>
-    <p class="mm-label mm-rise mm-d5">How do you want to pay?</p>
-    <div class="mm-choices mm-rise mm-d5">
-      <span class="mm-choice is-on"><i></i><span>GCash or bank QR<small>Scan and pay now.</small></span></span>
-      <span class="mm-choice"><i></i><span>Cash on pickup<small>Pay at the counter.</small></span></span>
+    <h1 class="mm-dsp mm-h1 mm-rise mm-d1">Pickup details</h1>
+    <div class="mm-form">
+      <div class="mm-fld mm-rise mm-d2"><p class="mm-label">Name</p><div class="mm-field"><span class="mm-type mm-type--name">Denzel Escoto</span></div></div>
+      <div class="mm-fld mm-rise mm-d3"><p class="mm-label">Mobile number</p><div class="mm-field"><span class="mm-ph">09XXXXXXXXX</span></div><p class="mm-hint">We text you if something changes.</p></div>
+      <div class="mm-fld mm-rise mm-d4"><p class="mm-label">Pickup time</p><div class="mm-field mm-field--time"><span>3:30 PM</span></div></div>
+      <div class="mm-rise mm-d5">
+        <p class="mm-label mm-legend">How do you want to pay?</p>
+        <div class="mm-choices">
+          <span class="mm-choice is-on"><i></i><span>GCash or bank QR<small>Scan and pay now.</small></span></span>
+          <span class="mm-choice"><i></i><span>Cash on pickup<small>Pay at the counter.</small></span></span>
+        </div>
+      </div>
+      <span class="mm-cta mm-cta--inline mm-rise mm-d6">Continue</span>
     </div>
   </div>
-  <div class="mm-bar mm-up mm-d6"><span class="mm-cta">Continue</span></div>
+  </div>
 `);
 
-/** 5 — Pay: the QR, the account name, and the reference number typing itself in. */
+/** 5 — Pay: the QR, the account name, and the reference number typing itself in.
+ *  Then a short scroll brings Send order into view. */
 const PAY = SHELL(`
+  <div class="mm-pan mm-pan--pay">
   ${HEAD(3)}
   <div class="mm-wrap">
     <p class="mm-back mm-rise mm-d1">&larr; Pickup details</p>
-    <h1 class="mm-dsp mm-h1 mm-rise mm-d1" style="margin-top:12px">Pay &#8369;620</h1>
-    <p class="mm-sub mm-rise mm-d2">Scan with GCash or your bank app.</p>
+    <h1 class="mm-dsp mm-h1 mm-rise mm-d1">Pay &#8369;620</h1>
+    <p class="mm-sub mm-sub--lead mm-rise mm-d2">Scan with GCash or your bank app.</p>
     <div class="mm-qrcard mm-rise mm-d3">
       <div class="mm-qr">${QR}</div>
       <p class="mm-acct">Account name: <b>Meets Matcha</b></p>
     </div>
-    <p class="mm-label mm-rise mm-d4">Reference number</p>
-    <div class="mm-field mm-rise mm-d4"><span class="mm-type">1234567890</span></div>
-    <p class="mm-hint mm-rise mm-d5">Find it in your GCash or bank receipt.</p>
+    <div class="mm-form" style="margin-top:32px">
+      <div class="mm-fld mm-rise mm-d4"><p class="mm-label">Reference number</p><div class="mm-field"><span class="mm-type">1234567890</span></div><p class="mm-hint">Find it in your GCash or bank receipt.</p></div>
+      <span class="mm-cta mm-cta--inline mm-rise mm-d5">Send order</span>
+    </div>
   </div>
-  <div class="mm-bar mm-up mm-d6"><span class="mm-cta">Send order</span></div>
+  </div>
 `);
 
 /** 6 — Confirmed: the shop checked the payment, so the page becomes a receipt. */

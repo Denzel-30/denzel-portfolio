@@ -16,10 +16,10 @@ const HOLD = [14400, 3600, 3200, 4200, 4000, 5200];
  *  last step has no tap: the receipt holds, then the loop starts over. */
 const TAP: ({ x: number; y: number } | null)[] = [
   { x: 105, y: 383 },
-  { x: 195, y: 792 },
-  { x: 195, y: 792 },
-  { x: 195, y: 792 },
-  { x: 195, y: 792 },
+  { x: 195, y: 806 },
+  { x: 195, y: 720 },
+  { x: 195, y: 767 },
+  { x: 195, y: 760 },
   null,
 ];
 /** Screens are authored at 390 x 844; the frame is 258px inside its 1px border. */
