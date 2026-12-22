@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { onIdle } from "@/lib/idle";
 
 /**
  * Faint light dots drifting slowly behind the page, with a little twinkle
@@ -79,13 +80,16 @@ export function Starfield() {
       window.addEventListener("scroll", onScroll, { passive: true });
       return () => { window.removeEventListener("resize", onResize); window.removeEventListener("scroll", onScroll); };
     }
-    raf = requestAnimationFrame(loop);
+    // Decorative: start drifting once the page is idle, not during load.
+    draw(0);
+    const cancel = onIdle(() => { raf = requestAnimationFrame(loop); });
     const onVis = () => {
       cancelAnimationFrame(raf);
       if (!document.hidden) raf = requestAnimationFrame(loop);
     };
     document.addEventListener("visibilitychange", onVis);
     return () => {
+      cancel();
       cancelAnimationFrame(raf);
       window.removeEventListener("resize", onResize);
       document.removeEventListener("visibilitychange", onVis);

@@ -51,7 +51,6 @@ export function WorkPanel({ project, index, active, onSelect, onFocus }: Props) 
       data-active={active}
       aria-expanded={active}
       aria-haspopup={active ? "dialog" : undefined}
-      aria-label={active ? `Open the ${project.title} case study` : `Show ${project.title}, ${project.kind}`}
       onClick={(e) => onSelect(e.currentTarget)}
       onFocus={onFocus}
       // 100, not 1: while several panels animate at once their grows must not sum below 1, or the row stops filling its width.
@@ -79,14 +78,16 @@ export function WorkPanel({ project, index, active, onSelect, onFocus }: Props) 
         {project.title}
       </span>
 
-      {/* Open: title, kind and the arrow. Fades in once the panel is mostly open. */}
+      {/* Open: title, kind and the arrow. Fades in once the panel is mostly open.
+          Not aria-hidden: its text names the button in both states (no aria-label,
+          so voice control matches the words on screen). */}
       <span
-        aria-hidden="true"
         className={`absolute bottom-0 left-0 flex w-[var(--open-w)] min-w-full items-end justify-between gap-4 p-6 transition-[opacity,translate] ${active ? "translate-y-0 opacity-100 delay-300 duration-500 ease-out-expo" : "translate-y-2 opacity-0 duration-150"}`}
       >
         <span className="min-w-0">
           <span className="block text-h3 font-medium">{project.title}</span>
           <span className="mt-1 block text-caption font-medium text-white/70">{project.kind}</span>
+          {active && <span className="sr-only">, open case study</span>}
         </span>
         <Toggle active className="relative size-11 transition-transform duration-500 ease-out-expo group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
       </span>
@@ -107,12 +108,14 @@ export function WorkRow({ project, index, active, onSelect }: Props) {
         type="button"
         aria-expanded={active}
         aria-haspopup={active ? "dialog" : undefined}
-        aria-label={active ? `Open the ${project.title} case study` : undefined}
         onClick={(e) => onSelect(e.currentTarget)}
         className="flex min-h-tap w-full cursor-pointer items-center gap-3 px-4 py-3 text-left"
       >
         <span className="w-5 text-caption font-medium text-text-subtle">{num(index)}</span>
-        <span className="min-w-0 flex-1 truncate text-label font-semibold">{project.title}</span>
+        <span className="min-w-0 flex-1 truncate text-label font-semibold">
+          {project.title}
+          {active && <span className="sr-only">, open case study</span>}
+        </span>
         <Toggle active={active} className="relative size-8" />
       </button>
       <div className={`grid transition-[grid-template-rows] duration-700 motion-reduce:transition-none ${EASE} ${active ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}>

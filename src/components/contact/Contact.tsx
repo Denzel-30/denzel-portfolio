@@ -4,6 +4,7 @@ import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { motion, useMotionValue, useReducedMotion, useSpring } from "motion/react";
+import { onIdle } from "@/lib/idle";
 import { useRef, type PointerEvent } from "react";
 import { links } from "@/content/about";
 import { ArrowUpRight } from "../Icons";
@@ -33,22 +34,26 @@ export function Contact() {
 
   useGSAP(
     () => {
-      const mm = gsap.matchMedia();
-      mm.add("(prefers-reduced-motion: no-preference)", () => {
-        gsap.fromTo("[data-cw]", { yPercent: 110, rotate: 4, opacity: 0 }, {
-          yPercent: 0, rotate: 0, opacity: 1, ease: "expo.out", duration: 1.2, stagger: 0.06,
-          scrollTrigger: { trigger: "[data-contact-title]", start: "top 80%" },
-        });
-        gsap.fromTo("[data-contact-rest] > *", { y: 30, opacity: 0, filter: "blur(8px)" }, {
-          y: 0, opacity: 1, filter: "blur(0px)", ease: "expo.out", duration: 1.2, stagger: 0.1, delay: 0.4,
-          scrollTrigger: { trigger: "[data-contact-title]", start: "top 80%" },
-        });
-        gsap.fromTo("[data-orb]", { scale: 0.4, opacity: 0 }, {
-          scale: 1, opacity: 1, ease: "none",
-          scrollTrigger: { trigger: root.current, start: "top bottom", end: "top 20%", scrub: true },
+      // Below the fold: set up once the page is idle, not during hydration.
+      let mm: gsap.MatchMedia | undefined;
+      const cancel = onIdle(() => {
+        mm = gsap.matchMedia(root.current ?? undefined);
+        mm.add("(prefers-reduced-motion: no-preference)", () => {
+          gsap.fromTo("[data-cw]", { yPercent: 110, rotate: 4, opacity: 0 }, {
+            yPercent: 0, rotate: 0, opacity: 1, ease: "expo.out", duration: 1.2, stagger: 0.06,
+            scrollTrigger: { trigger: "[data-contact-title]", start: "top 80%" },
+          });
+          gsap.fromTo("[data-contact-rest] > *", { y: 30, opacity: 0, filter: "blur(8px)" }, {
+            y: 0, opacity: 1, filter: "blur(0px)", ease: "expo.out", duration: 1.2, stagger: 0.1, delay: 0.4,
+            scrollTrigger: { trigger: "[data-contact-title]", start: "top 80%" },
+          });
+          gsap.fromTo("[data-orb]", { scale: 0.4, opacity: 0 }, {
+            scale: 1, opacity: 1, ease: "none",
+            scrollTrigger: { trigger: root.current, start: "top bottom", end: "top 20%", scrub: true },
+          });
         });
       });
-      return () => mm.revert();
+      return () => { cancel(); mm?.revert(); };
     },
     { scope: root },
   );

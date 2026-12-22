@@ -3,6 +3,7 @@
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { onIdle } from "@/lib/idle";
 import { useRef } from "react";
 import { links, roles } from "@/content/about";
 import { ArrowUpRight } from "../Icons";
@@ -20,29 +21,33 @@ export function About() {
 
   useGSAP(
     () => {
-      const mm = gsap.matchMedia();
-      mm.add("(prefers-reduced-motion: no-preference)", () => {
-        gsap.fromTo("[data-tl-fill]", { scaleY: 0 }, {
-          scaleY: 1, ease: "none",
-          scrollTrigger: { trigger: "[data-tl]", start: "top 80%", end: "bottom 85%", scrub: 0.5 },
-        });
-        gsap.utils.toArray<HTMLElement>("[data-role]").forEach((el) => {
-          gsap.fromTo(el, { opacity: 0.35, filter: "blur(6px)", x: 24 }, {
-            opacity: 1, filter: "blur(0px)", x: 0, ease: "power2.out",
-            scrollTrigger: { trigger: el, start: "top 98%", end: "top 80%", scrub: 0.5 },
+      // Below the fold: set up once the page is idle, not during hydration.
+      let mm: gsap.MatchMedia | undefined;
+      const cancel = onIdle(() => {
+        mm = gsap.matchMedia(root.current ?? undefined);
+        mm.add("(prefers-reduced-motion: no-preference)", () => {
+          gsap.fromTo("[data-tl-fill]", { scaleY: 0 }, {
+            scaleY: 1, ease: "none",
+            scrollTrigger: { trigger: "[data-tl]", start: "top 80%", end: "bottom 85%", scrub: 0.5 },
           });
-          ScrollTrigger.create({ trigger: el, start: "top 85%", toggleClass: { targets: el, className: "is-lit" } });
+          gsap.utils.toArray<HTMLElement>("[data-role]").forEach((el) => {
+            gsap.fromTo(el, { opacity: 0.35, filter: "blur(6px)", x: 24 }, {
+              opacity: 1, filter: "blur(0px)", x: 0, ease: "power2.out",
+              scrollTrigger: { trigger: el, start: "top 98%", end: "top 80%", scrub: 0.5 },
+            });
+            ScrollTrigger.create({ trigger: el, start: "top 85%", toggleClass: { targets: el, className: "is-lit" } });
+          });
+          // Portrait: slow parallax inside its frame.
+          gsap.fromTo("[data-portrait]", { yPercent: -6 }, {
+            yPercent: 6, ease: "none",
+            scrollTrigger: { trigger: root.current, start: "top bottom", end: "bottom top", scrub: true },
+          });
         });
-        // Portrait: slow parallax inside its frame.
-        gsap.fromTo("[data-portrait]", { yPercent: -6 }, {
-          yPercent: 6, ease: "none",
-          scrollTrigger: { trigger: root.current, start: "top bottom", end: "bottom top", scrub: true },
+        mm.add("(prefers-reduced-motion: reduce)", () => {
+          gsap.utils.toArray<HTMLElement>("[data-role]").forEach((el) => el.classList.add("is-lit"));
         });
       });
-      mm.add("(prefers-reduced-motion: reduce)", () => {
-        gsap.utils.toArray<HTMLElement>("[data-role]").forEach((el) => el.classList.add("is-lit"));
-      });
-      return () => mm.revert();
+      return () => { cancel(); mm?.revert(); };
     },
     { scope: root },
   );

@@ -67,7 +67,7 @@ export function HeroContent({ lens = false }: { lens?: boolean }) {
         <div className="absolute inset-0 bg-[radial-gradient(90%_60%_at_20%_60%,var(--bg)_0%,transparent_75%)] opacity-80 lg:bg-[linear-gradient(90deg,var(--bg)_30%,transparent_60%)] lg:opacity-100" />
       </div>
 
-      <div className="mx-auto flex w-full max-w-page flex-1 items-center px-6 pt-28 pb-10 md:px-12 lg:pt-32">
+      <div className="mx-auto flex w-full max-w-page flex-1 items-center px-6 pt-28 pb-10 md:px-12 lg:pt-32 [@media(max-height:700px)]:pt-20 [@media(max-height:700px)]:pb-6">
         <div className="hero-vanish relative max-w-[720px] 3xl:max-w-[880px] 4xl:max-w-[1060px]">
           <p
             className="hero-fade inline-flex items-center gap-2.5 text-eyebrow font-semibold tracking-[0.06em] text-text-muted uppercase"
@@ -82,7 +82,7 @@ export function HeroContent({ lens = false }: { lens?: boolean }) {
 
           <Heading
             id={lens ? undefined : "hero-title"}
-            className="mt-6 text-[44px] leading-[46px] font-medium tracking-[-0.035em] sm:text-[64px] sm:leading-[64px] lg:text-[80px] lg:leading-[80px] xl:text-[88px] xl:leading-[86px] 3xl:text-[108px] 3xl:leading-[104px] 4xl:text-[132px] 4xl:leading-[126px]"
+            className="mt-6 [@media(max-height:700px)]:mt-4 text-[44px] leading-[46px] max-[359px]:text-[40px] max-[359px]:leading-[42px] font-medium tracking-[-0.035em] sm:text-[64px] sm:leading-[64px] lg:text-[80px] lg:leading-[80px] xl:text-[88px] xl:leading-[86px] 3xl:text-[108px] 3xl:leading-[104px] 4xl:text-[132px] 4xl:leading-[126px]"
           >
             <span className="block">
               <Words text="Every project" start={0} />
@@ -104,13 +104,13 @@ export function HeroContent({ lens = false }: { lens?: boolean }) {
           </Heading>
 
           <p
-            className="hero-fade mt-7 max-w-[30ch] text-body-lg text-text-muted sm:max-w-measure"
+            className="hero-fade mt-7 [@media(max-height:700px)]:mt-5 max-w-[30ch] text-body-lg text-text-muted sm:max-w-measure"
             style={{ animationDelay: "520ms" }}
           >
             Product designer, 6 years. B2B products and fintech startups.
           </p>
 
-          <div className="hero-fade mt-9 flex flex-wrap gap-3" style={{ animationDelay: "620ms" }}>
+          <div className="hero-fade mt-9 [@media(max-height:700px)]:mt-6 flex flex-wrap gap-3" style={{ animationDelay: "620ms" }}>
             {lens ? (
               <>
                 <StaticButton variant="primary">See work</StaticButton>

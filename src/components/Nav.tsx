@@ -118,7 +118,12 @@ function MobileIsland() {
   const label =
     active === "top" ? "Menu" : active === "contact" ? "Contact" : sections.find((s) => s.id === active)?.label ?? "Menu";
 
-  // Escape closes; move focus into the sheet when it opens (announces it to a
+  const close = (refocus = false) => {
+    setOpen(false);
+    if (refocus) requestAnimationFrame(() => pill.current?.focus());
+  };
+
+  // Escape closes and returns focus to the pill; Tab is trapped. Move focus into the sheet when it opens (announces it to a
   // screen reader, and keyboard focus isn't lost when the pill goes inert).
   // Focus the dialog itself, not the first link: avoids a visible focus ring
   // blowing up around "Work" on every tap open; real Tab-key users inside the
@@ -128,7 +133,17 @@ function MobileIsland() {
     if (!open) return;
     sheet.current?.focus();
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false);
+      if (e.key === "Escape") { setOpen(false); requestAnimationFrame(() => pill.current?.focus()); return; }
+      // Keep Tab inside the sheet (it is aria-modal), wrapping at both ends.
+      const el = sheet.current;
+      if (e.key !== "Tab" || !el) return;
+      const items = Array.from(el.querySelectorAll<HTMLElement>("a[href], button:not([disabled])"));
+      if (!items.length) return;
+      const first = items[0], last = items[items.length - 1], at = document.activeElement;
+      if (e.shiftKey ? at === first || at === el || !el.contains(at) : at === last || !el.contains(at)) {
+        e.preventDefault();
+        (e.shiftKey ? last : first).focus();
+      }
     };
     const onResize = () => {
       if (window.innerWidth >= 768) setOpen(false);
@@ -140,11 +155,6 @@ function MobileIsland() {
       window.removeEventListener("resize", onResize);
     };
   }, [open]);
-
-  const close = (refocus = false) => {
-    setOpen(false);
-    if (refocus) requestAnimationFrame(() => pill.current?.focus());
-  };
 
   return (
     <div className="md:hidden">
