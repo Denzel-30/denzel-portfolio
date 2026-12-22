@@ -17,7 +17,7 @@ const n = steps.length;
 
 /**
  * "How I design": the centerpiece. Desktop pins the section and scrubs
- * through the 8 steps with GSAP ScrollTrigger. Phones get a stacked list.
+ * through the steps with GSAP ScrollTrigger. Phones get a stacked list.
  */
 export function Process() {
   const root = useRef<HTMLElement>(null);
@@ -150,7 +150,7 @@ export function Process() {
           <div className="relative">
             <p className="m-0 mb-3 text-eyebrow font-semibold tracking-[0.06em] text-text-muted uppercase">How I design</p>
             <h2 id="process-title" className="m-0 text-h2 font-medium">
-              Eight steps, <span className="font-serif font-light tracking-[-0.01em] italic">one thread.</span>
+              Five steps, <span className="font-serif font-light tracking-[-0.01em] italic">one thread.</span>
             </h2>
 
             <div className="relative mt-14 h-[260px]">
@@ -209,7 +209,7 @@ export function Process() {
         <Reveal>
           <p className="m-0 mb-3 text-eyebrow font-semibold tracking-[0.06em] text-text-muted uppercase">How I design</p>
           <h2 className="m-0 text-[32px] leading-9 font-medium tracking-[-0.03em]">
-            Eight steps, <span className="font-serif font-light tracking-[-0.01em] italic">one thread.</span>
+            Five steps, <span className="font-serif font-light tracking-[-0.01em] italic">one thread.</span>
           </h2>
         </Reveal>
         <ol className="m-0 mt-12 flex list-none flex-col gap-16 p-0">
