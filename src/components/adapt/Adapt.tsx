@@ -3,6 +3,7 @@
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { onIdle } from "@/lib/idle";
 import { useRef } from "react";
 import { situations } from "@/content/adapt";
 import { Reveal } from "../Reveal";
@@ -20,31 +21,35 @@ export function Adapt() {
 
   useGSAP(
     () => {
-      const mm = gsap.matchMedia();
-      mm.add("(prefers-reduced-motion: no-preference)", () => {
-        gsap.utils.toArray<HTMLElement>("[data-adapt-row]").forEach((row) => {
-          const words = row.querySelectorAll("[data-word]");
-          const tl = gsap.timeline({
-            scrollTrigger: { trigger: row, start: "top 95%", end: "top 62%", scrub: 0.6 },
-          });
-          tl.fromTo(row.querySelector("[data-line]"), { scaleX: 0 }, { scaleX: 1, ease: "none", duration: 1 }, 0)
-            .fromTo(row.querySelector("[data-q]"), { opacity: 0.55, filter: "blur(6px)", y: 24 }, { opacity: 1, filter: "blur(0px)", y: 0, ease: "power2.out", duration: 0.6 }, 0)
-            .fromTo(row.querySelector("[data-tile]"), { opacity: 0, scale: 0.7, rotate: -8 }, { opacity: 1, scale: 1, rotate: 0, ease: "back.out(1.6)", duration: 0.5 }, 0.1)
-            .fromTo(words, { opacity: 0.65, filter: "blur(8px)", yPercent: 40 }, { opacity: 1, filter: "blur(0px)", yPercent: 0, ease: "power2.out", duration: 0.4, stagger: 0.06 }, 0.3);
+      // Below the fold: set up once the page is idle, not during hydration.
+      let mm: gsap.MatchMedia | undefined;
+      const cancel = onIdle(() => {
+        mm = gsap.matchMedia(root.current ?? undefined);
+        mm.add("(prefers-reduced-motion: no-preference)", () => {
+          gsap.utils.toArray<HTMLElement>("[data-adapt-row]").forEach((row) => {
+            const words = row.querySelectorAll("[data-word]");
+            const tl = gsap.timeline({
+              scrollTrigger: { trigger: row, start: "top 95%", end: "top 62%", scrub: 0.6 },
+            });
+            tl.fromTo(row.querySelector("[data-line]"), { scaleX: 0 }, { scaleX: 1, ease: "none", duration: 1 }, 0)
+              .fromTo(row.querySelector("[data-q]"), { opacity: 0.55, filter: "blur(6px)", y: 24 }, { opacity: 1, filter: "blur(0px)", y: 0, ease: "power2.out", duration: 0.6 }, 0)
+              .fromTo(row.querySelector("[data-tile]"), { opacity: 0, scale: 0.7, rotate: -8 }, { opacity: 1, scale: 1, rotate: 0, ease: "back.out(1.6)", duration: 0.5 }, 0.1)
+              .fromTo(words, { opacity: 0.65, filter: "blur(8px)", yPercent: 40 }, { opacity: 1, filter: "blur(0px)", yPercent: 0, ease: "power2.out", duration: 0.4, stagger: 0.06 }, 0.3);
 
-          ScrollTrigger.create({
-            trigger: row,
-            start: "top 55%",
-            end: "bottom 55%",
-            toggleClass: "is-active",
+            ScrollTrigger.create({
+              trigger: row,
+              start: "top 55%",
+              end: "bottom 55%",
+              toggleClass: "is-active",
+            });
           });
         });
+        // Reduced motion: every row is simply shown, lit.
+        mm.add("(prefers-reduced-motion: reduce)", () => {
+          gsap.utils.toArray<HTMLElement>("[data-adapt-row]").forEach((r) => r.classList.add("is-active"));
+        });
       });
-      // Reduced motion: every row is simply shown, lit.
-      mm.add("(prefers-reduced-motion: reduce)", () => {
-        gsap.utils.toArray<HTMLElement>("[data-adapt-row]").forEach((r) => r.classList.add("is-active"));
-      });
-      return () => mm.revert();
+      return () => { cancel(); mm?.revert(); };
     },
     { scope: root },
   );
