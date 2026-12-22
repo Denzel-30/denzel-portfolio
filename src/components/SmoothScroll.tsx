@@ -99,10 +99,15 @@ export function SmoothScroll() {
         // nearest edge, so a link never carries you past the section you picked.
         const byWheel = now - lastWheel < 1500;
         if (!byWheel) best = y - a <= b - y ? a : b;
-        else best = dir > 0 ? (y - a > gap * 0.12 ? b : a) : (b - y > gap * 0.12 ? a : b);
+        // One mouse-wheel notch (~100px, less after Lenis smoothing) must be enough to move on.
+        else { const go = Math.min(gap * 0.12, 40); best = dir > 0 ? (y - a > go ? b : a) : (b - y > go ? a : b); }
       } else {
         // Inside a tall section: only settle when you stop close to an edge.
+        // Never pull back against the wheel: past a pin's end (How I design into
+        // How I adapt, which has no point) that trapped you on the last step.
+        const byWheel = now - lastWheel < 1500;
         for (const p of pts) {
+          if (byWheel && Math.sign(p - y) === -dir) continue;
           const d = Math.abs(p - y);
           if (d > 2 && d < vh * PULL && (best === null || d < Math.abs(best - y))) best = p;
         }
