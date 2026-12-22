@@ -54,7 +54,7 @@ export function WorkPanel({ project, index, active, onSelect }: Props) {
       onClick={(e) => onSelect(e.currentTarget)}
       // 100, not 1: while several panels animate at once their grows must not sum below 1, or the row stops filling its width.
       style={{ flexGrow: active ? 100 : 0 }}
-      className={`group relative h-full shrink-0 basis-[var(--cw)] cursor-pointer overflow-hidden rounded-lg border border-line bg-surface-raised text-left text-white transition-[flex-grow] duration-700 motion-reduce:transition-none ${EASE}`}
+      className={`group relative h-full shrink-0 basis-[var(--cw)] cursor-pointer overflow-hidden rounded-md border border-line bg-surface-raised text-left text-white transition-[flex-grow] duration-700 motion-reduce:transition-none ${EASE}`}
     >
       <span className="absolute inset-y-0 left-0 block w-[var(--open-w)] min-w-full">
         <Cover
@@ -77,17 +77,14 @@ export function WorkPanel({ project, index, active, onSelect }: Props) {
         {project.title}
       </span>
 
-      {/* Open: title, kind and year, and the arrow. Fades in once the panel is mostly open. */}
+      {/* Open: title, kind and the arrow. Fades in once the panel is mostly open. */}
       <span
         aria-hidden="true"
         className={`absolute bottom-0 left-0 flex w-[var(--open-w)] min-w-full items-end justify-between gap-4 p-6 transition-[opacity,translate] ${active ? "translate-y-0 opacity-100 delay-300 duration-500 ease-out-expo" : "translate-y-2 opacity-0 duration-150"}`}
       >
         <span className="min-w-0">
           <span className="block text-h3 font-medium">{project.title}</span>
-          <span className="mt-1 flex items-baseline gap-2 text-caption font-medium text-white/70">
-            {project.kind}
-            <span className="font-serif text-[15px] font-light italic">{project.year}</span>
-          </span>
+          <span className="mt-1 block text-caption font-medium text-white/70">{project.kind}</span>
         </span>
         <Toggle active className="relative size-11 transition-transform duration-500 ease-out-expo group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
       </span>
@@ -102,7 +99,7 @@ export function WorkPanel({ project, index, active, onSelect }: Props) {
 export function WorkRow({ project, index, active, onSelect }: Props) {
   const head = useRef<HTMLButtonElement>(null);
   return (
-    <div data-work-item data-active={active} className="overflow-hidden rounded-lg border border-line bg-surface">
+    <div data-work-item data-active={active} className="overflow-hidden rounded-md border border-line bg-surface">
       <button
         ref={head}
         type="button"
@@ -114,9 +111,6 @@ export function WorkRow({ project, index, active, onSelect }: Props) {
       >
         <span className="w-5 text-caption font-medium text-text-subtle">{num(index)}</span>
         <span className="min-w-0 flex-1 truncate text-label font-semibold">{project.title}</span>
-        <span className={`font-serif text-[15px] font-light text-text-muted italic transition-opacity duration-500 ${active ? "opacity-100" : "opacity-0"}`}>
-          {project.year}
-        </span>
         <Toggle active={active} className="relative size-8" />
       </button>
       <div className={`grid transition-[grid-template-rows] duration-700 motion-reduce:transition-none ${EASE} ${active ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}>
@@ -128,7 +122,7 @@ export function WorkRow({ project, index, active, onSelect }: Props) {
             onClick={() => head.current && onSelect(head.current)}
             className="block w-full cursor-pointer px-2 pb-2"
           >
-            <span className="relative block aspect-[16/10] overflow-hidden rounded-md">
+            <span className="relative block aspect-[16/10] overflow-hidden rounded-sm">
               <Cover project={project} className={`size-full transition-[scale,opacity] duration-700 ease-out-expo motion-reduce:transition-none ${active ? "scale-100 opacity-100" : "scale-[1.06] opacity-0"}`} />
             </span>
           </button>
