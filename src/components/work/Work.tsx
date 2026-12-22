@@ -12,6 +12,8 @@ import { WorkPanel, WorkRow } from "./WorkCard";
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 const n = projects.length;
+/** Desktop shows at most this many panels; with more, the row slides. */
+const V = Math.min(n, 6);
 
 /**
  * Selected work as an accordion: one project open at a time.
@@ -25,6 +27,10 @@ export function Work() {
   /** While a click scrolls to a project, skip the steps passed on the way. */
   const target = useRef<number | null>(null);
   const [active, setActive] = useState(0);
+  /** First panel in the desktop window. Moves the least needed to show panel i. */
+  const [view, setView] = useState(0);
+  const show = (i: number) => setView((v) => (i < v ? i : i > v + V - 1 ? i - V + 1 : v));
+  const activate = (i: number) => { setActive(i); show(i); };
   const [pinned, setPinned] = useState(false);
   const [open, setOpen] = useState<Project | null>(null);
   const [opener, setOpener] = useState<HTMLElement | null>(null);
@@ -39,12 +45,13 @@ export function Work() {
         st.current = ScrollTrigger.create({
           trigger: "[data-work-pin]",
           start: "top top",
-          end: () => `+=${window.innerHeight * (n - 1) * 0.55}`,
+          // Capped, so many projects still pin for at most ~3 screens.
+          end: () => `+=${window.innerHeight * Math.min((n - 1) * 0.55, 3.3)}`,
           pin: true,
           invalidateOnRefresh: true,
           onUpdate: (self) => {
             const i = Math.round(self.progress * (n - 1));
-            if (target.current === null || target.current === i) { target.current = null; setActive(i); }
+            if (target.current === null || target.current === i) { target.current = null; activate(i); }
           },
         });
         setPinned(true);
@@ -63,9 +70,9 @@ export function Work() {
   function select(i: number, el: HTMLButtonElement) {
     if (i === active) { setOpener(el); setOpen(projects[i]); return; }
     const t = st.current;
-    if (!t) { setActive(i); return; }
+    if (!t) { activate(i); return; }
     // Pinned: open it now and scroll to its step.
-    setActive(i);
+    activate(i);
     target.current = i;
     setTimeout(() => { if (target.current === i) target.current = null; }, 1400);
     const y = stepY(t, i) + 1;
@@ -90,14 +97,21 @@ export function Work() {
           </div>
 
           {/* Desktop accordion. --open-w is the width of the open panel, so its
-              contents can be laid out once at full size and only revealed. */}
+              contents can be laid out once at full size and only revealed.
+              Past V projects the track is wider than the window and slides
+              by whole panels; overflow-clip stops focus from scrolling it. */}
           <div
-            className="@container hidden h-[min(54svh,560px)] min-h-[340px] gap-3 [--cw:72px] lg:flex xl:[--cw:88px]"
-            style={{ "--open-w": `calc(100cqw - ${n - 1} * (var(--cw) + 0.75rem))` } as CSSProperties}
+            className="@container hidden h-[min(54svh,560px)] min-h-[340px] overflow-clip [--cw:72px] [--step:calc(var(--cw)+0.75rem)] lg:block xl:[--cw:88px]"
+            style={{ "--open-w": `calc(100cqw - ${V - 1} * var(--step))` } as CSSProperties}
           >
-            {projects.map((p, i) => (
-              <WorkPanel key={p.slug} project={p} index={i} active={i === active} onSelect={(el) => select(i, el)} />
-            ))}
+            <div
+              className="flex h-full gap-3 transition-transform duration-700 ease-[cubic-bezier(0.65,0,0.35,1)] motion-reduce:transition-none"
+              style={{ width: `calc(100cqw + ${n - V} * var(--step))`, transform: `translateX(calc(${-view} * var(--step)))` }}
+            >
+              {projects.map((p, i) => (
+                <WorkPanel key={p.slug} project={p} index={i} active={i === active} onSelect={(el) => select(i, el)} onFocus={() => show(i)} />
+              ))}
+            </div>
           </div>
 
           {/* Phones and tablets */}
@@ -108,16 +122,16 @@ export function Work() {
           </div>
 
           <div className="flex items-center gap-4 text-caption font-medium tracking-[0.06em] text-text-subtle uppercase">
-            <span className="lg:hidden">Tap to explore</span>
-            <span className="hidden lg:inline">{pinned ? "Scroll to explore" : "Select to explore"}</span>
-            <span aria-hidden="true" className="flex flex-1 justify-center gap-1.5">
+            <span className="whitespace-nowrap lg:hidden">Tap to explore</span>
+            <span className="hidden whitespace-nowrap lg:inline">{pinned ? "Scroll to explore" : "Select to explore"}</span>
+            <span aria-hidden="true" className="flex min-w-0 flex-1 justify-center gap-1.5">
               {projects.map((p, i) => (
-                <span key={p.slug} className="relative h-px w-6 overflow-hidden bg-line md:w-10">
+                <span key={p.slug} className="relative h-px w-6 min-w-0 overflow-hidden bg-line md:w-10">
                   <span className={`absolute inset-0 origin-left bg-[linear-gradient(90deg,#ff6a1a,#ff3d7f)] transition-transform duration-700 ease-[cubic-bezier(0.65,0,0.35,1)] ${i === active ? "scale-x-100" : "scale-x-0"}`} />
                 </span>
               ))}
             </span>
-            <span className="tabular-nums">
+            <span className="shrink-0 whitespace-nowrap tabular-nums">
               <span className="text-accent-text">{String(active + 1).padStart(2, "0")}</span> / {String(n).padStart(2, "0")}
             </span>
           </div>

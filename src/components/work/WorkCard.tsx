@@ -8,6 +8,7 @@ type Props = {
   active: boolean;
   /** Opens this project (collapsed) or its case study (already open). */
   onSelect: (el: HTMLButtonElement) => void;
+  onFocus?: () => void;
 };
 
 const num = (i: number) => String(i + 1).padStart(2, "0");
@@ -42,7 +43,7 @@ function Toggle({ active, className = "" }: { active: boolean; className?: strin
  * animates; the cover and the open-state text are sized to the open width
  * (container units on the accordion), so nothing inside reflows while it moves.
  */
-export function WorkPanel({ project, index, active, onSelect }: Props) {
+export function WorkPanel({ project, index, active, onSelect, onFocus }: Props) {
   return (
     <button
       type="button"
@@ -52,6 +53,7 @@ export function WorkPanel({ project, index, active, onSelect }: Props) {
       aria-haspopup={active ? "dialog" : undefined}
       aria-label={active ? `Open the ${project.title} case study` : `Show ${project.title}, ${project.kind}`}
       onClick={(e) => onSelect(e.currentTarget)}
+      onFocus={onFocus}
       // 100, not 1: while several panels animate at once their grows must not sum below 1, or the row stops filling its width.
       style={{ flexGrow: active ? 100 : 0 }}
       className={`group relative h-full shrink-0 basis-[var(--cw)] cursor-pointer overflow-hidden rounded-md border border-line bg-surface-raised text-left text-white transition-[flex-grow] duration-700 motion-reduce:transition-none ${EASE}`}
