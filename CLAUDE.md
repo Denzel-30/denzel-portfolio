@@ -46,11 +46,11 @@ These pieces depend on each other; change one with the others in mind.
 
 - `SmoothScroll.tsx` runs Lenis (exposed as `window.__lenis`), drives `ScrollTrigger.update`, and "settles" the page when the wheel stops: onto section tops, onto snap points registered by pinned sections, or centring non-pinned sections below the 88px nav. Off on touch-only devices and with reduced motion.
 - `src/lib/snap.ts` is the registry: pinned sequences call `registerSnap(key, fn)` to add their step positions. Do not use ScrollTrigger's own `snap` (it fights Lenis).
-- GSAP is used via `useGSAP` + `gsap.matchMedia()`; desktop scroll sequences are gated on `(min-width: 1024px) and (prefers-reduced-motion: no-preference)`. Work is a pinned horizontal track (`containerAnimation` for per-card effects); Process pins and steps through its art.
+- GSAP is used via `useGSAP` + `gsap.matchMedia()`; desktop scroll sequences are gated on `(min-width: 1024px) and (prefers-reduced-motion: no-preference)`. Process pins and steps through its art.
 - Motion (`motion/react`) handles element-level effects such as `Reveal.tsx` (lighter, no blur, on coarse pointers).
 - `AnimPause.tsx` adds `.anim-off` to any `[data-anim]` element that is off screen, pausing its CSS loops. Mark new looping artwork with `data-anim`.
 - Every animation needs a `prefers-reduced-motion` fallback (CSS `@media` blocks or `useReducedMotion`).
-- Desktop work cards are deliberately compact: track `lg:h-[62svh] lg:max-h-[600px]`, cards `lg:w-[28vw]` clamped 360-440px (Denzel found the earlier 38vw/600px too big).
+- Work is an accordion, one project open at a time (`work/WorkCard.tsx`: `WorkPanel` desktop, `WorkRow` below lg). Desktop pins and scroll steps the open panel (snap points per step); a click jumps to a panel, clicking the open one opens the case study. Only `flex-grow` (100 vs 0, so grows never sum below 1 mid-transition) and grid rows animate; the cover and open-state text are sized to `--open-w` (container units) so nothing reflows inside a panel.
 
 ### Wayfare case study
 

@@ -4,147 +4,123 @@ import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { registerSnap } from "@/lib/snap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useRef, useState } from "react";
+import { useRef, useState, type CSSProperties } from "react";
 import { projects, type Project } from "@/content/projects";
 import { CasePanel } from "./CasePanel";
-import { WorkCard } from "./WorkCard";
+import { WorkPanel, WorkRow } from "./WorkCard";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
+const n = projects.length;
+
 /**
- * Selected work. Desktop: the section pins and the projects glide past
- * horizontally as you scroll down. Phones: a vertical stack.
- * Clicking a project opens its case study in a side panel.
+ * Selected work as an accordion: one project open at a time.
+ * Desktop: the section pins and scrolling steps through the projects; a click
+ * jumps to one. Phones and tablets: a vertical list, tap to expand.
+ * Selecting the open project opens its case study in a side panel.
  */
 export function Work() {
   const root = useRef<HTMLElement>(null);
+  const st = useRef<ScrollTrigger | null>(null);
+  /** While a click scrolls to a project, skip the steps passed on the way. */
+  const target = useRef<number | null>(null);
+  const [active, setActive] = useState(0);
+  const [pinned, setPinned] = useState(false);
   const [open, setOpen] = useState<Project | null>(null);
   const [opener, setOpener] = useState<HTMLElement | null>(null);
 
+  const stepY = (t: ScrollTrigger, i: number) => t.start + ((t.end - t.start) * i) / (n - 1);
+
   useGSAP(
     () => {
+      if (n < 2) return;
       const mm = gsap.matchMedia();
-      /**
-       * Each card's glow fades in as it reaches the middle and fades out as it leaves,
-       * so neighbours crossfade. Meanwhile the light slides along its border (--gx).
-       */
-      function glow(item: HTMLElement, st: ScrollTrigger.Vars) {
-        const g = item.querySelector("[data-card-glow]");
-        if (!g) return;
-        gsap.timeline({ scrollTrigger: { trigger: item, scrub: 0.6, ...st } })
-          .fromTo(g, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.35, ease: "sine.inOut" }, 0)
-          .to(g, { autoAlpha: 0, duration: 0.35, ease: "sine.inOut" }, 0.65)
-          .fromTo(item, { "--gx": "-20%" }, { "--gx": "120%", duration: 1, ease: "none" }, 0);
-      }
-
       mm.add("(min-width: 1024px) and (prefers-reduced-motion: no-preference)", () => {
-        const track = root.current!.querySelector<HTMLElement>("[data-track]")!;
-        const distance = () => track.scrollWidth - window.innerWidth;
-
-        const slide = gsap.to(track, {
-          x: () => -distance(),
-          ease: "none",
-          scrollTrigger: {
-            trigger: "[data-work-pin]",
-            start: "top top",
-            end: () => `+=${distance()}`,
-            pin: true,
-            scrub: 1,
-            invalidateOnRefresh: true,
+        st.current = ScrollTrigger.create({
+          trigger: "[data-work-pin]",
+          start: "top top",
+          end: () => `+=${window.innerHeight * (n - 1) * 0.55}`,
+          pin: true,
+          invalidateOnRefresh: true,
+          onUpdate: (self) => {
+            const i = Math.round(self.progress * (n - 1));
+            if (target.current === null || target.current === i) { target.current = null; setActive(i); }
           },
         });
-
-        // The page settles on the intro or with a card centred (see SmoothScroll).
+        setPinned(true);
+        // The page settles on whole steps (see SmoothScroll).
         const unSnap = registerSnap("work", () => {
-          const t = slide.scrollTrigger;
-          if (!t) return [];
-          const d = Math.max(1, distance());
-          const items = gsap.utils.toArray<HTMLElement>("[data-work-item]");
-          return [t.start, t.end, ...items.map((it) => t.start + gsap.utils.clamp(0, d, it.offsetLeft + it.offsetWidth / 2 - window.innerWidth / 2))];
+          const t = st.current;
+          return t ? projects.map((_, i) => stepY(t, i)) : [];
         });
-
-        // Each card eases in from a slight tilt and depth as it enters from the right,
-        // and its big number drifts for parallax.
-        gsap.utils.toArray<HTMLElement>("[data-work-item]").forEach((item) => {
-          glow(item, { containerAnimation: slide, start: "left 85%", end: "right 15%" });
-          // Softer entrance: a gentle blur and a higher start opacity, so a card
-          // caught mid-scroll (this reveal is scrubbed to the horizontal track)
-          // never looks like a render glitch. The depth and tilt are kept.
-          gsap.fromTo(
-            item,
-            { opacity: 0.5, scale: 0.9, rotateY: -12, filter: "blur(2px)" },
-            {
-              opacity: 1, scale: 1, rotateY: 0, filter: "blur(0px)", ease: "power2.out",
-              scrollTrigger: { trigger: item, containerAnimation: slide, start: "left 100%", end: "left 55%", scrub: true },
-            },
-          );
-        });
-
-        gsap.to("[data-work-progress]", {
-          scaleX: 1, ease: "none",
-          scrollTrigger: { trigger: "[data-work-pin]", start: "top top", end: () => `+=${distance()}`, scrub: true, invalidateOnRefresh: true },
-        });
-        return () => unSnap();
+        return () => { st.current = null; setPinned(false); unSnap(); };
       });
-
-      // Phones: glow follows the vertical scroll the same way.
-      mm.add("(max-width: 1023px) and (prefers-reduced-motion: no-preference)", () => {
-        gsap.utils.toArray<HTMLElement>("[data-work-item]").forEach((item) =>
-          glow(item, { start: "top 80%", end: "bottom 20%" }),
-        );
-      });
-      // Reduced motion: every card keeps a still glow off; nothing animates.
-
-      // Phones: cards rise in as they enter.
-      mm.add("(max-width: 1023px) and (prefers-reduced-motion: no-preference)", () => {
-        gsap.utils.toArray<HTMLElement>("[data-work-item]").forEach((item) => {
-          gsap.fromTo(item, { opacity: 0, y: 60, filter: "blur(8px)" }, {
-            opacity: 1, y: 0, filter: "blur(0px)", ease: "power3.out", duration: 1,
-            scrollTrigger: { trigger: item, start: "top 88%" },
-          });
-        });
-      });
-
       return () => mm.revert();
     },
     { scope: root },
   );
 
+  function select(i: number, el: HTMLButtonElement) {
+    if (i === active) { setOpener(el); setOpen(projects[i]); return; }
+    const t = st.current;
+    if (!t) { setActive(i); return; }
+    // Pinned: open it now and scroll to its step.
+    setActive(i);
+    target.current = i;
+    setTimeout(() => { if (target.current === i) target.current = null; }, 1400);
+    const y = stepY(t, i) + 1;
+    if (window.__lenis) window.__lenis.scrollTo(y, { duration: 1.1 });
+    else window.scrollTo({ top: y, behavior: "smooth" });
+  }
+
   return (
     <section ref={root} id="work" aria-labelledby="work-title" className="relative">
       <div data-work-pin className="relative lg:flex lg:h-svh lg:items-center lg:overflow-hidden">
-        {/* On desktop the whole track is pushed in so its left edge lines up with
-            the max-w-page container the other sections use, while still bleeding
-            full-width to the right for the horizontal scroll. */}
-        <div data-track className="relative flex flex-col gap-6 px-6 py-24 md:px-12 lg:mt-12 lg:h-[62svh] lg:max-h-[600px] lg:flex-row lg:gap-8 lg:py-0 lg:pr-[8vw] lg:pl-[max(3rem,calc((100vw-var(--container-page))/2+3rem))] lg:[perspective:1400px]">
-          {/* Intro panel */}
-          <div className="flex shrink-0 flex-col justify-between lg:w-[34vw] lg:max-w-[520px] lg:pr-8">
+        <div className="mx-auto flex w-full max-w-page flex-col gap-8 px-6 py-24 md:px-12 lg:pt-[calc(88px+2rem)] lg:pb-10">
+          <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between lg:gap-12">
             <div>
               <p className="m-0 mb-3 text-eyebrow font-semibold tracking-[0.06em] text-text-muted uppercase">Work snapshot</p>
               <h2 id="work-title" className="m-0 text-[40px] leading-[44px] font-medium tracking-[-0.03em] lg:text-[72px] lg:leading-[72px]">
                 Works
               </h2>
-              <p className="m-0 mt-5 max-w-[36ch] text-body-lg text-text-muted">
-                Problem, role and outcome for each. Open one to read the full case study right here.
-              </p>
             </div>
-            <div className="mt-10 hidden items-center gap-4 text-caption font-medium tracking-[0.06em] text-text-subtle uppercase lg:flex">
-              <span>Scroll</span>
-              <span className="relative h-px w-40 overflow-hidden bg-line">
-                <span data-work-progress className="absolute inset-0 origin-left scale-x-0 bg-[linear-gradient(90deg,#ff6a1a,#ff3d7f)]" />
-              </span>
-              <span>Projects</span>
-            </div>
+            <p className="m-0 max-w-[36ch] text-body-lg text-text-muted">
+              Problem, role and outcome for each. Open one to read the full case study right here.
+            </p>
           </div>
 
-          {projects.map((p) => (
-            <div key={p.slug} data-work-item className="shrink-0 lg:h-full lg:w-[28vw] lg:max-w-[440px] lg:min-w-[360px]">
-              <WorkCard
-                project={p}
-                onOpen={(el) => { setOpener(el); setOpen(p); }}
-              />
-            </div>
-          ))}
+          {/* Desktop accordion. --open-w is the width of the open panel, so its
+              contents can be laid out once at full size and only revealed. */}
+          <div
+            className="@container hidden h-[min(54svh,560px)] min-h-[340px] gap-3 [--cw:72px] lg:flex xl:[--cw:88px]"
+            style={{ "--open-w": `calc(100cqw - ${n - 1} * (var(--cw) + 0.75rem))` } as CSSProperties}
+          >
+            {projects.map((p, i) => (
+              <WorkPanel key={p.slug} project={p} index={i} active={i === active} onSelect={(el) => select(i, el)} />
+            ))}
+          </div>
+
+          {/* Phones and tablets */}
+          <div className="flex flex-col gap-2 lg:hidden">
+            {projects.map((p, i) => (
+              <WorkRow key={p.slug} project={p} index={i} active={i === active} onSelect={(el) => select(i, el)} />
+            ))}
+          </div>
+
+          <div className="flex items-center gap-4 text-caption font-medium tracking-[0.06em] text-text-subtle uppercase">
+            <span className="lg:hidden">Tap to explore</span>
+            <span className="hidden lg:inline">{pinned ? "Scroll to explore" : "Select to explore"}</span>
+            <span aria-hidden="true" className="flex flex-1 justify-center gap-1.5">
+              {projects.map((p, i) => (
+                <span key={p.slug} className="relative h-px w-6 overflow-hidden bg-line md:w-10">
+                  <span className={`absolute inset-0 origin-left bg-[linear-gradient(90deg,#ff6a1a,#ff3d7f)] transition-transform duration-700 ease-[cubic-bezier(0.65,0,0.35,1)] ${i === active ? "scale-x-100" : "scale-x-0"}`} />
+                </span>
+              ))}
+            </span>
+            <span className="tabular-nums">
+              <span className="text-accent-text">{String(active + 1).padStart(2, "0")}</span> / {String(n).padStart(2, "0")}
+            </span>
+          </div>
         </div>
       </div>
 
