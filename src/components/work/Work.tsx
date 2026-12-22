@@ -13,7 +13,7 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 const n = projects.length;
 /** Desktop shows at most this many panels; with more, the row slides. */
-const V = Math.min(n, 6);
+const V = Math.min(n, 4);
 
 /**
  * Selected work as an accordion: one project open at a time.

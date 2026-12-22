@@ -50,7 +50,7 @@ These pieces depend on each other; change one with the others in mind.
 - Motion (`motion/react`) handles element-level effects such as `Reveal.tsx` (lighter, no blur, on coarse pointers).
 - `AnimPause.tsx` adds `.anim-off` to any `[data-anim]` element that is off screen, pausing its CSS loops. Mark new looping artwork with `data-anim`.
 - Every animation needs a `prefers-reduced-motion` fallback (CSS `@media` blocks or `useReducedMotion`).
-- Work is an accordion, one project open at a time (`work/WorkCard.tsx`: `WorkPanel` desktop, `WorkRow` below lg). Desktop pins and scroll steps the open panel (snap points per step); a click jumps to a panel, clicking the open one opens the case study. Only `flex-grow` (100 vs 0, so grows never sum below 1 mid-transition) and grid rows animate; the cover and open-state text are sized to `--open-w` (container units) so nothing reflows inside a panel. Desktop shows at most 6 panels (`V` in `Work.tsx`); with more, the track slides by whole panels to keep the open one (or the focused one) in view, and the pin length is capped at ~3.3 screens.
+- Work is an accordion, one project open at a time (`work/WorkCard.tsx`: `WorkPanel` desktop, `WorkRow` below lg). Desktop pins and scroll steps the open panel (snap points per step); a click jumps to a panel, clicking the open one opens the case study. Only `flex-grow` (100 vs 0, so grows never sum below 1 mid-transition) and grid rows animate; the cover and open-state text are sized to `--open-w` (container units) so nothing reflows inside a panel. Desktop shows at most 4 panels (`V` in `Work.tsx`); with more, the track slides by whole panels to keep the open one (or the focused one) in view, and the pin length is capped at ~3.3 screens.
 
 ### Wayfare case study
 
