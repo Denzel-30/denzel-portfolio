@@ -87,7 +87,7 @@ export function Work() {
           <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between lg:gap-12">
             <div>
               <p className="m-0 mb-3 text-eyebrow font-semibold tracking-[0.06em] text-text-muted uppercase">Work snapshot</p>
-              <h2 id="work-title" className="m-0 text-[40px] leading-[44px] font-medium tracking-[-0.03em] lg:text-[72px] lg:leading-[72px]">
+              <h2 id="work-title" className="m-0 text-[32px] leading-9 font-medium tracking-[-0.03em] lg:text-h2">
                 Works
               </h2>
             </div>

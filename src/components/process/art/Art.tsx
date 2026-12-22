@@ -1,50 +1,8 @@
-/* Eight original glass compositions, one per design step. Each has one small looping
+/* Five original glass compositions, one per design step. Each has one small looping
    micro-animation (classes pa-* in globals.css). Labels are generic: no invented data. */
-import { Bar, Check, Cursor, Glass, Label, SERIF, Scene } from "./kit";
+import { Bar, Check, Cursor, Glass, Label, Scene } from "./kit";
 
-/* 01 · Discovery: sticky notes, a question being framed, a magnifier. */
-function Discovery() {
-  return (
-    <Scene label="Discovery: notes and questions being gathered">
-      <Glass x={70} y={92} w={250} h={290}>
-        <Label x={22} y={36}>Kickoff notes</Label>
-        {[0, 1, 2, 3].map((i) => (
-          <g key={i} transform={`translate(22 ${62 + i * 50})`}>
-            <circle cx="6" cy="8" r="4" fill={i === 1 ? "url(#pa-ember)" : "#fff"} fillOpacity={i === 1 ? 1 : 0.3} />
-            <Bar x={20} y={3} w={160 - i * 22} o={0.24} />
-            <Bar x={20} y={19} w={110 - i * 10} h={6} o={0.12} />
-          </g>
-        ))}
-      </Glass>
-      <g className="pa-float">
-        <Glass x={300} y={70} w={270} h={150}>
-          <Label x={22} y={36} o={0.55} size={13}>Problem statement</Label>
-          <text x={22} y={78} fontFamily={SERIF} fontStyle="italic" fontWeight={300} fontSize={30} fill="#f3f1ee">How might we…</text>
-          <rect x={22} y={100} width={150} height={8} rx={4} fill="url(#pa-ember)" className="pa-grow" />
-          <rect x={22} y={116} width={92} height={6} rx={3} fill="#fff" fillOpacity="0.14" />
-        </Glass>
-      </g>
-      {/* Sticky notes */}
-      <g transform="translate(350 250) rotate(-6)">
-        <rect width="96" height="96" rx="10" fill="#ff6a1a" fillOpacity="0.85" filter="url(#pa-shadow)" />
-        <text x="48" y="62" textAnchor="middle" fontFamily={SERIF} fontSize="44" fontStyle="italic" fill="#161616">?</text>
-      </g>
-      <g transform="translate(456 262) rotate(5)"><g className="pa-wiggle">
-        <rect width="96" height="96" rx="10" fill="#2a282e" stroke="#fff" strokeOpacity="0.25" filter="url(#pa-shadow)" />
-        <Bar x={14} y={22} w={64} o={0.3} />
-        <Bar x={14} y={40} w={48} o={0.2} />
-        <Bar x={14} y={58} w={56} o={0.2} />
-      </g></g>
-      {/* Magnifier */}
-      <g className="pa-scan">
-        <circle cx="300" cy="300" r="34" fill="#fff" fillOpacity="0.06" stroke="#fff" strokeOpacity="0.7" strokeWidth="3" />
-        <path d="M324 324 L350 350" stroke="#fff" strokeOpacity="0.7" strokeWidth="6" strokeLinecap="round" />
-      </g>
-    </Scene>
-  );
-}
-
-/* 02 · User research: interview transcript with a highlighted quote, a persona, clustered insights. */
+/* User research: interview transcript with a highlighted quote, a persona, clustered insights. */
 function Research() {
   return (
     <Scene label="User research: interview notes, persona and insight clusters">
@@ -89,7 +47,7 @@ function Research() {
   );
 }
 
-/* 03 · Project documentation: a spec with a checklist ticking itself, plus a sitemap. */
+/* Project documentation: a spec with a checklist ticking itself, plus a sitemap. */
 function Documentation() {
   return (
     <Scene label="Project documentation: requirements checklist and sitemap">
@@ -124,50 +82,7 @@ function Documentation() {
   );
 }
 
-/* 04 · Wireframing: grey low-fi screens on a grid, a pen drawing a box. */
-function Wireframing() {
-  return (
-    <Scene label="Wireframing: low-fidelity screens being sketched">
-      <g stroke="#fff" strokeOpacity="0.05">
-        {Array.from({ length: 9 }, (_, i) => <path key={`v${i}`} d={`M${80 + i * 60} 40 V440`} />)}
-        {Array.from({ length: 7 }, (_, i) => <path key={`h${i}`} d={`M40 ${60 + i * 60} H600`} />)}
-      </g>
-      <Glass x={64} y={70} w={330} h={330}>
-        <Bar x={20} y={20} w={40} h={12} o={0.3} r={4} />
-        <Bar x={200} y={22} w={30} h={8} o={0.18} />
-        <Bar x={240} y={22} w={30} h={8} o={0.18} />
-        <Bar x={280} y={22} w={30} h={8} o={0.18} />
-        <rect x={20} y={52} width={290} height={120} rx={12} fill="#fff" fillOpacity="0.06" stroke="#fff" strokeOpacity="0.2" strokeDasharray="5 5" />
-        <path d="M20 52 L310 172 M310 52 L20 172" stroke="#fff" strokeOpacity="0.12" />
-        {[0, 1, 2].map((i) => (
-          <g key={i} transform={`translate(${20 + i * 100} 190)`}>
-            <rect width="90" height="66" rx="10" fill="none" stroke="#fff" strokeOpacity="0.22" strokeDasharray="4 4" />
-            <Bar x={0} y={78} w={70} o={0.2} />
-            <Bar x={0} y={94} w={50} h={6} o={0.12} />
-          </g>
-        ))}
-      </Glass>
-      <g className="pa-float">
-        <Glass x={420} y={92} w={160} h={290} r={28}>
-          <Bar x={60} y={14} w={40} h={6} o={0.25} />
-          <rect x={16} y={36} width={128} height={90} rx={10} fill="none" stroke="#fff" strokeOpacity="0.22" strokeDasharray="4 4" />
-          <Bar x={16} y={140} w={110} o={0.2} />
-          <Bar x={16} y={156} w={80} h={6} o={0.12} />
-          {/* The box being drawn */}
-          <rect x={16} y={182} width={128} height={70} rx={10} fill="none" stroke="url(#pa-ember)" strokeWidth="2" pathLength={100} className="pa-draw" />
-        </Glass>
-      </g>
-      <g className="pa-pen">
-        <g transform="rotate(-35)">
-          <path d="M0 0 L8 -26 L14 -26 L22 0 L11 10 Z" fill="#f3f1ee" stroke="#111" strokeWidth="1.5" strokeLinejoin="round" />
-          <circle cx="11" cy="-8" r="2.5" fill="#111" />
-        </g>
-      </g>
-    </Scene>
-  );
-}
-
-/* 05 · Interface and design system: colour chips, type specimen, components. */
+/* Interface and design system: colour chips, type specimen, components. */
 function Interface() {
   const chips = ["#2a282e", "#55535a", "#ff3d7f", "#ff6a1a"];
   return (
@@ -212,7 +127,7 @@ function Interface() {
   );
 }
 
-/* 06 · Prototyping and testing: two linked screens, a click, a test task in progress. */
+/* Prototyping and testing: two linked screens, a click, a test task in progress. */
 function Prototyping() {
   return (
     <Scene label="Prototyping and testing: linked screens and a test session">
@@ -255,47 +170,7 @@ function Prototyping() {
   );
 }
 
-/* 07 · Handoff: redlined spec, tokens being typed, ready for dev. */
-function Handoff() {
-  return (
-    <Scene label="Handoff: annotated specs and design tokens for developers">
-      <Glass x={60} y={80} w={300} h={300}>
-        <rect x={50} y={70} width={200} height={130} rx={16} fill="#fff" fillOpacity="0.06" stroke="#fff" strokeOpacity="0.25" />
-        <rect x={74} y={150} width={100} height={32} rx={8} fill="url(#pa-ember)" />
-        <g className="pa-redline" stroke="#ff3d7f" fill="#ff3d7f">
-          <path d="M50 52 H250 M50 46 V58 M250 46 V58" strokeWidth="1.2" fill="none" />
-          <rect x={128} y={42} width={44} height={20} rx={6} />
-          <path d="M268 70 V200 M262 70 H274 M262 200 H274" strokeWidth="1.2" fill="none" />
-          <rect x={256} y={124} width={36} height={20} rx={6} />
-          <path d="M74 190 V226 M174 190 V226" strokeWidth="1" strokeDasharray="3 3" fill="none" />
-        </g>
-        <Label x={150} y={56} size={11} textAnchor="middle" fill="#161616" o={1} weight={600}>320</Label>
-        <Label x={274} y={138} size={11} textAnchor="middle" fill="#161616" o={1} weight={600}>24</Label>
-        <Bar x={50} y={240} w={120} o={0.2} />
-        <Bar x={50} y={258} w={90} h={6} o={0.12} />
-      </Glass>
-      <g className="pa-float">
-        <Glass x={340} y={110} w={260} h={170}>
-          <Label x={22} y={34} size={13} o={0.55}>tokens.css</Label>
-          {[["--ember", "#ff6a1a"], ["--radius-sm", "8px"], ["--space-6", "24px"]].map(([k, v], i) => (
-            <g key={k} transform={`translate(22 ${60 + i * 30})`}>
-              <text fontFamily="ui-monospace, Menlo, monospace" fontSize="14" fill="#ffb27a">{k}</text>
-              <text x="200" textAnchor="end" fontFamily="ui-monospace, Menlo, monospace" fontSize="14" fill="#f3f1ee" fillOpacity="0.75">{v}</text>
-            </g>
-          ))}
-          <rect x={22} y={140} width={8} height={16} fill="#ffb27a" className="pa-caret" />
-        </Glass>
-      </g>
-      <Glass x={380} y={304} w={200} h={70}>
-        <circle cx={36} cy={35} r={14} fill="url(#pa-ember)" className="pa-pulse" />
-        <path d="M30 35 L34.5 39.5 L42 31" fill="none" stroke="#161616" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
-        <Label x={62} y={40} size={15}>Ready for dev</Label>
-      </Glass>
-    </Scene>
-  );
-}
-
-/* 08 · Launch: deploy bar filling, live badge, release notes, a send-off. */
+/* Launch: deploy bar filling, live badge, release notes, a send-off. */
 function Launch() {
   return (
     <Scene label="Launch: deploying and going live">
@@ -338,4 +213,4 @@ function Launch() {
   );
 }
 
-export const ART = [Discovery, Research, Documentation, Wireframing, Interface, Prototyping, Handoff, Launch];
+export const ART = [Research, Documentation, Interface, Prototyping, Launch];
