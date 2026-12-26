@@ -20,6 +20,11 @@ const MeetsMatchaPrototype = dynamic(() => import("./meetsmatcha/MeetsMatchaProt
   loading: protoFallback,
 });
 
+const SameStackPrototype = dynamic(() => import("./samestack/SameStackPrototype").then((m) => m.SameStackPrototype), {
+  ssr: false,
+  loading: protoFallback,
+});
+
 /**
  * One labelled row of screens that scrolls sideways. Rows are stacked in the
  * panel so a visitor can compare them at the same scale.
@@ -48,6 +53,7 @@ export function ScreenRow({ row }: { row: Row }) {
         {row.prototype?.id === "wayfare" ? <WayfarePrototype alt={row.prototype.alt} caption={row.prototype.caption} /> : null}
         {row.prototype?.id === "truline" ? <TrulinePrototype alt={row.prototype.alt} caption={row.prototype.caption} /> : null}
         {row.prototype?.id === "meetsmatcha" ? <MeetsMatchaPrototype alt={row.prototype.alt} caption={row.prototype.caption} /> : null}
+        {row.prototype?.id === "samestack" ? <SameStackPrototype alt={row.prototype.alt} caption={row.prototype.caption} /> : null}
         {row.screens.map((sc) => (
           <figure key={sc.src} className="m-0 w-[260px] shrink-0 snap-start">
             {/* eslint-disable-next-line @next/next/no-img-element */}
