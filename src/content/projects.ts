@@ -40,11 +40,155 @@ export type ScreenRow = {
   note: string;
   tone: "before" | "after";
   /** A live prototype shown first in the row, before the static screens. */
-  prototype?: { id: "wayfare" | "truline" | "meetsmatcha"; alt: string; caption: string };
+  prototype?: { id: "wayfare" | "truline" | "meetsmatcha" | "samestack"; alt: string; caption: string };
   screens: Shot[];
 };
 
 export const projects: Project[] = [
+  {
+    slug: "samestack",
+    title: "SameStack",
+    kind: "Automation studio landing page",
+    tagline: "Same tools. Smarter work.",
+    tags: ["Automation", "Responsive web", "Motion"],
+    cover: {
+      src: "/images/work/samestack/cover.webp", w: 1600, h: 1000,
+      alt: "The SameStack home page: the line Same tools. Smarter work. on warm ivory, a Book now button, and a mechanical kingfisher in teal and orange flying in from the right.",
+    },
+    year: "2026",
+    problem:
+      "Workflow automation is hard to picture. A list of services doesn't show a busy team what would change in their day.",
+    role: "Brand direction, page design, motion and build.",
+    outcome:
+      "One page that shows automation running, from a messy inbox to a finished handoff, and ends on one action.",
+    caseStudy: [
+      {
+        heading: "Summary",
+        body:
+          "SameStack is a workflow automation studio that connects the tools a team already uses. I designed and built its landing page, where every section shows the work instead of describing it.",
+      },
+      {
+        heading: "Problem",
+        body:
+          "Automation is invisible when it works, so most pages about it fall back on abstract graphics. Visitors needed to see a task they recognise get easier.",
+      },
+      {
+        heading: "My role",
+        body:
+          "I set the brand direction and design system, shaped every section and its motion, and took the page to a live site. The names and figures inside the demos are sample data.",
+      },
+      {
+        heading: "Constraints",
+        body:
+          "It is a static page with no backend, so Book now opens an email. Every animation also needs a still version for people who turn motion off.",
+      },
+      {
+        heading: "Process",
+        body:
+          "I started from the Kingfisher brand kit: warm ivory, deep petrol, teal, blue and one orange. I compared a dark and a light version, chose light, then worked through the page section by section.",
+        figure: {
+          src: "/images/work/samestack/desktop-flight.webp", w: 1600, h: 1000,
+          alt: "The hero part-way through a scroll: the whole kingfisher in flight on warm ivory with a trail of thin teal lines behind it, above a row of connected tool logos.",
+          caption: "Scrolling the hero sends the kingfisher across the page, wings, body and tail moving separately.",
+        },
+      },
+      {
+        heading: "Key decisions",
+        body:
+          "Each service gets its own working example: an intake desk, a handoff log and an approval screen. The simulator starts with the tangle of manual copy-pasting, then clears it into one route.",
+      },
+      {
+        heading: "Iterations",
+        body:
+          "The services section began as three floating glass layers that looked good but meant nothing. I replaced them with real examples that also work on a phone.",
+        figure: {
+          src: "/images/work/samestack/services-first-version.webp", w: 2048, h: 1166,
+          alt: "The first services section: the heading One stack. Three layers. beside three glowing glass slabs stacked in space, with no link to the services listed.",
+          caption: "The first version: a stack of layers that explained nothing about the services.",
+        },
+      },
+      {
+        heading: "Result",
+        body:
+          "A visitor can watch a request get sorted, routed and approved before reading a full paragraph. Text on orange went from 2.78:1 to 4.95:1 contrast, and the page still makes sense with motion off.",
+      },
+      {
+        heading: "What I’d change",
+        body:
+          "I'd let people pick a time on the page instead of opening an email.",
+      },
+      {
+        heading: "Where AI helped, where I decided",
+        body:
+          "AI helped with early prototypes and wrote most of the code. The brand, the direction and the call to drop what wasn't working were mine.",
+      },
+    ],
+    compare: {
+      title: "A walk through the page",
+      intro: "Phone screens at the same scale, with sample data. Scroll each row sideways.",
+      rows: [
+        {
+          label: "The landing page",
+          tag: "Hero → footer",
+          tone: "after",
+          note: "One scroll from the promise to a booking, with a working example at every stop.",
+          prototype: {
+            id: "samestack",
+            alt: "Animated prototype of the whole landing page: the kingfisher takes off as the page scrolls, the three services open one after another with their examples running, the workflow simulator clears a tangle into one route, the process scenes play, a question opens, and the page ends on the footer.",
+            caption: "Interactive prototype",
+          },
+          screens: [
+            { src: "/images/work/samestack/home-hero.webp", w: 780, h: 1688, alt: "Phone hero: the line Same tools. Smarter work. on a frosted card with Book now and See it in action, and the kingfisher's wing rising behind it.", caption: "Hero" },
+            { src: "/images/work/samestack/home-services.webp", w: 780, h: 1688, alt: "The services section: the heading Less busywork. Better handoffs., three expandable services, and the top of the intake example.", caption: "Services" },
+            { src: "/images/work/samestack/home-faq.webp", w: 780, h: 1688, alt: "The questions section: the heading Common questions. with What should we automate first? open and three more questions below.", caption: "Questions" },
+            { src: "/images/work/samestack/home-closing.webp", w: 780, h: 1688, alt: "The closing section: Let's streamline your needs. with a Book now button over a band of pale feathers, then the footer with links, email and social icons.", caption: "Closing" },
+          ],
+        },
+        {
+          label: "What each service means",
+          tag: "Digitize · Automate · Build",
+          tone: "after",
+          note: "Every service opens its own small example, so the offer is something you watch rather than read.",
+          screens: [
+            { src: "/images/work/samestack/service-digitize.webp", w: 780, h: 1688, alt: "The intake example: a chat message with Monday and laptop highlighted, above three tickets that each have an owner, a due date and a next step.", caption: "Digitize manual work" },
+            { src: "/images/work/samestack/service-automate.webp", w: 780, h: 1688, alt: "The automation example: a new inquiry passes through HubSpot, Route, Calendar and Slack, with a log line for each and a by hand versus automated comparison.", caption: "Automate handoffs" },
+            { src: "/images/work/samestack/service-build.webp", w: 780, h: 1688, alt: "The custom software example: an approval screen where an invoice for 12,000 dollars has just been approved.", caption: "Build custom software" },
+          ],
+        },
+        {
+          label: "The workflow simulator",
+          tag: "By hand → one route",
+          tone: "after",
+          note: "The same apps shown twice: first tangled in copy-pasting, then joined by a single path.",
+          screens: [
+            { src: "/images/work/samestack/simulator-by-hand.webp", w: 780, h: 1688, alt: "The simulator at the start: orange lines criss-cross between six app blocks on an isometric board, above the list of steps still to run.", caption: "By hand" },
+            { src: "/images/work/samestack/simulator-route.webp", w: 780, h: 1688, alt: "The simulator mid-run: app blocks light up along one road as a packet moves between them, with the current step highlighted in the list.", caption: "One route" },
+          ],
+        },
+        {
+          label: "How it works",
+          tag: "Map → test → launch",
+          tone: "after",
+          note: "Three looping scenes explain the process, joined by a line that fills as you scroll.",
+          screens: [
+            { src: "/images/work/samestack/process-map.webp", w: 780, h: 1688, alt: "From first task to launch: the first scene maps a request between people, marking where it waits and which step needs a person.", caption: "Map the handoffs" },
+            { src: "/images/work/samestack/process-test.webp", w: 780, h: 1688, alt: "The second and third scenes: test cases ride a conveyor through gates, then a team switches the workflow live.", caption: "Test, then hand over" },
+          ],
+        },
+      ],
+    },
+    gallery: {
+      title: "On the desktop",
+      intro: "The same page at a normal window size.",
+      shots: [
+        { src: "/images/work/samestack/desktop-hero.webp", w: 1600, h: 1000, alt: "The home page on desktop: Same tools. Smarter work. on the left, the kingfisher filling the right side, and a row of connected tool logos below.", caption: "Hero: one promise, one main action." },
+        { src: "/images/work/samestack/desktop-services.webp", w: 1600, h: 1000, alt: "Services on desktop: the three services listed on the left with Automate handoffs open, and its running example on the right.", caption: "Services: the page holds still while scrolling steps through the three examples." },
+        { src: "/images/work/samestack/desktop-simulator.webp", w: 1600, h: 1000, alt: "The workflow simulator on desktop: an isometric board of app blocks beside the list of steps, with tabs for three workflows above.", caption: "Simulator: the board and the step list move together." },
+        { src: "/images/work/samestack/desktop-process.webp", w: 1600, h: 1000, alt: "How it works on desktop: three numbered scenes side by side, joined by a line, with a heading and short text under each.", caption: "How it works: three scenes on one line." },
+        { src: "/images/work/samestack/desktop-closing.webp", w: 1600, h: 1000, alt: "The closing section on desktop: Let's streamline your needs. with a Book now button over a wide band of pale feathers, above the footer.", caption: "Closing: back to the one action." },
+      ],
+    },
+  },
   {
     slug: "meets-matcha",
     title: "Meets Matcha",
