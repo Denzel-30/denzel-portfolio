@@ -110,8 +110,9 @@ export function Work() {
             style={{ "--open-w": `calc(100cqw - ${V - 1} * var(--step))` } as CSSProperties}
           >
             <div
-              className="flex h-full gap-3 transition-transform duration-700 ease-[cubic-bezier(0.65,0,0.35,1)] motion-reduce:transition-none"
-              style={{ width: `calc(100cqw + ${n - V} * var(--step))`, transform: `translateX(calc(${-view} * var(--step)))` }}
+              // margin, not transform: it stays in step with the panels' flex-grow, which a composited slide can drift from.
+              className="flex h-full gap-3 transition-[margin-left] duration-700 ease-[cubic-bezier(0.65,0,0.35,1)] motion-reduce:transition-none"
+              style={{ width: `calc(100cqw + ${n - V} * var(--step))`, marginLeft: `calc(${-view} * var(--step))` }}
             >
               {projects.map((p, i) => (
                 <WorkPanel key={p.slug} project={p} index={i} active={i === active} onSelect={(el) => select(i, el)} onFocus={() => show(i)} />
