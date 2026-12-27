@@ -30,7 +30,12 @@ export function Work() {
   /** First panel in the desktop window. Moves the least needed to show panel i. */
   const [view, setView] = useState(0);
   const show = (i: number) => setView((v) => (i < v ? i : i > v + V - 1 ? i - V + 1 : v));
-  const activate = (i: number) => { setActive(i); show(i); };
+  /** Opening a panel also brings its neighbours into view, so the next hidden project can be clicked.
+   *  Focus only uses show(): sliding a visible panel on mousedown would lose the click. */
+  const activate = (i: number) => {
+    setActive(i);
+    setView((v) => Math.min(Math.max(v, Math.min(i + 1, n - 1) - V + 1), Math.max(i - 1, 0)));
+  };
   const [pinned, setPinned] = useState(false);
   const [open, setOpen] = useState<Project | null>(null);
   const [opener, setOpener] = useState<HTMLElement | null>(null);
@@ -105,8 +110,9 @@ export function Work() {
             style={{ "--open-w": `calc(100cqw - ${V - 1} * var(--step))` } as CSSProperties}
           >
             <div
-              className="flex h-full gap-3 transition-transform duration-700 ease-[cubic-bezier(0.65,0,0.35,1)] motion-reduce:transition-none"
-              style={{ width: `calc(100cqw + ${n - V} * var(--step))`, transform: `translateX(calc(${-view} * var(--step)))` }}
+              // margin, not transform: it stays in step with the panels' flex-grow, which a composited slide can drift from.
+              className="flex h-full gap-3 transition-[margin-left] duration-700 ease-[cubic-bezier(0.65,0,0.35,1)] motion-reduce:transition-none"
+              style={{ width: `calc(100cqw + ${n - V} * var(--step))`, marginLeft: `calc(${-view} * var(--step))` }}
             >
               {projects.map((p, i) => (
                 <WorkPanel key={p.slug} project={p} index={i} active={i === active} onSelect={(el) => select(i, el)} onFocus={() => show(i)} />

@@ -118,6 +118,25 @@ export function CasePanel({ project, onClose, returnFocus }: Props) {
             ))}
           </div>
 
+          {project.links?.length ? (
+            <div data-panel-item className="mt-5 flex flex-wrap gap-3">
+              {project.links.map((l) => (
+                <a
+                  key={l.href}
+                  href={l.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex min-h-tap items-center gap-2 rounded-pill border border-line px-4 text-label font-semibold text-text transition-colors duration-500 ease-out-expo hover:bg-surface-raised hover:text-accent-text"
+                >
+                  {l.label}
+                  <svg aria-hidden="true" viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round">
+                    <path d="M7 17 17 7M9 7h8v8" />
+                  </svg>
+                </a>
+              ))}
+            </div>
+          ) : null}
+
           <div data-panel-item className="mt-10 aspect-[16/10] overflow-hidden rounded-md bg-surface-raised">
             {project.cover ? (
               // eslint-disable-next-line @next/next/no-img-element
@@ -137,25 +156,6 @@ export function CasePanel({ project, onClose, returnFocus }: Props) {
               </div>
             ))}
           </dl>
-
-          {project.links?.length ? (
-            <div data-panel-item className="mt-8 flex flex-wrap gap-3">
-              {project.links.map((l) => (
-                <a
-                  key={l.href}
-                  href={l.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex min-h-tap items-center gap-2 rounded-pill border border-line px-4 text-label font-semibold text-text transition-colors duration-500 ease-out-expo hover:bg-surface-raised hover:text-accent-text"
-                >
-                  {l.label}
-                  <svg aria-hidden="true" viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round">
-                    <path d="M7 17 17 7M9 7h8v8" />
-                  </svg>
-                </a>
-              ))}
-            </div>
-          ) : null}
 
           {project.compare ? (
             <section data-panel-item className="mt-12">
