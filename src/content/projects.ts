@@ -61,6 +61,7 @@ export const projects: Project[] = [
     role: "Brand direction, page design, motion and build.",
     outcome:
       "One page that shows automation running, from a messy inbox to a finished handoff, and ends on one action.",
+    links: [{ label: "samestack.io", href: "https://samestack.io" }],
     caseStudy: [
       {
         heading: "Summary",
