@@ -1,96 +1,109 @@
-/* SameStack cover film. Everything on screen is a function of timeline time. */
+/* SameStack cover film. Everything on screen is a function of timeline time.
+   `gl` drives the 3D stage and is sampled several times a frame for motion blur;
+   `tl` drives everything else and is the timeline HyperFrames seeks. */
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => gsap.utils.toArray(s);
-const S = 494 / 780; // phone glass px per screenshot px
-
-function split(el, text, by) {
-  el.innerHTML = text.split(by).map((w, i, a) => `<span class="w">${w}${by && i < a.length - 1 ? " " : ""}</span>`).join("");
-  return el.children;
-}
-
-/** Cuts a card out of a screenshot, laid out at its lifted size so it stays sharp. */
-function lift(img, x, y, w, h, grow, scroll) {
-  const k = S * grow, d = document.createElement("div");
-  d.className = "lift abs";
-  Object.assign(d.style, {
-    width: `${w * k}px`, height: `${h * k}px`,
-    left: `${13 + (x + w / 2) * S - (w * k) / 2}px`, top: `${13 + (y - scroll + h / 2) * S - (h * k) / 2}px`,
-    backgroundImage: `url(assets/${img})`, backgroundSize: `${780 * k}px auto`, backgroundPosition: `${-x * k}px ${-y * k}px`,
-  });
-  $("#rig").append(d);
-  gsap.set(d, { scale: 1 / grow, opacity: 0 });
-  d.home = { x: 13 + (x + w / 2) * S, y: 13 + (y - scroll + h / 2) * S };
-  return d;
-}
-
+const FPS = 60;
+const T = { eye: 1.35, mark: 2.55, phone: 4.35, auto: 8.15, sim: 11.45, bird: 14.75, out: 17.15, end: 20.6 };
 const tl = gsap.timeline({ paused: true });
-const T = { phone: 2.15, auto: 5.45, sim: 8.3, bird: 11.35, end: 13.35 };
+const gl = gsap.timeline({ paused: true });
+gsap.set("#emblem, #halo, #simwrap, #bird, #birdglow, #big, #bigfade, #streak, #lockup, #veil", { opacity: 0 });
 
-/* ---- grounds ---- */
-gsap.set("#g-petrol, #g-orange", { opacity: 0 });
-tl.to("#g-petrol", { opacity: 1, duration: 0.55, ease: "power2.inOut" }, T.phone)
-  .fromTo("#g-petrol", { scale: 1.25, x: 160 }, { scale: 1.25, x: -160, duration: 9.4, ease: "none" }, T.phone)
-  .set("#g-orange", { opacity: 1 }, T.bird) // a hard cut, at the fastest frame of the zoom
-  .set("#g-petrol", { opacity: 0 }, T.bird + 0.3)
-  .fromTo("#g-orange", { scale: 1.5 }, { scale: 1.05, duration: 2, ease: "power3.out" }, T.bird)
-  .to("#g-orange", { opacity: 0, duration: 0.45, ease: "power2.inOut" }, T.end);
+/* ---- 1. macro: light crosses the wing, then finds the eye ---- */
+const macro = (id, from, to, at, dur) => tl.fromTo(`${id} .cam`, { transformOrigin: "0 0", ...from }, { ...to, duration: dur, ease: "none" }, at);
+const look = (x, y, s) => ({ scale: s, x: 800 - x * s, y: 500 - y * s }); // centre the shot on a plate point
+macro("#m1", look(1130, 330, 2.5), look(1075, 372, 2.24), 0, 1.75);
+tl.fromTo("#m1", { opacity: 0 }, { opacity: 1, duration: 0.45, ease: "power2.out" }, 0.02)
+  .fromTo("#m1", { "--p": "20%" }, { "--p": "92%", duration: 1.65, ease: "sine.inOut" }, 0)
+  .to("#m1", { opacity: 0, duration: 0.4, ease: "power2.in" }, T.eye - 0.2);
+macro("#m2", look(440, 566, 2.62), look(490, 552, 2.3), T.eye, 1.6);
+tl.fromTo("#m2", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power2.out" }, T.eye + 0.02)
+  .fromTo("#m2", { "--x": "12%", "--r": "15%" }, { "--x": "34%", "--r": "27%", duration: 1.05, ease: "power2.inOut" }, T.eye)
+  .fromTo("#iris", { opacity: 0, scale: 0.4 }, { opacity: 0.85, scale: 1, duration: 0.5, ease: "power2.out" }, T.eye + 0.5)
+  .to("#iris", { opacity: 0.35, duration: 0.5, ease: "sine.inOut" }, T.eye + 1)
+  .to("#m2", { opacity: 0, duration: 0.35, ease: "power2.in" }, T.mark - 0.2);
 
-/* ---- 1. logo: feathers gather, letters rise one after another ---- */
-const FEATHERS = "#lmark .feather", LETTERS = "#lockup .letter";
-tl.fromTo(FEATHERS, { opacity: 0, x: (i) => -170 + i * 14, y: (i) => -120 + i * 34, scale: 0.7, transformOrigin: "50% 50%" },
-    { opacity: 1, x: 0, y: 0, scale: 1, duration: 0.95, ease: "expo.out", stagger: 0.035 }, 0)
-  .fromTo(LETTERS, { opacity: 0, y: 90, filter: "blur(14px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.75, ease: "power3.out", stagger: 0.055 }, 0.32)
-  .to(LETTERS, { opacity: 0, y: -40, filter: "blur(10px)", duration: 0.3, ease: "power2.in", stagger: 0.012 }, T.phone - 0.12)
-  .fromTo("#lockup", { x: 0, y: 0, scale: 1 }, { x: -208, y: -312, scale: 0.4474, transformOrigin: "0 0", duration: 0.7, ease: "power3.inOut" }, T.phone - 0.05)
-  .to("#lmark", { opacity: 0, duration: 0.22 }, T.phone + 0.2)
-  .fromTo("#chip", { opacity: 0, x: 208, y: 312, scale: 2.235 }, { x: 0, y: 0, scale: 1, transformOrigin: "0 0", duration: 0.7, ease: "power3.inOut" }, T.phone - 0.05)
-  .to("#chip", { opacity: 1, duration: 0.22 }, T.phone + 0.2);
+/* ---- 2. the mark: traced by light, filled with heat, then solid ---- */
+$$("#trace path").forEach((p) => p.setAttribute("pathLength", 1));
+const BLOBS = [ // colour, size, from, to (px in the 400 x 415 mark)
+  ["#ff6200", 250, [230, 330], [120, 250]], ["#00d5d0", 300, [-60, -40], [70, 60]], ["#0b62d6", 280, [-90, 190], [30, 230]],
+  ["#e9ffff", 130, [60, 40], [200, 190]], ["#ffb14a", 120, [330, 300], [210, 260]],
+];
+$$("#heat i").forEach((el, i) => {
+  const [c, s, a, b] = BLOBS[i];
+  Object.assign(el.style, { width: `${s}px`, height: `${s}px`, background: c });
+  tl.fromTo(el, { x: a[0], y: a[1], scale: 0.7 }, { x: b[0], y: b[1], scale: 1.15, duration: 1.7, ease: "sine.inOut" }, T.mark);
+});
+tl.set("#emblem", { opacity: 1 }, T.mark)
+  .fromTo("#emblem", { scale: 1.12 }, { scale: 1, duration: 1.35, ease: "power3.out" }, T.mark)
+  .fromTo("#halo", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 1.1, ease: "power2.out" }, T.mark + 0.15)
+  .to("#trace path", { strokeDashoffset: 0, duration: 0.75, ease: "power2.inOut", stagger: 0.035 }, T.mark)
+  .fromTo("#heat", { opacity: 0 }, { opacity: 1, duration: 0.55, ease: "power2.inOut" }, T.mark + 0.42)
+  .to("#trace", { opacity: 0, duration: 0.5 }, T.mark + 0.85)
+  .fromTo("#solid", { opacity: 0 }, { opacity: 1, duration: 0.45, ease: "power2.inOut" }, T.mark + 1.02)
+  // The camera passes through it.
+  .to("#emblem", { scale: 9, x: 330, y: 120, duration: 0.62, ease: "power4.in" }, T.phone - 0.45)
+  .to("#emblem", { opacity: 0, filter: "blur(24px)", duration: 0.26, ease: "power1.in" }, T.phone - 0.24)
+  .to("#halo", { opacity: 0, scale: 2.2, duration: 0.5, ease: "power3.in" }, T.phone - 0.4);
 
-/* ---- 2 and 3. the phone, with cards lifting out of it ---- */
-const Y1 = 330, Y2 = 330;
-gsap.set("#scr2", { opacity: 0, y: -Y2 * S });
-gsap.set("#rig", { y: 1150, rotationX: 24, rotationY: -26, rotationZ: 9 });
-tl.to("#rig", { y: 0, rotationX: 7, rotationY: -15, rotationZ: 4, duration: 1.15, ease: "expo.out" }, T.phone + 0.25)
-  .to("#rig", { rotationY: -9, rotationZ: 2.5, duration: 1.9, ease: "sine.inOut" }, T.phone + 1.4)
-  .to("#rig", { rotationY: 13, rotationZ: -3, x: 24, duration: 0.8, ease: "power3.inOut" }, T.auto)
-  .to("#rig", { rotationY: 8, rotationZ: -2, duration: 1.65, ease: "sine.inOut" }, T.auto + 0.8)
-  .to("#rig", { y: 1250, rotationX: 20, rotationZ: -10, duration: 0.5, ease: "power3.in" }, T.sim - 0.35)
-  .fromTo("#scr1", { y: 0 }, { y: -Y1 * S, duration: 0.95, ease: "power3.inOut" }, T.phone + 0.55);
+/* ---- 3 and 4. the phone ---- */
+const stage = buildStage($("#stage"), [$("#t1"), $("#t2")]);
+const { phone, light, haze } = stage.state, [scr1, scr2] = stage.screens;
+const TEAL = { r: 0, g: 0.3, b: 0.32 }, BLUE = { r: 0, g: 0.13, b: 0.36 };
+gl.set(phone, { show: 1 }, T.phone - 0.12)
+  .set(scr1, { alpha: 1 }, T.phone - 0.12)
+  // Edge first: only the titanium catches light. Then it turns and pulls back.
+  .fromTo(phone, { x: 40, y: -210, z: 1250, rx: 5, ry: -84, rz: 13 }, { x: 372, y: -26, z: 0, rx: 3, ry: -25, rz: 3.5, duration: 1.95, ease: "power3.inOut" }, T.phone - 0.1)
+  .to(phone, { ry: -17, rz: 2.4, duration: 2.05, ease: "sine.inOut" }, T.phone + 1.85)
+  .fromTo(light, { turn: 62, k: 0 }, { turn: 0, duration: 2.3, ease: "power2.inOut" }, T.phone - 0.1)
+  .to(light, { k: 1, duration: 0.6, ease: "power2.out" }, T.phone - 0.1)
+  .to(light, { turn: 14, duration: 1.4, ease: "sine.inOut" }, T.phone + 2.2)
+  .fromTo(haze, { x: 0.72, y: 0.52, r: 0.5, k: 0, color: TEAL }, { k: 1.05, r: 0.78, duration: 1.7, ease: "power2.inOut" }, T.phone + 0.45)
+  .fromTo(scr1, { on: 0 }, { on: 1, duration: 0.7, ease: "power2.inOut" }, T.phone + 0.8)
+  .fromTo(scr1, { scroll: 0 }, { scroll: 330, duration: 1.25, ease: "power3.inOut" }, T.phone + 1.0)
+  // Across to the other side for the second screen.
+  .to(phone, { x: -350, ry: 23, rz: -3.2, duration: 1.25, ease: "power3.inOut" }, T.auto - 0.15)
+  .to(phone, { ry: 15, rz: -2.2, duration: 1.95, ease: "sine.inOut" }, T.auto + 1.1)
+  .to(light, { turn: 24, duration: 1.4, ease: "power2.inOut" }, T.auto - 0.15)
+  .to(haze, { x: 0.27, duration: 1.25, ease: "power3.inOut" }, T.auto - 0.15)
+  .to(haze.color, { ...BLUE, duration: 1.2, ease: "sine.inOut" }, T.auto - 0.1)
+  // Falls away into the dark.
+  .to(phone, { z: -5200, y: 260, x: 0, rx: 26, duration: 0.8, ease: "power3.in" }, T.sim - 0.6)
+  .to(light, { k: 0, duration: 0.35, ease: "power1.in" }, T.sim - 0.2)
+  .to(haze, { k: 0, duration: 0.6, ease: "power2.in" }, T.sim - 0.55)
+  .set(phone, { show: 0 }, T.sim + 0.2)
+  .set(phone, { show: 0 }, T.end);
 
-const GROW = 1.3;
-const dim = (id, at) => tl.fromTo(id, { filter: "blur(0px) brightness(1)" }, { filter: "blur(7px) brightness(0.62)", duration: 0.5, ease: "power2.inOut" }, at);
+/** Cards leave their place in the screen and stack in front of it. `ys` are from the phone's centre, up. */
+function fan(index, screen, rects, ys, scroll, at, out, side, step) {
+  gl.to(screen, { soft: 1, duration: 0.7, ease: "power2.inOut" }, at);
+  rects.forEach(([x, y, w, h], i) => {
+    const c = stage.card(index, x, y, w, h, 1.36, scroll), t = at + i * step, odd = i % 2;
+    gl.set(c.state, { show: 1 }, t)
+      .to(c.state, { x: side * (6 + odd * 22), y: ys[i], z: 112 + odd * 46, s: 1, rz: 0, duration: 1.15, ease: "power4.out" }, t)
+      .to(c.state, { shadow: 1, duration: 0.6 }, t)
+      .to(c.state, { x: c.home.x, y: c.home.y, z: c.home.z, s: c.home.s, shadow: 0, duration: 0.5, ease: "power3.inOut" }, out + i * 0.03)
+      .set(c.state, { show: 0 }, out + i * 0.03 + 0.5);
+  });
+  gl.to(screen, { soft: 0, duration: 0.45, ease: "power2.inOut" }, out + 0.12);
+}
+fan(0, scr1, [[83, 679, 617, 263], [70, 971, 642, 133], [70, 1121, 642, 134], [70, 1273, 642, 133]],
+  [188, 12, -114, -240], 330, T.phone + 2.05, T.auto - 0.45, -1, 0.1);
+gl.set(scr2, { scroll: 330 }, 0).to(scr2, { alpha: 1, duration: 0.3, ease: "none" }, T.auto + 0.3).set(scr1, { alpha: 0 }, T.auto + 0.62);
+fan(1, scr2, [[70, 563, 642, 182], [70, 946, 642, 122], [70, 1073, 642, 116], [70, 1193, 642, 116], [70, 1312, 642, 122]],
+  [219, 85, -26, -137, -248], 330, T.auto + 1.05, T.sim - 0.55, 1, 0.14);
 
 function heads(id, at, out) {
-  const lines = $$(`${id} .line`);
-  tl.fromTo(`${id} .eyebrow`, { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.5, ease: "power3.out" }, at)
-    .fromTo(lines, { opacity: 0, y: 70, filter: "blur(16px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.65, ease: "power4.out", stagger: 0.11 }, at + 0.08)
-    .to([`${id} .eyebrow`, ...lines], { opacity: 0, x: -90, filter: "blur(12px)", duration: 0.28, ease: "power2.in", stagger: 0.03 }, out);
+  const parts = $$(`${id} .eyebrow, ${id} .line`);
+  tl.fromTo(parts, { opacity: 0, y: 34, filter: "blur(12px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.95, ease: "power3.out", stagger: 0.13 }, at)
+    .to(parts, { opacity: 0, y: -18, filter: "blur(10px)", duration: 0.4, ease: "power2.in", stagger: 0.03 }, out);
 }
-heads("#copy1", T.phone + 0.62, T.auto - 0.15);
-heads("#copy2", T.auto + 0.35, T.sim - 0.4);
+heads("#copy1", T.phone + 1.35, T.auto - 0.4);
+heads("#copy2", T.auto + 0.75, T.sim - 0.6);
 
-/** Cards leave their place in the screen and stack at `ys` (rig px), in front of it. */
-function fan(cards, ys, at, { step = 0.09, out }) {
-  cards.forEach((c, i) => {
-    const t = at + i * step, side = i % 2 ? 1 : -1;
-    tl.set(c, { opacity: 1 }, t)
-      .to(c, { scale: 1, x: 260 - c.home.x + side * 16 - 34, y: ys[i] - c.home.y, z: 120 + (i % 2) * 40, rotationZ: side * 0.9, duration: 0.85, ease: "expo.out" }, t)
-      .to(c, { x: "-=1500", rotationZ: -7, duration: 0.5, ease: "power3.in" }, out + i * 0.035);
-  });
-}
-const d = "service-digitize.webp", a = "service-automate.webp";
-const inbox = [lift(d, 83, 679, 617, 263, GROW, Y1), lift(d, 70, 971, 642, 133, GROW, Y1), lift(d, 70, 1121, 642, 134, GROW, Y1), lift(d, 70, 1273, 642, 133, GROW, Y1)];
-dim("#scr1", T.phone + 1.5);
-tl.to("#glass", { backgroundColor: "#9e9890", duration: 0.5, ease: "power2.inOut" }, T.phone + 1.5);
-fan(inbox, [240, 440, 580, 720], T.phone + 1.5, { out: T.auto - 0.3 });
-
-tl.set("#scr2", { opacity: 1 }, T.auto + 0.12);
-dim("#scr2", T.auto + 0.75);
-const run = [lift(a, 70, 563, 642, 182, GROW, Y2), lift(a, 70, 946, 642, 122, GROW, Y2), lift(a, 70, 1073, 642, 116, GROW, Y2), lift(a, 70, 1193, 642, 116, GROW, Y2), lift(a, 70, 1312, 642, 122, GROW, Y2)];
-fan(run, [200, 356, 474, 592, 712], T.auto + 0.75, { step: 0.17, out: T.sim - 0.42 });
-
-/* ---- 4. the live simulator: tangle, then one route ---- */
-const frames = Array.from({ length: 99 }, (_, i) => {
+/* ---- 5. the live simulator under one pool of light ---- */
+const COUNT = 198;
+const frames = Array.from({ length: COUNT }, (_, i) => {
   const im = new Image();
   im.src = `assets/sim/f_${String(i).padStart(3, "0")}.png`;
   $("#simframes").append(im);
@@ -99,49 +112,57 @@ const frames = Array.from({ length: 99 }, (_, i) => {
 const simCtx = $("#sim").getContext("2d");
 let shown = -1;
 function drawSim(t) {
-  const i = Math.max(0, Math.min(98, Math.round((t - T.sim) * 30)));
+  const i = Math.max(0, Math.min(COUNT - 1, Math.round((t - T.sim) * FPS)));
   if (i === shown || !frames[i].complete) return;
   shown = i;
   simCtx.clearRect(0, 0, 1428, 960);
   simCtx.drawImage(frames[i], 0, 0, 1428, 960);
 }
-gsap.set("#sim", { opacity: 0 });
-tl.set("#sim", { opacity: 1 }, T.sim)
-  .fromTo("#sim", { y: 1000, scale: 1.25 }, { y: 0, scale: 1, duration: 0.9, ease: "expo.out" }, T.sim)
-  .to("#sim", { scale: 2.8, y: 240, duration: 0.4, ease: "power3.in" }, T.bird - 0.4)
-  .set("#sim", { opacity: 0 }, T.bird)
-  .to("#chip", { opacity: 0, duration: 0.25 }, T.sim - 0.2)
-  .fromTo("#sc1", { opacity: 0, y: 60, filter: "blur(16px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.55, ease: "power4.out" }, T.sim + 0.18)
-  .to("#sc1", { opacity: 0, y: -50, filter: "blur(12px)", duration: 0.24, ease: "power2.in" }, T.sim + 1.25)
-  .fromTo("#sc2", { opacity: 0, y: 60, filter: "blur(16px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.55, ease: "power4.out" }, T.sim + 1.45)
-  .to("#sc2", { opacity: 0, filter: "blur(12px)", duration: 0.22, ease: "power2.in" }, T.bird - 0.25);
+tl.fromTo("#simwrap", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "power2.out" }, T.sim - 0.05)
+  .fromTo("#simwrap", { "--lx": "50%" }, { "--lx": "34%", duration: 1.2, ease: "sine.inOut" }, T.sim)
+  .to("#simwrap", { "--lx": "66%", duration: 1.45, ease: "sine.inOut" }, T.sim + 1.25)
+  .fromTo("#sim", { scale: 1.42, y: 150 }, { scale: 1, y: 0, duration: 1.5, ease: "power4.out" }, T.sim - 0.05)
+  .to("#sim", { scale: 1.05, duration: 1.4, ease: "sine.in" }, T.sim + 1.45)
+  .to("#simwrap", { opacity: 0, duration: 0.42, ease: "power2.in" }, T.bird - 0.42)
+  .fromTo("#sc1", { opacity: 0, y: 34, filter: "blur(12px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.8, ease: "power3.out" }, T.sim + 0.12)
+  .to("#sc1", { opacity: 0, y: -18, filter: "blur(10px)", duration: 0.35, ease: "power2.in" }, T.sim + 1.12)
+  .fromTo("#sc2", { opacity: 0, y: 34, filter: "blur(12px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.8, ease: "power3.out" }, T.sim + 1.42)
+  .to("#sc2", { opacity: 0, filter: "blur(10px)", duration: 0.35, ease: "power2.in" }, T.bird - 0.42);
 
-/* ---- 5. the kingfisher in front of the word ---- */
-const big = split($("#big"), "SMARTER", "");
-tl.fromTo(big, { opacity: 0, x: (i) => 520 + i * 190, z: 520, rotationY: -48, rotationZ: 8 },
-    { opacity: 1, x: 0, z: 0, rotationY: 0, rotationZ: 0, duration: 0.8, ease: "expo.out", stagger: 0.03 }, T.bird + 0.06)
-  .to(big, { opacity: 0, y: -60, filter: "blur(14px)", duration: 0.32, ease: "power2.in", stagger: 0.012 }, T.end - 0.12);
-const bird = $("#bird"), paintBird = buildKingfisher(bird);
-gsap.set(bird, { opacity: 0 });
-tl.set(bird, { opacity: 1 }, T.bird)
-  .fromTo(bird, { x: 420, y: -330, scale: 1.75, rotation: -7 }, { x: 40, y: -90, scale: 0.94, rotation: 0, transformOrigin: "50% 40%", duration: 1.15, ease: "expo.out" }, T.bird)
-  .to(bird, { x: -1750, y: -330, rotation: 7, duration: 0.75, ease: "power2.in" }, T.end - 0.3);
-const flap = { p: Math.PI * 0.25 };
-tl.fromTo(flap, { p: Math.PI * 0.25 }, { p: Math.PI * 7.2, duration: 2.6, ease: "none" }, T.bird);
+/* ---- 6. the kingfisher crosses and the word lights up behind it ---- */
+const bird = $("#bird"), paintBird = buildKingfisher(bird), flap = { p: 0 };
+tl.set("#bird, #big, #bigfade", { opacity: 1 }, T.bird)
+  .fromTo("#birdglow", { opacity: 0, x: 500 }, { opacity: 1, x: 0, duration: 1.2, ease: "power3.out" }, T.bird)
+  .fromTo("#big", { "--w": "112%" }, { "--w": "-4%", duration: 1.35, ease: "power2.inOut" }, T.bird + 0.05)
+  .fromTo("#big", { scale: 1.07 }, { scale: 1, duration: 2.3, ease: "power3.out" }, T.bird)
+  .fromTo(bird, { x: 1180, y: -210, scale: 1.32, rotation: -9, transformOrigin: "50% 40%" }, { x: 34, y: -74, scale: 0.96, rotation: 0, duration: 1.55, ease: "power3.out" }, T.bird)
+  .fromTo(flap, { p: Math.PI * 0.2 }, { p: Math.PI * 6.3, duration: 3, ease: "none" }, T.bird)
+  .to(bird, { x: -1750, y: -300, scale: 1.2, rotation: 6, duration: 0.85, ease: "power3.in" }, T.out - 0.62)
+  .to("#birdglow, #big, #bigfade", { opacity: 0, duration: 0.45, ease: "power2.in" }, T.out - 0.42);
 
-/* ---- 6. home again, then clear to plain ivory so the loop has no seam ---- */
-const words = [...split($("#tag"), "Same tools. Smarter work.", " ")];
-tl.set("#lockup", { x: 0, y: 0, scale: 1 }, T.end)
-  .set("#lmark", { opacity: 1 }, T.end)
-  .fromTo(FEATHERS, { opacity: 0, x: (i) => 260 - i * 12, y: (i) => 60 - i * 10, scale: 0.7 }, { opacity: 1, x: 0, y: 0, scale: 1, duration: 0.6, ease: "expo.out", stagger: 0.02, immediateRender: false }, T.end + 0.12)
-  .fromTo(LETTERS, { opacity: 0, y: 70, filter: "blur(12px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.5, ease: "power3.out", stagger: 0.03, immediateRender: false }, T.end + 0.25)
-  .fromTo(words, { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.35, stagger: 0.08, ease: "power2.out" }, T.end + 0.55)
-  .to(["#lockup", "#tag"], { opacity: 0, duration: 0.22, ease: "power1.in" }, 15.12);
+/* ---- 7. its wake becomes the light that lights the logo ---- */
+const tag = $("#tag");
+tag.innerHTML = "Same tools. Smarter work.".split(" ").map((w, i, a) => `<span class="w">${w}${i < a.length - 1 ? " " : ""}</span>`).join("");
+const letters = "#lockup .letter", feathers = "#lmark .feather";
+tl.fromTo("#streak", { opacity: 0, scaleX: 0.25, x: 500 }, { opacity: 1, scaleX: 1, x: -60, duration: 0.42, ease: "power3.out" }, T.out - 0.2)
+  .to("#streak", { scaleX: 0.1, scaleY: 0.5, x: -350, duration: 0.5, ease: "power3.inOut" }, T.out + 0.2)
+  .to("#streak", { opacity: 0, duration: 0.3, ease: "power2.in" }, T.out + 0.45)
+  .set("#lockup", { opacity: 1 }, T.out + 0.4)
+  .fromTo("#lmark", { filter: "brightness(3) blur(16px)" }, { filter: "brightness(1) blur(0px)", duration: 0.9, ease: "power3.out" }, T.out + 0.45)
+  .fromTo(feathers, { opacity: 0, scale: 0.86, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.8, ease: "power3.out", stagger: 0.025 }, T.out + 0.45)
+  .fromTo(letters, { opacity: 0, x: -46, filter: "blur(16px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.95, ease: "power3.out", stagger: 0.045 }, T.out + 0.62)
+  .fromTo("#halo", { opacity: 0, scale: 0.8 }, { opacity: 0.6, scale: 1.15, duration: 1.4, ease: "power2.out", immediateRender: false }, T.out + 0.5)
+  .fromTo("#sheen", { "--g": "-20%" }, { "--g": "120%", duration: 1.3, ease: "sine.inOut" }, T.out + 1.35)
+  .fromTo("#tag .w", { opacity: 0, y: 16, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.7, ease: "power3.out", stagger: 0.12 }, T.out + 1.25)
+  .to("#veil", { opacity: 1, duration: 0.55, ease: "power2.inOut" }, T.end - 0.6);
 
 tl.eventCallback("onUpdate", () => {
   const t = tl.time();
-  drawSim(t);
-  if (t >= T.bird - 0.1 && t <= T.end + 0.6) paintBird(0, true, flap.p, 1);
+  const staged = t >= T.phone - 0.3 && t <= T.sim + 0.3;
+  $("#stage").style.opacity = staged ? 1 : 0;
+  if (staged) stage.frame(gl, t, FPS);
+  if (t >= T.sim - 0.2 && t <= T.bird) drawSim(t);
+  if (t >= T.bird - 0.1 && t <= T.out + 0.5) paintBird(0, true, flap.p, 1);
 });
 
 window.__timelines = window.__timelines || {};

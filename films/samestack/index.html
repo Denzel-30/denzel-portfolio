@@ -5,155 +5,178 @@
     <title>SameStack cover film</title>
     <script src="assets/gsap.min.js"></script>
     <script src="assets/kingfisher.js"></script>
+    <script src="assets/stage.js"></script>
     <style>
       @font-face { font-family: Geist; src: url(assets/geist.woff2); font-weight: 100 900; }
-      @font-face { font-family: GeistMono; src: url(assets/mono.woff2); }
       * { margin: 0; padding: 0; box-sizing: border-box; }
-      html, body { width: 1600px; height: 1000px; overflow: hidden; background: #fff5e8; }
-      #root { position: relative; width: 1600px; height: 1000px; overflow: hidden; font-family: Geist, sans-serif; color: #003d43; }
+      html, body { width: 1600px; height: 1000px; overflow: hidden; background: #000; }
+      #root { position: relative; width: 1600px; height: 1000px; overflow: hidden; background: #000; font-family: Geist, sans-serif; color: #f5f5f7; }
       .abs { position: absolute; }
       .fill { position: absolute; inset: 0; }
+      #stage { width: 1600px; height: 1000px; }
 
-      /* Grounds: one per beat, flooded over each other. */
-      #g-ivory { background: radial-gradient(1100px 760px at 50% 42%, #fffaf2, #fff1df 70%, #fbe6cd); }
-      #g-petrol { background: radial-gradient(980px 820px at 74% 38%, #0b7f82, #04555b 42%, #00343a 78%, #00272c); }
-      #g-orange { background: radial-gradient(900px 640px at 56% 46%, #ff8a35, #ff6200 38%, #b93d00 74%, #7a2600); }
+      /* Macro shots: a barely lit plate, and the same plate seen through a moving bar of light. */
+      .macro { overflow: hidden; opacity: 0; }
+      .macro .cam { position: absolute; left: 0; top: 0; width: 1536px; height: 1024px; }
+      .macro img { position: absolute; inset: 0; width: 100%; height: 100%; }
+      .macro .dark { filter: brightness(0.1) saturate(0.7); }
+      .macro .lit { filter: contrast(1.12) saturate(1.08) brightness(1.06); }
+      .macro .edge { background: radial-gradient(75% 78% at 50% 50%, transparent 42%, #000 100%); }
+      #m1 .lit { filter: brightness(1.5) contrast(1.1) saturate(1.1); -webkit-mask-image: linear-gradient(112deg, transparent calc(var(--p) - 24%), #000 calc(var(--p) - 4%), rgba(0, 0, 0, 0.55) calc(var(--p) + 8%), transparent calc(var(--p) + 30%)); }
+      #m2 .lit { -webkit-mask-image: radial-gradient(circle at var(--x) 53%, #000 0, rgba(0, 0, 0, 0.8) 9%, transparent var(--r)); }
+      #iris { left: 440px; top: 472px; width: 160px; height: 160px; border-radius: 50%; mix-blend-mode: screen; background: radial-gradient(circle, rgba(255, 150, 40, 0.95), rgba(255, 98, 0, 0.35) 34%, transparent 68%); }
 
-      #lockup { left: 300px; top: 396px; width: 1000px; }
-      #lockup svg { display: block; width: 100%; overflow: visible; }
-      #tag { left: 0; right: 0; top: 642px; text-align: center; font-size: 54px; font-weight: 480; letter-spacing: -0.045em; }
-      .w { display: inline-block; white-space: pre; }
+      /* The mark, with light moving inside it. */
+      #emblem { left: 600px; top: 292px; width: 400px; height: 415px; }
+      #emblem svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+      #trace path { fill: none; stroke: #dffcff; stroke-width: 5; stroke-dasharray: 1; stroke-dashoffset: 1; }
+      #heat { -webkit-mask: url(assets/mark.svg) 0 0 / 100% 100% no-repeat; overflow: hidden; background: #021a2a; }
+      #heat i { position: absolute; border-radius: 50%; filter: blur(34px); }
+      #halo { left: 200px; top: -100px; width: 1200px; height: 1200px; background: radial-gradient(circle, rgba(0, 184, 184, 0.3), rgba(0, 84, 166, 0.12) 38%, transparent 66%); }
 
-      .mark-ivory path { fill: #fff5e8; }
-      #chip { left: 92px; top: 84px; width: 92px; }
-      #chip svg { display: block; width: 100%; overflow: visible; }
+      .copy { top: 366px; }
+      .eyebrow { font-size: 38px; line-height: 1; font-weight: 600; letter-spacing: -0.03em; color: #42d9d6; }
+      .head { margin-top: 22px; font-size: 120px; line-height: 1; font-weight: 640; letter-spacing: -0.06em; }
+      .line { display: block; white-space: nowrap; padding: 0 0.08em 0.1em 0; margin-bottom: -0.1em; }
+      .hi { background: linear-gradient(96deg, #8ffaf3, #1cc4cf 62%, #2b8fe0); -webkit-background-clip: text; color: transparent; }
 
-      .copy { left: 92px; top: 366px; width: 700px; color: #fff5e8; }
-      .eyebrow { font: 400 30px/1 GeistMono, monospace; letter-spacing: 0.08em; text-transform: uppercase; color: #5fe3df; }
-      .head { margin-top: 30px; font-size: 128px; line-height: 0.98; font-weight: 560; letter-spacing: -0.065em; }
-      .head .line { display: block; white-space: nowrap; }
-      .head .hi { color: #5fe3df; }
-
-      #stage { perspective: 2200px; perspective-origin: 60% 45%; }
-      #rig { left: 900px; top: 96px; width: 520px; height: 1108px; transform-style: preserve-3d; }
-      #phone { inset: 0; border-radius: 82px; background: #061c1f; padding: 13px;
-        box-shadow: 0 0 0 2px #6fa5a5, 0 0 0 5px #0d3034, 0 60px 120px rgba(0, 18, 21, 0.6); }
-      #glass { position: relative; width: 494px; height: 1082px; border-radius: 70px; overflow: hidden; background: #fff5e8; }
-      #glass img { position: absolute; left: 0; top: 0; width: 494px; }
-      #island { left: 50%; top: 15px; width: 138px; height: 38px; margin-left: -69px; border-radius: 20px; background: #04090a; }
-      .lift { background-repeat: no-repeat; border-radius: 22px;
-        box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.55), 0 34px 60px rgba(0, 22, 26, 0.42); }
-
-      #sim { left: 150px; top: 178px; width: 1300px; height: 874px; }
-      #simcopy { left: 0; right: 0; top: 74px; text-align: center; color: #fff5e8; }
+      #simwrap { -webkit-mask-image: radial-gradient(1000px 640px at var(--lx) 56%, #000 36%, rgba(0, 0, 0, 0.5) 66%, transparent 100%); }
+      #sim { left: 110px; top: 170px; width: 1380px; height: 928px; filter: brightness(0.93) contrast(1.06); }
+      #simcopy { left: 0; right: 0; top: 74px; text-align: center; }
       #simcopy .head { margin: 0; font-size: 112px; }
-      #simcopy .line { left: 0; right: 0; top: 0; }
+      #simcopy .line { position: absolute; left: 0; right: 0; top: 0; }
+      #simcopy .hi { left: 430px; right: 430px; }
 
-      #big { left: 0; right: 0; top: 104px; text-align: center; font-size: 326px; line-height: 1; font-weight: 800; letter-spacing: -0.06em; white-space: nowrap; perspective: 1500px; }
-      #big .w { padding: 0 0.035em; margin: 0 -0.035em; background: linear-gradient(180deg, #fff 30%, #ffd2b0 88%); -webkit-background-clip: text; color: transparent; }
-      #bird { left: 0; top: 0; width: 1536px; height: 1536px; }
+      #big { left: 0; right: 0; top: 118px; text-align: center; font-size: 404px; line-height: 1.1; font-weight: 700; letter-spacing: -0.07em; white-space: nowrap; }
+      #big span { padding-right: 0.07em; -webkit-background-clip: text; color: transparent;
+        background-image: linear-gradient(90deg, #101416 calc(var(--w) - 14%), #bffcff calc(var(--w) - 4%), #fff var(--w), #f5f5f7 100%); }
+      #bigfade { left: 0; right: 0; top: 330px; height: 340px; background: linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.82) 72%, transparent); }
+      #birdglow { left: 250px; top: 120px; width: 1100px; height: 860px; background: radial-gradient(closest-side, rgba(0, 160, 170, 0.42), rgba(0, 60, 100, 0.16) 56%, transparent); }
+      #bird { left: 0; top: 0; width: 1536px; height: 1536px; filter: contrast(1.08) saturate(1.06); }
       #bird img { position: absolute; left: 0; top: 0; width: 1536px; }
       #bird canvas { position: absolute; left: 0; top: 0; width: 1536px; height: 1536px; }
+
+      #streak { left: -200px; top: 496px; width: 2000px; height: 7px; border-radius: 50%; background: radial-gradient(closest-side, #fff, #7ff5ef 34%, rgba(0, 184, 184, 0.35) 66%, transparent); box-shadow: 0 0 70px 12px rgba(60, 220, 220, 0.6); }
+      #lockup { left: 335px; top: 366px; width: 930px; }
+      #lockup svg { display: block; width: 100%; overflow: visible; }
+      #sheen { -webkit-mask: url(assets/logo-mask.svg) 0 0 / 100% 100% no-repeat; background: linear-gradient(100deg, transparent calc(var(--g) - 12%), rgba(190, 255, 255, 0.95) var(--g), transparent calc(var(--g) + 12%)); }
+      #tag { left: 0; right: 0; top: 634px; text-align: center; font-size: 58px; font-weight: 560; letter-spacing: -0.045em; color: #a1a1a6; }
+      #tag .w { display: inline-block; white-space: pre; }
       #simframes { display: none; }
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="15.4" data-width="1600" data-height="1000" data-fps="30" data-motion-blur="on" data-motion-blur-shutter="200" data-motion-blur-events="on">
-      <div id="g-ivory" class="fill"></div>
-      <div id="g-petrol" class="fill"></div>
-      <div id="g-orange" class="fill"></div>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="20.6" data-width="1600" data-height="1000" data-fps="60">
+      <canvas id="stage" class="abs" width="1600" height="1000"></canvas>
 
-      <div id="lockup" class="abs"><svg viewBox="0 0 2140 456">
-<g id="lmark">
-<g transform="translate(15 15) scale(.50)">
+      <div id="m1" class="macro fill"><div class="cam"><img class="dark" src="assets/plate.jpg" alt="" /><img class="lit" src="assets/plate.jpg" alt="" /></div><div class="edge fill"></div></div>
+      <div id="m2" class="macro fill"><div class="cam"><img class="dark" src="assets/plate.jpg" alt="" /><img class="lit" src="assets/plate.jpg" alt="" /><div id="iris" class="abs"></div></div><div class="edge fill"></div></div>
+
+      <div id="halo" class="abs"></div>
+      <div id="emblem" class="abs">
+        <div id="heat" class="fill"><i></i><i></i><i></i><i></i><i></i></div>
+        <svg id="solid" viewBox="0 0 440 456"><g transform="translate(15 15) scale(.50)">
 <g transform="translate(-213 -161)" class="markart">
-<g class="feather"><path fill="#003D43" fill-rule="evenodd" d="M460 171 C445 355 740 458 754 636 C691 553 554 545 465 475 C363 397 355 307 460 171 Z"/></g>
+<g class="feather"><path fill="#f5f5f7" fill-rule="evenodd" d="M460 171 C445 355 740 458 754 636 C691 553 554 545 465 475 C363 397 355 307 460 171 Z"/></g>
 <g class="feather"><path fill="#00B8B8" fill-rule="evenodd" d="M292 271 C429 477 638 456 754 636 C645 563 432 630 332 487 Q270 407 292 271Z"/></g>
 <g class="feather"><path fill="#0054A6" fill-rule="evenodd" d="M257 439 C407 606 626 534 754 636 C608 557 420 649 551 709 C369 653 244 618 257 439Z"/></g>
-<g class="feather"><path fill="#003D43" fill-rule="evenodd" d="M289 625 C409 718 599 675 649 763 Q668 804 626 826 C450 765 340 783 289 625Z"/></g>
+<g class="feather"><path fill="#f5f5f7" fill-rule="evenodd" d="M289 625 C409 718 599 675 649 763 Q668 804 626 826 C450 765 340 783 289 625Z"/></g>
 <g class="feather"><path fill="#00B8B8" fill-rule="evenodd" d="M223 913 C379 853 441 769 626 826 C506 819 366 929 223 913Z"/></g>
-<g class="feather"><path fill="#003D43" fill-rule="evenodd" d="M351 894 C456 843 488 778 626 826 Q554 834 498 864 Q453 865 351 894Z"/></g>
-<g class="feather"><path fill="#003D43" fill-rule="evenodd" d="M364 1003 Q453 864 626 826 C522 851 456 979 364 1003Z"/></g>
+<g class="feather"><path fill="#f5f5f7" fill-rule="evenodd" d="M351 894 C456 843 488 778 626 826 Q554 834 498 864 Q453 865 351 894Z"/></g>
+<g class="feather"><path fill="#f5f5f7" fill-rule="evenodd" d="M364 1003 Q453 864 626 826 C522 851 456 979 364 1003Z"/></g>
 <g class="feather"><path fill="#0054A6" fill-rule="evenodd" d="M241 1000 C436 901 429 827 626 826 C486 866 379 1006 241 1000Z"/></g>
 <g class="feather"><path fill="#FF6200" fill-rule="evenodd" d="M471 958 C552 812 681 896 714 790 C780 755 910 795 979 857 C785 737 719 963 471 958Z"/></g>
-<g class="feather"><path fill="#003D43" fill-rule="evenodd" d="M1083 957 L971 814 C944 700 874 628 770 577 L815 639 L773 613 L796 663 C718 618 597 618 600 664 C605 704 742 726 711 798 C785 758 902 789 981 858 Z M721 697 Q750 696 787 714 L776 695 Q831 709 877 758 Q884 794 918 782 L982 858 C878 763 814 833 721 697Z M909 746 Q892 771 918 761Z"/></g>
+<g class="feather"><path fill="#f5f5f7" fill-rule="evenodd" d="M1083 957 L971 814 C944 700 874 628 770 577 L815 639 L773 613 L796 663 C718 618 597 618 600 664 C605 704 742 726 711 798 C785 758 902 789 981 858 Z M721 697 Q750 696 787 714 L776 695 Q831 709 877 758 Q884 794 918 782 L982 858 C878 763 814 833 721 697Z M909 746 Q892 771 918 761Z"/></g>
 <g class="feather"><path fill="#00B8B8" fill-rule="evenodd" d="M828 616 Q948 693 971 814 Q914 742 881 668 L894 696 Z"/></g>
 </g>
 </g>
+</svg>
+        <svg id="trace" viewBox="0 0 440 456"><g transform="translate(15 15) scale(.50)">
+<g transform="translate(-213 -161)" class="markart">
+<g class="feather"><path fill="#f5f5f7" fill-rule="evenodd" d="M460 171 C445 355 740 458 754 636 C691 553 554 545 465 475 C363 397 355 307 460 171 Z"/></g>
+<g class="feather"><path fill="#00B8B8" fill-rule="evenodd" d="M292 271 C429 477 638 456 754 636 C645 563 432 630 332 487 Q270 407 292 271Z"/></g>
+<g class="feather"><path fill="#0054A6" fill-rule="evenodd" d="M257 439 C407 606 626 534 754 636 C608 557 420 649 551 709 C369 653 244 618 257 439Z"/></g>
+<g class="feather"><path fill="#f5f5f7" fill-rule="evenodd" d="M289 625 C409 718 599 675 649 763 Q668 804 626 826 C450 765 340 783 289 625Z"/></g>
+<g class="feather"><path fill="#00B8B8" fill-rule="evenodd" d="M223 913 C379 853 441 769 626 826 C506 819 366 929 223 913Z"/></g>
+<g class="feather"><path fill="#f5f5f7" fill-rule="evenodd" d="M351 894 C456 843 488 778 626 826 Q554 834 498 864 Q453 865 351 894Z"/></g>
+<g class="feather"><path fill="#f5f5f7" fill-rule="evenodd" d="M364 1003 Q453 864 626 826 C522 851 456 979 364 1003Z"/></g>
+<g class="feather"><path fill="#0054A6" fill-rule="evenodd" d="M241 1000 C436 901 429 827 626 826 C486 866 379 1006 241 1000Z"/></g>
+<g class="feather"><path fill="#FF6200" fill-rule="evenodd" d="M471 958 C552 812 681 896 714 790 C780 755 910 795 979 857 C785 737 719 963 471 958Z"/></g>
+<g class="feather"><path fill="#f5f5f7" fill-rule="evenodd" d="M1083 957 L971 814 C944 700 874 628 770 577 L815 639 L773 613 L796 663 C718 618 597 618 600 664 C605 704 742 726 711 798 C785 758 902 789 981 858 Z M721 697 Q750 696 787 714 L776 695 Q831 709 877 758 Q884 794 918 782 L982 858 C878 763 814 833 721 697Z M909 746 Q892 771 918 761Z"/></g>
+<g class="feather"><path fill="#00B8B8" fill-rule="evenodd" d="M828 616 Q948 693 971 814 Q914 742 881 668 L894 696 Z"/></g>
+</g>
+</g>
+</svg>
+      </div>
 
+      <div id="copy1" class="copy abs" style="left: 96px"><div class="eyebrow">Digitize</div><div class="head"><span class="line">Messy inbox.</span><span class="line hi">Sorted.</span></div></div>
+      <div id="copy2" class="copy abs" style="left: 852px"><div class="eyebrow">Automate</div><div class="head"><span class="line">Handoffs.</span><span class="line hi">Automated.</span></div></div>
+
+      <div id="simwrap" class="fill"><canvas id="sim" class="abs" width="1428" height="960"></canvas></div>
+      <div id="simcopy" class="abs"><div class="head"><span class="line" id="sc1">Nine copy-pastes.</span><span class="line hi" id="sc2">One route.</span></div></div>
+
+      <div id="birdglow" class="abs"></div>
+      <div id="big" class="abs"><span>Smarter.</span></div>
+      <div id="bigfade" class="abs"></div>
+      <div id="bird" class="abs" data-layout-allow-overflow><img src="assets/glide.webp" alt="" /></div>
+
+      <div id="streak" class="abs"></div>
+      <div id="lockup" class="abs"><svg viewBox="0 0 2140 456">
+<g id="lmark"><g transform="translate(15 15) scale(.50)">
+<g transform="translate(-213 -161)" class="markart">
+<g class="feather"><path fill="#f5f5f7" fill-rule="evenodd" d="M460 171 C445 355 740 458 754 636 C691 553 554 545 465 475 C363 397 355 307 460 171 Z"/></g>
+<g class="feather"><path fill="#00B8B8" fill-rule="evenodd" d="M292 271 C429 477 638 456 754 636 C645 563 432 630 332 487 Q270 407 292 271Z"/></g>
+<g class="feather"><path fill="#0054A6" fill-rule="evenodd" d="M257 439 C407 606 626 534 754 636 C608 557 420 649 551 709 C369 653 244 618 257 439Z"/></g>
+<g class="feather"><path fill="#f5f5f7" fill-rule="evenodd" d="M289 625 C409 718 599 675 649 763 Q668 804 626 826 C450 765 340 783 289 625Z"/></g>
+<g class="feather"><path fill="#00B8B8" fill-rule="evenodd" d="M223 913 C379 853 441 769 626 826 C506 819 366 929 223 913Z"/></g>
+<g class="feather"><path fill="#f5f5f7" fill-rule="evenodd" d="M351 894 C456 843 488 778 626 826 Q554 834 498 864 Q453 865 351 894Z"/></g>
+<g class="feather"><path fill="#f5f5f7" fill-rule="evenodd" d="M364 1003 Q453 864 626 826 C522 851 456 979 364 1003Z"/></g>
+<g class="feather"><path fill="#0054A6" fill-rule="evenodd" d="M241 1000 C436 901 429 827 626 826 C486 866 379 1006 241 1000Z"/></g>
+<g class="feather"><path fill="#FF6200" fill-rule="evenodd" d="M471 958 C552 812 681 896 714 790 C780 755 910 795 979 857 C785 737 719 963 471 958Z"/></g>
+<g class="feather"><path fill="#f5f5f7" fill-rule="evenodd" d="M1083 957 L971 814 C944 700 874 628 770 577 L815 639 L773 613 L796 663 C718 618 597 618 600 664 C605 704 742 726 711 798 C785 758 902 789 981 858 Z M721 697 Q750 696 787 714 L776 695 Q831 709 877 758 Q884 794 918 782 L982 858 C878 763 814 833 721 697Z M909 746 Q892 771 918 761Z"/></g>
+<g class="feather"><path fill="#00B8B8" fill-rule="evenodd" d="M828 616 Q948 693 971 814 Q914 742 881 668 L894 696 Z"/></g>
+</g>
+</g>
 </g>
 <g transform="translate(485 105)">
 <g transform="translate(-703 -235)">
 <g transform="translate(0 0)">
-<g class="letter"><path fill="#003D43" fill-rule="evenodd" d="M876 278 L856 316 Q809 286 788 308 C754 345 892 348 892 411 C892 466 810 499 716 462 L730 404 Q780 462 813 431 C846 393 741 393 741 325 C741 272 810 240 876 278Z"/></g>
+<g class="letter"><path fill="#f5f5f7" fill-rule="evenodd" d="M876 278 L856 316 Q809 286 788 308 C754 345 892 348 892 411 C892 466 810 499 716 462 L730 404 Q780 462 813 431 C846 393 741 393 741 325 C741 272 810 240 876 278Z"/></g>
 </g>
 <g transform="translate(25 0)">
-<g class="letter"><path fill="#003D43" fill-rule="evenodd" d="M887 396 C899 311 1021 294 1017 383 L1017 438 Q1017 457 1029 471 L969 471 L965 455 C925 499 866 463 883 418 C893 391 928 380 966 378 C965 347 933 348 887 396Z M965 403 C917 405 930 462 965 436Z"/></g>
+<g class="letter"><path fill="#f5f5f7" fill-rule="evenodd" d="M887 396 C899 311 1021 294 1017 383 L1017 438 Q1017 457 1029 471 L969 471 L965 455 C925 499 866 463 883 418 C893 391 928 380 966 378 C965 347 933 348 887 396Z M965 403 C917 405 930 462 965 436Z"/></g>
 </g>
 <g transform="translate(40 0)">
-<g class="letter"><path fill="#003D43" fill-rule="evenodd" d="M1016 340 L1064 319 L1075 348 Q1125 293 1164 351 Q1191 311 1238 325 Q1272 334 1270 381 L1270 440 Q1270 456 1284 471 L1209 471 Q1221 456 1221 433 L1221 385 Q1221 342 1191 361 Q1178 369 1178 388 L1178 437 Q1178 457 1192 471 L1118 471 Q1130 457 1130 434 L1130 386 Q1130 348 1105 357 Q1083 362 1083 389 L1083 437 Q1083 459 1095 471 L1024 471 Q1034 454 1034 433 L1034 374 Q1034 352 1016 340Z"/></g>
+<g class="letter"><path fill="#f5f5f7" fill-rule="evenodd" d="M1016 340 L1064 319 L1075 348 Q1125 293 1164 351 Q1191 311 1238 325 Q1272 334 1270 381 L1270 440 Q1270 456 1284 471 L1209 471 Q1221 456 1221 433 L1221 385 Q1221 342 1191 361 Q1178 369 1178 388 L1178 437 Q1178 457 1192 471 L1118 471 Q1130 457 1130 434 L1130 386 Q1130 348 1105 357 Q1083 362 1083 389 L1083 437 Q1083 459 1095 471 L1024 471 Q1034 454 1034 433 L1034 374 Q1034 352 1016 340Z"/></g>
 </g>
 <g transform="translate(107 0)">
-<g class="letter"><path fill="#003D43" fill-rule="evenodd" d="M1387 387 L1284 413 Q1320 461 1387 404 L1371 460 C1296 503 1229 450 1236 392 C1244 298 1386 301 1387 387Z M1280 386 L1340 369 C1330 335 1283 349 1280 386Z"/></g>
+<g class="letter"><path fill="#f5f5f7" fill-rule="evenodd" d="M1387 387 L1284 413 Q1320 461 1387 404 L1371 460 C1296 503 1229 450 1236 392 C1244 298 1386 301 1387 387Z M1280 386 L1340 369 C1330 335 1283 349 1280 386Z"/></g>
 </g>
 <g transform="translate(795 0)">
-<g class="letter"><path fill="#003D43" fill-rule="evenodd" d="M876 278 L856 316 Q809 286 788 308 C754 345 892 348 892 411 C892 466 810 499 716 462 L730 404 Q780 462 813 431 C846 393 741 393 741 325 C741 272 810 240 876 278Z"/></g>
+<g class="letter"><path fill="#f5f5f7" fill-rule="evenodd" d="M876 278 L856 316 Q809 286 788 308 C754 345 892 348 892 411 C892 466 810 499 716 462 L730 404 Q780 462 813 431 C846 393 741 393 741 325 C741 272 810 240 876 278Z"/></g>
 </g>
 <g transform="translate(154 0)">
-<g class="letter"><path fill="#003D43" fill-rule="evenodd" d="M1528 353 L1581 278 L1591 278 L1591 327 L1650 327 L1635 359 L1591 359 L1591 411 Q1591 456 1635 436 Q1621 480 1581 475 Q1540 471 1540 427 L1540 359 L1528 359Z"/></g>
+<g class="letter"><path fill="#f5f5f7" fill-rule="evenodd" d="M1528 353 L1581 278 L1591 278 L1591 327 L1650 327 L1635 359 L1591 359 L1591 411 Q1591 456 1635 436 Q1621 480 1581 475 Q1540 471 1540 427 L1540 359 L1528 359Z"/></g>
 </g>
 <g transform="translate(949 0)">
-<g class="letter"><path fill="#003D43" fill-rule="evenodd" d="M887 396 C899 311 1021 294 1017 383 L1017 438 Q1017 457 1029 471 L969 471 L965 455 C925 499 866 463 883 418 C893 391 928 380 966 378 C965 347 933 348 887 396Z M965 403 C917 405 930 462 965 436Z"/></g>
+<g class="letter"><path fill="#f5f5f7" fill-rule="evenodd" d="M887 396 C899 311 1021 294 1017 383 L1017 438 Q1017 457 1029 471 L969 471 L965 455 C925 499 866 463 883 418 C893 391 928 380 966 378 C965 347 933 348 887 396Z M965 403 C917 405 930 462 965 436Z"/></g>
 </g>
 <g transform="translate(250 0)">
-<g class="letter"><path fill="#003D43" fill-rule="evenodd" d="M1878 336 L1864 378 C1811 310 1764 443 1831 439 Q1856 440 1880 422 L1870 460 C1783 510 1710 420 1767 351 Q1813 302 1878 336Z"/></g>
+<g class="letter"><path fill="#f5f5f7" fill-rule="evenodd" d="M1878 336 L1864 378 C1811 310 1764 443 1831 439 Q1856 440 1880 422 L1870 460 C1783 510 1710 420 1767 351 Q1813 302 1878 336Z"/></g>
 </g>
 <g transform="translate(276 0)">
-<g class="letter"><path fill="#003D43" fill-rule="evenodd" d="M1870 265 L1933 246 L1933 385 L1961 355 Q1974 340 1965 327 L2030 327 L1965 390 Q1987 399 2000 426 L2040 457 Q2000 491 1976 461 L1933 405 L1933 438 Q1933 454 1943 471 L1872 471 Q1883 456 1883 433 L1883 301 Q1883 280 1870 265Z"/></g>
+<g class="letter"><path fill="#f5f5f7" fill-rule="evenodd" d="M1870 265 L1933 246 L1933 385 L1961 355 Q1974 340 1965 327 L2030 327 L1965 390 Q1987 399 2000 426 L2040 457 Q2000 491 1976 461 L1933 405 L1933 438 Q1933 454 1943 471 L1872 471 Q1883 456 1883 433 L1883 301 Q1883 280 1870 265Z"/></g>
 </g>
 </g>
 </g>
 
 
-      </svg></div>
+      </svg><div id="sheen" class="fill"></div></div>
       <div id="tag" class="abs"></div>
+      <div id="veil" class="fill" style="background: #000"></div>
 
-      <div id="chip" class="abs"><svg viewBox="0 0 440 456" class="mark-ivory">
-<g transform="translate(15 15) scale(.50)">
-<g transform="translate(-213 -161)" class="markart">
-<g class="feather"><path fill="#003D43" fill-rule="evenodd" d="M460 171 C445 355 740 458 754 636 C691 553 554 545 465 475 C363 397 355 307 460 171 Z"/></g>
-<g class="feather"><path fill="#00B8B8" fill-rule="evenodd" d="M292 271 C429 477 638 456 754 636 C645 563 432 630 332 487 Q270 407 292 271Z"/></g>
-<g class="feather"><path fill="#0054A6" fill-rule="evenodd" d="M257 439 C407 606 626 534 754 636 C608 557 420 649 551 709 C369 653 244 618 257 439Z"/></g>
-<g class="feather"><path fill="#003D43" fill-rule="evenodd" d="M289 625 C409 718 599 675 649 763 Q668 804 626 826 C450 765 340 783 289 625Z"/></g>
-<g class="feather"><path fill="#00B8B8" fill-rule="evenodd" d="M223 913 C379 853 441 769 626 826 C506 819 366 929 223 913Z"/></g>
-<g class="feather"><path fill="#003D43" fill-rule="evenodd" d="M351 894 C456 843 488 778 626 826 Q554 834 498 864 Q453 865 351 894Z"/></g>
-<g class="feather"><path fill="#003D43" fill-rule="evenodd" d="M364 1003 Q453 864 626 826 C522 851 456 979 364 1003Z"/></g>
-<g class="feather"><path fill="#0054A6" fill-rule="evenodd" d="M241 1000 C436 901 429 827 626 826 C486 866 379 1006 241 1000Z"/></g>
-<g class="feather"><path fill="#FF6200" fill-rule="evenodd" d="M471 958 C552 812 681 896 714 790 C780 755 910 795 979 857 C785 737 719 963 471 958Z"/></g>
-<g class="feather"><path fill="#003D43" fill-rule="evenodd" d="M1083 957 L971 814 C944 700 874 628 770 577 L815 639 L773 613 L796 663 C718 618 597 618 600 664 C605 704 742 726 711 798 C785 758 902 789 981 858 Z M721 697 Q750 696 787 714 L776 695 Q831 709 877 758 Q884 794 918 782 L982 858 C878 763 814 833 721 697Z M909 746 Q892 771 918 761Z"/></g>
-<g class="feather"><path fill="#00B8B8" fill-rule="evenodd" d="M828 616 Q948 693 971 814 Q914 742 881 668 L894 696 Z"/></g>
-</g>
-</g>
-
-      </svg></div>
-
-      <div id="copy1" class="copy abs"><div class="eyebrow">Digitize</div><div class="head"><span class="line">Messy inbox,</span><span class="line hi">sorted.</span></div></div>
-      <div id="copy2" class="copy abs"><div class="eyebrow">Automate</div><div class="head"><span class="line">Handoffs,</span><span class="line hi">automated.</span></div></div>
-
-      <div id="stage" class="fill"><div id="rig" class="abs">
-        <div id="phone" class="abs"><div id="glass">
-          <img id="scr1" src="assets/service-digitize.webp" alt="" />
-          <img id="scr2" src="assets/service-automate.webp" alt="" />
-          <div id="island" class="abs"></div>
-        </div></div>
-      </div></div>
-
-      <canvas id="sim" class="abs" width="1428" height="960"></canvas>
-      <div id="simcopy" class="abs"><div class="head"><span class="line abs" id="sc1">Nine copy-pastes.</span><span class="line hi abs" id="sc2">One route.</span></div></div>
-
-      <div id="big" class="abs" data-layout-allow-overflow></div>
-      <div id="bird" class="abs" data-motion-blur="off" data-layout-allow-overflow><img src="assets/glide.webp" alt="" /></div>
       <div id="simframes"></div>
+      <img id="t1" src="assets/service-digitize.webp" alt="" hidden /><img id="t2" src="assets/service-automate.webp" alt="" hidden />
     </div>
     <script src="film.js"></script>
   </body>

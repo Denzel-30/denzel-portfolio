@@ -3,9 +3,17 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 R=../..
+DEMO=$R/public/demos/samestack
 mkdir -p assets
-cp $R/node_modules/gsap/dist/gsap.min.js $R/public/demos/samestack/{glide.webp,geist.woff2,mono.woff2} assets/
+cp $R/node_modules/gsap/dist/gsap.min.js $DEMO/{glide.webp,geist.woff2} assets/
 cp $R/public/images/work/samestack/service-{digitize,automate}.webp assets/
-# The live site's own bird rig; it reads two globals that flight.js and app.js normally set.
-{ cat $R/public/demos/samestack/kingfisher.js; echo 'function easeRange(t,a,b){const k=Math.max(0,Math.min(1,(t-a)/(b-a)));return k*k*(3-2*k)}'; } > assets/kingfisher.js
-[ -f assets/sim/f_098.png ] || node capture.mjs "$PWD/assets/sim"
+# The live site's own bird rig; it reads a helper that flight.js normally defines.
+{ cat $DEMO/kingfisher.js; echo 'function easeRange(t,a,b){const k=Math.max(0,Math.min(1,(t-a)/(b-a)));return k*k*(3-2*k)}'; } > assets/kingfisher.js
+# The bird enlarged for the macro shots, and the logo as masks for light to move through.
+ffmpeg -v error -y -i $DEMO/glide.webp -vf "scale=3840:-1:flags=lanczos,unsharp=7:7:0.9" -q:v 2 assets/plate.jpg
+cp $DEMO/logo.svg assets/logo-mask.svg
+sed -e 's/width="2140" height="456" viewBox="0 0 2140 456"/viewBox="0 0 440 456" preserveAspectRatio="none"/' $DEMO/logo.svg > assets/mark.svg
+# three.js is only used by films, so it is fetched here instead of being a dependency.
+[ -d assets/three ] || { mkdir assets/three && (cd assets && tar xzf "$(npm pack --silent three@0.185.1)" -C three --strip-components=1 && rm three-*.tgz); }
+$R/node_modules/.bin/esbuild stage.js --bundle --minify --format=iife --alias:three=./assets/three/build/three.module.js --outfile=assets/stage.js --log-level=warning
+[ -f assets/sim/f_197.png ] || node capture.mjs "$PWD/assets/sim"

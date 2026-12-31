@@ -9,7 +9,7 @@ const { chromium } = createRequire(import.meta.url)("playwright"); // the global
 const out = process.argv[2], root = path.join(import.meta.dirname, "../../public/demos/samestack");
 const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".svg": "image/svg+xml", ".webp": "image/webp", ".woff2": "font/woff2" };
 
-// Film seconds (30 fps) to simulator seconds: tangle draws, clears, then the route runs.
+// Film seconds (60 fps) to simulator seconds: tangle draws, clears, then the route runs.
 const KEYS = [[0, 0.9], [0.95, 2.8], [1.25, 4.4], [2.55, 13.4], [3.3, 13.8]];
 const simTime = (t) => {
   const i = Math.max(1, KEYS.findIndex(([k]) => k >= t));
@@ -35,8 +35,8 @@ const clip = await page.evaluate(() => {
   const r = document.querySelector(".city .board").getBoundingClientRect();
   return { x: Math.floor(r.x), y: Math.floor(r.y) - 30, width: 714, height: 480 };
 });
-for (let i = 0; i < 99; i++) {
-  await page.evaluate((t) => { tl.time(t); }, simTime(i / 30));
+for (let i = 0; i < 198; i++) {
+  await page.evaluate((t) => { tl.time(t); }, simTime(i / 60));
   await page.screenshot({ path: path.join(out, `f_${String(i).padStart(3, "0")}.png`), clip, omitBackground: true });
 }
 await browser.close();
