@@ -19,6 +19,8 @@ export type Project = {
   outcome: string;
   /** Card and panel cover. Falls back to a placeholder when absent. */
   cover?: { src: string; alt: string; w: number; h: number };
+  /** Silent looping film over the panel cover, 16:10 (sources in films/). */
+  film?: string;
   /** Full case study, shown in the side panel. A section can carry one figure. */
   caseStudy: { heading: string; body: string; figure?: Shot }[];
   /** Rows of screens shown side by side in the panel, each scrolling sideways. */
@@ -55,6 +57,7 @@ export const projects: Project[] = [
       src: "/images/work/samestack/cover.webp", w: 1600, h: 1000,
       alt: "The SameStack home page: the line Same tools. Smarter work. on warm ivory, a Book now button, and a mechanical kingfisher in teal and orange flying in from the right.",
     },
+    film: "/images/work/samestack/film.mp4",
     year: "2026",
     problem:
       "Workflow automation is hard to picture. A list of services doesn't show a busy team what would change in their day.",

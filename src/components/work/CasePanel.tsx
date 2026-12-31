@@ -4,6 +4,7 @@ import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { useEffect, useRef } from "react";
 import type { Project } from "@/content/projects";
+import { CoverFilm } from "./CoverFilm";
 import { ScreenRow } from "./ScreenRow";
 
 type Props = { project: Project | null; onClose: () => void; returnFocus: HTMLElement | null };
@@ -137,7 +138,7 @@ export function CasePanel({ project, onClose, returnFocus }: Props) {
             </div>
           ) : null}
 
-          <div data-panel-item className="mt-10 aspect-[16/10] overflow-hidden rounded-md bg-surface-raised">
+          <div data-panel-item className="relative mt-10 aspect-[16/10] overflow-hidden rounded-md bg-surface-raised">
             {project.cover ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img src={project.cover.src} alt={project.cover.alt} decoding="async" className="size-full object-cover" />
@@ -146,6 +147,7 @@ export function CasePanel({ project, onClose, returnFocus }: Props) {
                 <span className="rounded-pill border border-line bg-bg/70 px-3 py-1 text-caption font-medium text-text-subtle">[Hero image for {project.title}]</span>
               </div>
             )}
+            {project.film ? <CoverFilm src={project.film} /> : null}
           </div>
 
           <dl data-panel-item className="mt-10 grid gap-6 border-y border-line py-6 sm:grid-cols-3">

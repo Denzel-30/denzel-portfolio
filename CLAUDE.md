@@ -73,6 +73,13 @@ These pieces depend on each other; change one with the others in mind.
 - The copy differs from `dist/` in five ways; redo them when copying again: `glide` and `feathers` are webp, `robots` is noindex, the og/twitter tags are removed, the scrollbar is hidden, and `resetDemos()` in `app.js` clears `#p1 .wait` instead of `.wait` (which broke the approval panel's labels).
 - Screens in `public/images/work/samestack/` were captured from that copy at 390x844 and 1440x900. Names and figures in the demos are sample data. `services-first-version.webp` is the dropped three-layer services section.
 
+### Cover films
+
+- `project.film` lays a silent looping MP4 over the case panel's cover (`work/CoverFilm.tsx`). The cover image stays underneath: it is the still for reduced motion and while the film loads. Cards keep the image only.
+- Sources are HyperFrames compositions in `films/<project>/` (1600x1000, 30 fps, GSAP on one paused timeline). `films/<project>/render.sh` collects assets from `public/`, renders and writes `public/images/work/<project>/film.mp4`. HyperFrames runs through `npx`, so it is not a dependency.
+- Films show the real product: cards are cut from the case-study screenshots by pixel position (`lift()` in `film.js`), so re-measure them if a screenshot changes. SameStack's simulator frames and kingfisher come from `public/demos/samestack/`.
+- Films start and end on the same plain ground so the loop has no seam. Denzel approves each project's film before the next one starts.
+
 ## Deployment
 
 Cloudflare Workers Builds deploys from the `claude/project-thread-429are` branch on push (live at https://denzelescoto.site); `wrangler.jsonc` serves `./out` with the 404 page. Ask Denzel before pushing to the deploy branch or running `wrangler deploy`.

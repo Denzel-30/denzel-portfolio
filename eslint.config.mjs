@@ -14,6 +14,8 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     // Vendored site copy, linted in its own repo.
     "public/demos/**",
+    // Collected by films/*/prepare.sh.
+    "films/*/assets/**",
   ]),
 ]);
 
