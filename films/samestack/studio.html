@@ -5,8 +5,6 @@
     <title>SameStack cover film: studio</title>
     <script src="assets/gsap.min.js"></script>
     <script src="assets/icons.js"></script>
-    <script src="assets/kingfisher.js"></script>
-    <script src="assets/stage.js"></script>
     <style>
       @font-face { font-family: Geist; src: url(assets/geist.woff2); font-weight: 100 900; }
       * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -14,11 +12,6 @@
       #root { position: relative; width: 1600px; height: 1000px; overflow: hidden; background: #f5f5f7; font-family: Geist, sans-serif; }
       .abs { position: absolute; }
       .fill { position: absolute; inset: 0; }
-      .shot { position: absolute; inset: 0; overflow: hidden; opacity: 0; }
-      .plate { position: absolute; left: 0; top: 0; width: 1536px; height: 1024px; }
-      .bird { position: absolute; left: 0; top: 0; width: 1536px; height: 1536px; }
-      .bird canvas { position: absolute; left: 0; top: 0; width: 1536px; height: 1536px; }
-      .bird img { position: absolute; opacity: 0; }
       #root { color: #1d1d1f; }
       .tile { position: absolute; left: 800px; top: 500px; width: 190px; height: 190px; margin: -95px 0 0 -95px; border-radius: 46px; background: linear-gradient(160deg, #fff, #eef0f1); display: grid; place-items: center; color: #003D43;
         box-shadow: 0 2px 3px rgba(0, 30, 35, 0.06), 0 34px 60px -14px rgba(0, 30, 35, 0.24), inset 0 0 0 1px rgba(255, 255, 255, 0.9), inset 0 -3px 6px rgba(0, 40, 45, 0.05); }
@@ -57,28 +50,44 @@
       #lead b { display: block; font-size: 42px; font-weight: 640; letter-spacing: -0.045em; }
       #lead span { font-size: 27px; letter-spacing: -0.02em; opacity: 0.78; white-space: nowrap; }
 
-      .flank { top: 424px; font-size: 116px; font-weight: 640; letter-spacing: -0.06em; line-height: 1.15; white-space: nowrap; }
+      .task.done em { color: #00676c; background: #d9f4f3; }
+      .task.done .who svg { width: 38px; height: 38px; }
+      #ask { width: 780px; height: 440px; margin: -220px 0 0 -390px; padding: 38px 44px; }
+      #ask .state { position: relative; height: 46px; }
+      #ask .state i { position: absolute; left: 0; top: 0; padding: 8px 20px; border-radius: 30px; font-style: normal; font-size: 25px; font-weight: 580; letter-spacing: -0.02em; }
+      #ask .state .wait { color: #c24a00; background: #ffeddf; }
+      #ask .state .yes { color: #00676c; background: #d9f4f3; }
+      #ask .yes { opacity: 0; }
+      #ask b { display: block; margin-top: 20px; font-size: 44px; font-weight: 640; letter-spacing: -0.045em; white-space: nowrap; }
+      #ask dl { display: flex; gap: 56px; margin-top: 24px; }
+      #ask dt { font-size: 25px; color: #6e6e73; letter-spacing: -0.02em; }
+      #ask dd { font-size: 36px; font-weight: 600; letter-spacing: -0.04em; white-space: nowrap; }
+      #ask .btns { display: flex; gap: 18px; margin-top: 30px; }
+      #ask u { position: relative; flex: 1; height: 88px; border-radius: 26px; display: grid; place-items: center; text-decoration: none; font-size: 34px; font-weight: 600; letter-spacing: -0.035em; color: #1d1d1f; background: #eceef0; }
+      #ask .ok { flex: 1.5; color: #fff; background: linear-gradient(160deg, #00a9aa, #00737a); }
+      #ask .ok span { position: absolute; display: flex; align-items: center; gap: 14px; }
+      #ask .ok svg { width: 34px; height: 34px; }
+      #cursor { position: absolute; left: 0; top: 0; width: 84px; height: 84px; transform-origin: 15% 10%; filter: drop-shadow(0 10px 12px rgba(0, 30, 35, 0.35)); }
       #lockup { left: 335px; top: 366px; width: 930px; }
       #lockup svg { display: block; width: 100%; overflow: visible; }
-      #glow { left: 100px; top: -130px; width: 1400px; height: 1000px; opacity: 0; background: radial-gradient(closest-side at 60% 52%, rgba(255, 128, 40, 0.2), transparent 62%), radial-gradient(closest-side at 44% 44%, rgba(0, 190, 192, 0.24), transparent); }
-      #bird { filter: drop-shadow(0 70px 42px rgba(0, 40, 48, 0.3)); }
-      /* The name alone: the kingfisher above it is the only bird in the ending. */
-      #word { left: -183px; top: 566px; width: 1603px; }
-      #word svg { display: block; width: 100%; overflow: visible; }
+      #glow { left: 100px; top: -20px; width: 1400px; height: 1000px; opacity: 0; background: radial-gradient(closest-side at 62% 56%, rgba(255, 128, 40, 0.2), transparent 62%), radial-gradient(closest-side at 44% 44%, rgba(0, 190, 192, 0.26), transparent); }
       #sheen { opacity: 0; clip-path: inset(0 0 0 22%); -webkit-mask: url(assets/logo-mask.svg) 0 0 / 100% 100% no-repeat; background: linear-gradient(100deg, transparent calc(var(--g) - 16%), #00c8c6 calc(var(--g) - 5%), #ffa45c var(--g), #0a74d8 calc(var(--g) + 5%), transparent calc(var(--g) + 16%)); }
-      #tag { left: 0; right: 0; top: 872px; text-align: center; font-size: 60px; font-weight: 560; letter-spacing: -0.045em; color: #6e6e73; }
+      #tag { left: 0; right: 0; top: 640px; text-align: center; font-size: 60px; font-weight: 560; letter-spacing: -0.045em; color: #6e6e73; }
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="20" data-width="1600" data-height="1000" data-fps="60">
-      <canvas id="stage" class="abs" width="1600" height="1000"></canvas>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="23.2" data-width="1600" data-height="1000" data-fps="60">
       <div id="same" class="title abs">Same tools.</div>
       <div id="tiles" class="fill"></div>
       <div id="m1" class="title top abs">Messy in.</div><div id="m2" class="title top abs"><span class="hi">Clear out.</span></div>
       <div id="m3" class="title top abs">One inquiry.</div><div id="m4" class="title top abs"><span class="hi">Every app, updated.</span></div>
+      <div id="m5" class="title top abs">Big call?</div><div id="m6" class="title top abs"><span class="hi">You decide.</span></div>
+      <div id="s1" class="title top abs">Every message.</div><div id="s2" class="title top abs">Every app.</div><div id="s3" class="title top abs">Every task.</div>
+      <div id="s4" class="title top abs"><span class="hi">Working as one.</span></div>
       <div id="lens" class="fill" style="perspective: 1900px"><div id="world">
         <div id="track"></div><div id="rail"></div>
         <div id="cards"></div>
+        <svg id="cursor" viewBox="0 0 24 24"><path d="M4 2l16 9.5-7 1.6-3.6 6.9z" fill="#1d1d1f" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg>
         <div class="node" id="core"><div class="ring"></div><div class="tile"><svg id="coremark" viewBox="0 0 440 456"><g transform="translate(15 15) scale(.50)">
 <g transform="translate(-213 -161)" class="markart">
 <g class="feather"><path fill="#003D43" fill-rule="evenodd" d="M460 171 C445 355 740 458 754 636 C691 553 554 545 465 475 C363 397 355 307 460 171 Z"/></g>
@@ -96,44 +105,7 @@
 </g>
 </svg></div></div>
       </div></div>
-      <div id="left" class="flank abs" style="right: 1108px">See it</div>
-      <div id="right" class="flank abs" style="left: 1108px"><span class="hi">in action.</span></div>
-      <div id="orbit" class="fill"></div>
       <div id="glow" class="abs"></div>
-      <div id="word" class="abs"><svg viewBox="0 0 2140 456"><g transform="translate(485 105)">
-<g transform="translate(-703 -235)">
-<g transform="translate(0 0)">
-<g class="letter"><path fill="#003D43" fill-rule="evenodd" d="M876 278 L856 316 Q809 286 788 308 C754 345 892 348 892 411 C892 466 810 499 716 462 L730 404 Q780 462 813 431 C846 393 741 393 741 325 C741 272 810 240 876 278Z"/></g>
-</g>
-<g transform="translate(25 0)">
-<g class="letter"><path fill="#003D43" fill-rule="evenodd" d="M887 396 C899 311 1021 294 1017 383 L1017 438 Q1017 457 1029 471 L969 471 L965 455 C925 499 866 463 883 418 C893 391 928 380 966 378 C965 347 933 348 887 396Z M965 403 C917 405 930 462 965 436Z"/></g>
-</g>
-<g transform="translate(40 0)">
-<g class="letter"><path fill="#003D43" fill-rule="evenodd" d="M1016 340 L1064 319 L1075 348 Q1125 293 1164 351 Q1191 311 1238 325 Q1272 334 1270 381 L1270 440 Q1270 456 1284 471 L1209 471 Q1221 456 1221 433 L1221 385 Q1221 342 1191 361 Q1178 369 1178 388 L1178 437 Q1178 457 1192 471 L1118 471 Q1130 457 1130 434 L1130 386 Q1130 348 1105 357 Q1083 362 1083 389 L1083 437 Q1083 459 1095 471 L1024 471 Q1034 454 1034 433 L1034 374 Q1034 352 1016 340Z"/></g>
-</g>
-<g transform="translate(107 0)">
-<g class="letter"><path fill="#003D43" fill-rule="evenodd" d="M1387 387 L1284 413 Q1320 461 1387 404 L1371 460 C1296 503 1229 450 1236 392 C1244 298 1386 301 1387 387Z M1280 386 L1340 369 C1330 335 1283 349 1280 386Z"/></g>
-</g>
-<g transform="translate(795 0)">
-<g class="letter"><path fill="#003D43" fill-rule="evenodd" d="M876 278 L856 316 Q809 286 788 308 C754 345 892 348 892 411 C892 466 810 499 716 462 L730 404 Q780 462 813 431 C846 393 741 393 741 325 C741 272 810 240 876 278Z"/></g>
-</g>
-<g transform="translate(154 0)">
-<g class="letter"><path fill="#003D43" fill-rule="evenodd" d="M1528 353 L1581 278 L1591 278 L1591 327 L1650 327 L1635 359 L1591 359 L1591 411 Q1591 456 1635 436 Q1621 480 1581 475 Q1540 471 1540 427 L1540 359 L1528 359Z"/></g>
-</g>
-<g transform="translate(949 0)">
-<g class="letter"><path fill="#003D43" fill-rule="evenodd" d="M887 396 C899 311 1021 294 1017 383 L1017 438 Q1017 457 1029 471 L969 471 L965 455 C925 499 866 463 883 418 C893 391 928 380 966 378 C965 347 933 348 887 396Z M965 403 C917 405 930 462 965 436Z"/></g>
-</g>
-<g transform="translate(250 0)">
-<g class="letter"><path fill="#003D43" fill-rule="evenodd" d="M1878 336 L1864 378 C1811 310 1764 443 1831 439 Q1856 440 1880 422 L1870 460 C1783 510 1710 420 1767 351 Q1813 302 1878 336Z"/></g>
-</g>
-<g transform="translate(276 0)">
-<g class="letter"><path fill="#003D43" fill-rule="evenodd" d="M1870 265 L1933 246 L1933 385 L1961 355 Q1974 340 1965 327 L2030 327 L1965 390 Q1987 399 2000 426 L2040 457 Q2000 491 1976 461 L1933 405 L1933 438 Q1933 454 1943 471 L1872 471 Q1883 456 1883 433 L1883 301 Q1883 280 1870 265Z"/></g>
-</g>
-</g>
-</g>
-
-</svg><div id="sheen" class="fill"></div></div>
-      <div id="bird" class="bird"><img src="assets/glide.webp" alt="" /></div>
       <div id="lockup" class="abs"><svg viewBox="0 0 2140 456">
 <g id="lmark"><g transform="translate(15 15) scale(.50)">
 <g transform="translate(-213 -161)" class="markart">
@@ -184,10 +156,9 @@
 </g>
 
 
-      </svg></div>
+      </svg><div id="sheen" class="fill"></div></div>
       <div id="tag" class="abs"><span>Same tools.</span> <span>Smarter work.</span></div>
       <div id="veil" class="fill" style="background: #f5f5f7"></div>
-      <img id="t1" src="assets/page.png" alt="" hidden />
     </div>
     <script src="studio.js"></script>
   </body>

@@ -25,7 +25,3 @@ names = ["slack", "notion", "googledrive", "hubspot", "gmail", "airtable", "zapi
 icon = lambda n: re.sub(r'^<symbol id="[^"]+"', "<svg", re.search(rf'<symbol id="i-{n}".*?</symbol>', html, re.S)[0]).replace("</symbol>", "</svg>")
 print("window.ICONS =", json.dumps({n: icon(n) for n in names}))
 PY
-# The phone site as one long page for the studio cut: hero, services, the automation card, the simulator.
-W=$R/public/images/work/samestack
-ffmpeg -v error -y -i $W/home-hero.webp -i $W/home-services.webp -i $W/service-automate.webp -i $W/simulator-route.webp -filter_complex \
-  "[1]crop=780:1150:0:0[b];[2]crop=780:1240:0:440[c];[3]scale=780:-1[d];[0][b][c][d]vstack=4" assets/page.png
