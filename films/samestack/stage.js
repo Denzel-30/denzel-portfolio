@@ -56,7 +56,8 @@ window.buildStage = function buildStage(canvas, images) {
   };
   const flat = (map, o = {}) => new THREE.MeshBasicMaterial({ map, toneMapped: false, ...o });
   // Only the reflections: black diffuse, added over what is beneath.
-  const sheen = (k) => new THREE.MeshStandardMaterial({ color: 0x000000, metalness: 0, roughness: 0.09, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, envMapIntensity: k });
+  // `cap` is the most it can add, so a softbox square on the glass veils the screen instead of whiting it out.
+  const sheen = (k, cap) => new THREE.MeshStandardMaterial({ opacity: cap, color: 0x000000, metalness: 0, roughness: 0.09, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, envMapIntensity: k });
 
   const phone = new THREE.Group(); scene.add(phone);
   const titanium = new THREE.MeshStandardMaterial({ color: "#c9d0d1", metalness: 1, roughness: 0.3 });
@@ -89,7 +90,7 @@ window.buildStage = function buildStage(canvas, images) {
   });
   const island = new THREE.Mesh(new THREE.ShapeGeometry(roundRect(124, 35, 17.5), 20), new THREE.MeshBasicMaterial({ color: 0x000000 }));
   island.position.set(0, GLASS.h / 2 - 32, front + 1.6); island.renderOrder = 4; phone.add(island);
-  const glare = plate(GLASS.w + 12, GLASS.h + 12, GLASS.r + 6, front + 2, sheen(0.2)); glare.renderOrder = 5;
+  const glare = plate(GLASS.w + 12, GLASS.h + 12, GLASS.r + 6, front + 2, sheen(0.2, 0.2)); glare.renderOrder = 5;
 
   // Soft contact shadow under every lifted card.
   const sc = document.createElement("canvas"); sc.width = 256; sc.height = 128;
@@ -101,7 +102,7 @@ window.buildStage = function buildStage(canvas, images) {
     const edge = new THREE.Mesh(extrude(cw + 3, ch + 3, r + 1.5, 9, 2), new THREE.MeshStandardMaterial({ color: "#cfdcdc", metalness: 1, roughness: 0.2 }));
     const face = new THREE.Mesh(crop(new THREE.ShapeGeometry(roundRect(cw, ch, r), 20), cw, ch, x, y, w, h, s.im.naturalHeight), flat(tex(s.im)));
     face.position.z = 4.8;
-    const shine = new THREE.Mesh(new THREE.ShapeGeometry(roundRect(cw, ch, r), 20), sheen(0.05)); shine.position.z = 5.4;
+    const shine = new THREE.Mesh(new THREE.ShapeGeometry(roundRect(cw, ch, r), 20), sheen(0.05, 0.1)); shine.position.z = 5.4;
     const shadow = new THREE.Mesh(new THREE.PlaneGeometry(cw * 1.36, ch * 2.1), new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, depthWrite: false }));
     shadow.position.set(0, -20, -30); shadow.renderOrder = 6;
     for (const m of [edge, face, shine]) m.renderOrder = 8;

@@ -6,6 +6,6 @@ ffmpeg -v error -y -i assets/master.mp4 -an -filter_complex "\
 [0:v]format=gbrp,split[a][b];\
 [b]scale=400:250,curves=all='0/0 0.62/0 1/1',gblur=sigma=9,scale=1600:1000:flags=bicubic[glow];\
 [a][glow]blend=all_mode=screen:all_opacity=0.2,curves=all='0/0 0.25/0.235 0.75/0.77 1/1',eq=saturation=1.06,\
-noise=c0s=3:c0f=t+u,format=yuv420p" \
+scale=out_color_matrix=bt709:out_range=tv,format=yuv420p,noise=c0s=3:c0f=t+u" \
   -c:v libx264 -preset slow -crf 23 -profile:v high -colorspace bt709 -color_primaries bt709 -color_trc bt709 \
   -movflags +faststart ../../public/images/work/samestack/film.mp4
