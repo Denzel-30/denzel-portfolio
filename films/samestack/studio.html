@@ -60,11 +60,17 @@
       .flank { top: 424px; font-size: 116px; font-weight: 640; letter-spacing: -0.06em; line-height: 1.15; white-space: nowrap; }
       #lockup { left: 335px; top: 366px; width: 930px; }
       #lockup svg { display: block; width: 100%; overflow: visible; }
-      #tag { left: 0; right: 0; top: 634px; text-align: center; font-size: 58px; font-weight: 560; letter-spacing: -0.045em; color: #6e6e73; }
+      #glow { left: 100px; top: -130px; width: 1400px; height: 1000px; opacity: 0; background: radial-gradient(closest-side at 60% 52%, rgba(255, 128, 40, 0.2), transparent 62%), radial-gradient(closest-side at 44% 44%, rgba(0, 190, 192, 0.24), transparent); }
+      #bird { filter: drop-shadow(0 70px 42px rgba(0, 40, 48, 0.3)); }
+      /* The name alone: the kingfisher above it is the only bird in the ending. */
+      #word { left: -183px; top: 566px; width: 1603px; }
+      #word svg { display: block; width: 100%; overflow: visible; }
+      #sheen { opacity: 0; clip-path: inset(0 0 0 22%); -webkit-mask: url(assets/logo-mask.svg) 0 0 / 100% 100% no-repeat; background: linear-gradient(100deg, transparent calc(var(--g) - 16%), #00c8c6 calc(var(--g) - 5%), #ffa45c var(--g), #0a74d8 calc(var(--g) + 5%), transparent calc(var(--g) + 16%)); }
+      #tag { left: 0; right: 0; top: 872px; text-align: center; font-size: 60px; font-weight: 560; letter-spacing: -0.045em; color: #6e6e73; }
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="19.4" data-width="1600" data-height="1000" data-fps="60">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="20" data-width="1600" data-height="1000" data-fps="60">
       <canvas id="stage" class="abs" width="1600" height="1000"></canvas>
       <div id="same" class="title abs">Same tools.</div>
       <div id="tiles" class="fill"></div>
@@ -93,6 +99,40 @@
       <div id="left" class="flank abs" style="right: 1108px">See it</div>
       <div id="right" class="flank abs" style="left: 1108px"><span class="hi">in action.</span></div>
       <div id="orbit" class="fill"></div>
+      <div id="glow" class="abs"></div>
+      <div id="word" class="abs"><svg viewBox="0 0 2140 456"><g transform="translate(485 105)">
+<g transform="translate(-703 -235)">
+<g transform="translate(0 0)">
+<g class="letter"><path fill="#003D43" fill-rule="evenodd" d="M876 278 L856 316 Q809 286 788 308 C754 345 892 348 892 411 C892 466 810 499 716 462 L730 404 Q780 462 813 431 C846 393 741 393 741 325 C741 272 810 240 876 278Z"/></g>
+</g>
+<g transform="translate(25 0)">
+<g class="letter"><path fill="#003D43" fill-rule="evenodd" d="M887 396 C899 311 1021 294 1017 383 L1017 438 Q1017 457 1029 471 L969 471 L965 455 C925 499 866 463 883 418 C893 391 928 380 966 378 C965 347 933 348 887 396Z M965 403 C917 405 930 462 965 436Z"/></g>
+</g>
+<g transform="translate(40 0)">
+<g class="letter"><path fill="#003D43" fill-rule="evenodd" d="M1016 340 L1064 319 L1075 348 Q1125 293 1164 351 Q1191 311 1238 325 Q1272 334 1270 381 L1270 440 Q1270 456 1284 471 L1209 471 Q1221 456 1221 433 L1221 385 Q1221 342 1191 361 Q1178 369 1178 388 L1178 437 Q1178 457 1192 471 L1118 471 Q1130 457 1130 434 L1130 386 Q1130 348 1105 357 Q1083 362 1083 389 L1083 437 Q1083 459 1095 471 L1024 471 Q1034 454 1034 433 L1034 374 Q1034 352 1016 340Z"/></g>
+</g>
+<g transform="translate(107 0)">
+<g class="letter"><path fill="#003D43" fill-rule="evenodd" d="M1387 387 L1284 413 Q1320 461 1387 404 L1371 460 C1296 503 1229 450 1236 392 C1244 298 1386 301 1387 387Z M1280 386 L1340 369 C1330 335 1283 349 1280 386Z"/></g>
+</g>
+<g transform="translate(795 0)">
+<g class="letter"><path fill="#003D43" fill-rule="evenodd" d="M876 278 L856 316 Q809 286 788 308 C754 345 892 348 892 411 C892 466 810 499 716 462 L730 404 Q780 462 813 431 C846 393 741 393 741 325 C741 272 810 240 876 278Z"/></g>
+</g>
+<g transform="translate(154 0)">
+<g class="letter"><path fill="#003D43" fill-rule="evenodd" d="M1528 353 L1581 278 L1591 278 L1591 327 L1650 327 L1635 359 L1591 359 L1591 411 Q1591 456 1635 436 Q1621 480 1581 475 Q1540 471 1540 427 L1540 359 L1528 359Z"/></g>
+</g>
+<g transform="translate(949 0)">
+<g class="letter"><path fill="#003D43" fill-rule="evenodd" d="M887 396 C899 311 1021 294 1017 383 L1017 438 Q1017 457 1029 471 L969 471 L965 455 C925 499 866 463 883 418 C893 391 928 380 966 378 C965 347 933 348 887 396Z M965 403 C917 405 930 462 965 436Z"/></g>
+</g>
+<g transform="translate(250 0)">
+<g class="letter"><path fill="#003D43" fill-rule="evenodd" d="M1878 336 L1864 378 C1811 310 1764 443 1831 439 Q1856 440 1880 422 L1870 460 C1783 510 1710 420 1767 351 Q1813 302 1878 336Z"/></g>
+</g>
+<g transform="translate(276 0)">
+<g class="letter"><path fill="#003D43" fill-rule="evenodd" d="M1870 265 L1933 246 L1933 385 L1961 355 Q1974 340 1965 327 L2030 327 L1965 390 Q1987 399 2000 426 L2040 457 Q2000 491 1976 461 L1933 405 L1933 438 Q1933 454 1943 471 L1872 471 Q1883 456 1883 433 L1883 301 Q1883 280 1870 265Z"/></g>
+</g>
+</g>
+</g>
+
+</svg><div id="sheen" class="fill"></div></div>
       <div id="bird" class="bird"><img src="assets/glide.webp" alt="" /></div>
       <div id="lockup" class="abs"><svg viewBox="0 0 2140 456">
 <g id="lmark"><g transform="translate(15 15) scale(.50)">

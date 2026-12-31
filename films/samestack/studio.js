@@ -1,11 +1,11 @@
 /* "Studio" cut, in daylight. The tools gather into the mark; the mark becomes one of their tiles, turns
-   messages into tasks and runs an inquiry down the line; then the site, and the bird folds into the logo. */
+   messages into tasks and runs an inquiry down the line; then the site, and one long flight over the name. */
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => gsap.utils.toArray(s);
 const FPS = 60;
 const tl = gsap.timeline({ paused: true }); // the one HyperFrames seeks
 const gl = gsap.timeline({ paused: true }); // the 3D phone, sampled for motion blur
-const T = { mark: 2.0, tile: 2.95, eat: 4.5, line: 7.0, site: 11.75, out: 14.95, end: 19.4 };
+const T = { mark: 2.0, tile: 2.95, eat: 4.5, line: 7.0, site: 11.75, out: 14.95, end: 20 };
 gsap.set("#stage, #same, .top, #left, #right, #bird, #lockup, #tag span, #veil, #coremark, #core .tile", { opacity: 0 });
 
 const rise = (el, at, stagger = 0.12) => tl.fromTo(el, { opacity: 0, y: 40, filter: "blur(14px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.9, ease: "power3.out", stagger }, at);
@@ -126,25 +126,27 @@ rise("#left", T.site + 0.35); rise("#right", T.site + 0.55); leave("#left, #righ
     .to(d, { x: x * 1.8, y: y * 1.8, scale: s * 1.5, opacity: 0, filter: "blur(18px)", duration: 0.5, ease: "power3.in" }, T.out - 0.25);
 });
 
-/* ---- 5. the kingfisher flies in and folds into the mark, feather by feather, as the film began ---- */
-const bird = $("#bird"), paintBird = buildKingfisher(bird), flap = { p: 0 };
+/* ---- 5. the kingfisher: one long glide in slow motion, and the name comes to light under it ---- */
+const bird = $("#bird"), paintBird = buildKingfisher(bird), flap = { p: Math.PI * 0.6 };
+const name = $$("#word .letter");
 tl.set(bird, { opacity: 1 }, T.out)
-  .fromTo(bird, { x: -1750, y: 120, scaleX: -1.35, scaleY: 1.35, rotation: -14, transformOrigin: "50% 36%" }, { x: 32, y: -52, scaleX: -0.62, scaleY: 0.62, rotation: 20, duration: 1.45, ease: "power3.out" }, T.out)
-  .fromTo(flap, { p: Math.PI * 0.3 }, { p: Math.PI * 3.85, duration: 1.6, ease: "sine.out" }, T.out)
-  .to(bird, { scaleX: -0.34, scaleY: 0.34, rotation: 30, duration: 0.42, ease: "power3.in" }, T.out + 1.4)
-  .to(bird, { opacity: 0, filter: "blur(8px)", duration: 0.28, ease: "power1.inOut" }, T.out + 1.6)
-  .set(lock, { opacity: 1, ...BIG }, T.out + 1.56)
-  .fromTo(feathers, { opacity: 0, x: (i) => (i % 2 ? 120 : -120), y: (i) => 90 - i * 30, scale: 0.4, rotation: (i) => (i % 2 ? 40 : -40) },
-    { opacity: 1, x: 0, y: 0, scale: 1, rotation: 0, duration: 0.7, ease: "power4.out", stagger: 0.02, immediateRender: false }, T.out + 1.56)
-  .to(lock, { x: 0, y: 0, scale: 1, duration: 0.85, ease: "power3.inOut" }, T.out + 2.2)
-  .fromTo(letters, { opacity: 0, x: -50, filter: "blur(16px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.85, ease: "power3.out", stagger: 0.04, immediateRender: false }, T.out + 2.65);
-rise("#tag span", T.out + 3.1, 0.22);
+  .fromTo(bird, { x: -2300, y: 260, scaleX: -2.3, scaleY: 2.3, rotation: -20, transformOrigin: "50% 36%" }, { x: 24, y: -200, scaleX: -0.71, scaleY: 0.71, rotation: 3, duration: 2.1, ease: "power4.out" }, T.out)
+  .to(bird, { x: 58, y: -214, rotation: 5, scaleX: -0.73, scaleY: 0.73, duration: T.end - T.out - 2.1, ease: "sine.inOut" }, T.out + 2.1)
+  // Full beats on the way in, then a glide with the wings held up, so they never cover the name.
+  .to(flap, { p: Math.PI * 3.72, duration: 1.8, ease: "sine.out" }, T.out)
+  .to(flap, { p: Math.PI * 4.22, duration: 1.5, ease: "sine.inOut" }, T.out + 1.8)
+  .to(flap, { p: Math.PI * 3.8, duration: T.end - T.out - 3.3, ease: "sine.inOut" }, T.out + 3.3)
+  .fromTo("#glow", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 1.8, ease: "power2.out" }, T.out + 0.5)
+  .fromTo(name, { opacity: 0, x: -70, y: 46, filter: "blur(22px)" }, { opacity: 1, x: 0, y: 0, filter: "blur(0px)", duration: 1.15, ease: "power3.out", stagger: 0.065 }, T.out + 0.75)
+  .set("#sheen", { opacity: 1 }, T.out + 1.7)
+  .fromTo("#sheen", { "--g": "8%" }, { "--g": "122%", duration: 1.7, ease: "sine.inOut" }, T.out + 1.7);
+rise("#tag span", T.out + 1.9, 0.3);
 tl.to("#veil", { opacity: 1, duration: 0.5, ease: "power2.inOut" }, T.end - 0.52);
 
 tl.eventCallback("onUpdate", () => {
   const t = tl.time();
   if (t >= T.site - 0.25 && t <= T.out + 0.5) stage.frame(gl, t, FPS);
-  if (t >= T.out - 0.05 && t <= T.out + 1.9) paintBird(0, true, flap.p, 1);
+  if (t >= T.out - 0.05) paintBird(0, true, flap.p, 1);
 });
 window.__timelines = window.__timelines || {};
 window.__timelines.main = tl;
