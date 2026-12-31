@@ -23,7 +23,7 @@ function crop(geo, w, h, x, y, cw, ch, imgH) {
   return geo;
 }
 
-window.buildStage = function buildStage(canvas, images) {
+window.buildStage = function buildStage(canvas, images, { daylight = false } = {}) {
   const gl = document.createElement("canvas");
   const renderer = new THREE.WebGLRenderer({ canvas: gl, antialias: true, preserveDrawingBuffer: true });
   renderer.setSize(W, H, false);
@@ -46,6 +46,11 @@ window.buildStage = function buildStage(canvas, images) {
   // Dim wrap, so metal never falls to pure black.
   box(-9, 0, 5, 9, 14, "#2c4a52", 1.5);
   box(9, 0, 4, 9, 14, "#1d4650", 1.5);
+  if (daylight) { // White room; the black softbox backs give the metal its edges.
+    room.clear(); room.background = new THREE.Color("#ffffff").multiplyScalar(1.15);
+    box(-9, 1, 1, 3, 16, "#000000", 0); box(9, 1, 0, 2.4, 16, "#000000", 0);
+    box(0, -9, 2, 14, 6, "#20292b", 1); box(-6, 3, 8, 1.6, 14, "#ffffff", 4);
+  }
   const pmrem = new THREE.PMREMGenerator(renderer);
   scene.environment = pmrem.fromScene(room, 0.012).texture;
 
@@ -113,28 +118,36 @@ window.buildStage = function buildStage(canvas, images) {
   }
   const cards = [];
 
+  // On a light ground the phone casts one wide, soft shadow behind it.
+  const cast = new THREE.Mesh(new THREE.PlaneGeometry(PHONE.w * 1.75, PHONE.h * 1.75), new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, opacity: 0.34, depthWrite: false }));
+  cast.visible = false; cast.renderOrder = -5; scene.add(cast);
+
   // Haze: one soft pool of coloured light, dithered so it never bands.
   const haze = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({
     depthTest: false, depthWrite: false,
-    uniforms: { c: { value: new THREE.Color() }, p: { value: new THREE.Vector4() }, seed: { value: 0 } },
+    uniforms: { c: { value: new THREE.Color() }, p: { value: new THREE.Vector4() }, seed: { value: 0 }, b: { value: new THREE.Color() } },
     vertexShader: "varying vec2 v; void main(){ v = uv; gl_Position = vec4(position.xy, 1., 1.); }",
-    fragmentShader: `varying vec2 v; uniform vec3 c; uniform vec4 p; uniform float seed;
+    fragmentShader: `varying vec2 v; uniform vec3 c; uniform vec4 p; uniform float seed; uniform vec3 b;
       float n(vec2 q){ return fract(sin(dot(q, vec2(12.9898, 78.233)) + seed) * 43758.5453); }
       void main(){ vec2 d = (v - p.xy) * vec2(1.6, 1.) / p.z; float g = exp(-dot(d, d) * 2.2);
-        vec3 o = c * g * p.w; gl_FragColor = vec4(o + (n(gl_FragCoord.xy) + n(gl_FragCoord.yx + 7.) - 1.) / 200., 1.); }`,
+        vec3 o = mix(b, c, g * p.w); gl_FragColor = vec4(o + (n(gl_FragCoord.xy) + n(gl_FragCoord.yx + 7.) - 1.) / 200., 1.); }`,
   }));
   haze.frustumCulled = false; haze.renderOrder = -10; scene.add(haze);
 
   const state = {
     phone: { x: 0, y: 0, z: 0, rx: 0, ry: 0, rz: 0, show: 0 },
     light: { turn: 0, k: 1, glare: 1 },
-    haze: { x: 0.5, y: 0.5, r: 0.6, k: 0, color: { r: 0, g: 0.5, b: 0.52 } },
+    haze: { x: 0.5, y: 0.5, r: 0.6, k: 0, color: { r: 0, g: 0.5, b: 0.52 }, ground: { r: 0, g: 0, b: 0 } },
   };
   const D = Math.PI / 180;
   function render() {
     const { phone: p, light: l, haze: z } = state;
     phone.visible = p.show > 0.5;
     phone.position.set(p.x, p.y, p.z); phone.rotation.set(p.rx * D, p.ry * D, p.rz * D);
+    cast.visible = daylight && phone.visible;
+    cast.position.set(p.x, p.y - 46, p.z - 240); cast.rotation.z = p.rz * D;
+    cast.material.opacity = 0.34 * Math.abs(Math.cos(p.ry * D));
+    cast.scale.set(Math.max(0.25, Math.abs(Math.cos(p.ry * D))), Math.max(0.3, Math.cos(p.rx * D)), 1);
     scene.environmentRotation.set(0, l.turn * D, 0); scene.environmentIntensity = l.k;
     glare.material.envMapIntensity = 0.2 * l.glare;
     screens.forEach(({ state: s, sharp, soft, geos, im }) => {
@@ -149,6 +162,7 @@ window.buildStage = function buildStage(canvas, images) {
       shadow.material.opacity = 0.75 * c.shadow; face.material.color.setScalar(0.97);
     });
     haze.material.uniforms.c.value.setRGB(z.color.r, z.color.g, z.color.b);
+    haze.material.uniforms.b.value.setRGB(z.ground.r, z.ground.g, z.ground.b);
     haze.material.uniforms.p.value.set(z.x, z.y, z.r, z.k);
     renderer.render(scene, camera);
   }

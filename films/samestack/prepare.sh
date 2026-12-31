@@ -17,3 +17,10 @@ sed -e 's/width="2140" height="456" viewBox="0 0 2140 456"/viewBox="0 0 440 456"
 [ -d assets/three ] || { mkdir assets/three && (cd assets && tar xzf "$(npm pack --silent three@0.185.1)" -C three --strip-components=1 && rm three-*.tgz); }
 $R/node_modules/.bin/esbuild stage.js --bundle --minify --format=iife --alias:three=./assets/three/build/three.module.js --outfile=assets/stage.js --log-level=warning
 [ -f assets/sim/f_197.png ] || node capture.mjs "$PWD/assets/sim"
+# The site's own app icons, for the studio and rhythm cuts.
+python3 - "$DEMO/index.html" > assets/icons.js <<'PY'
+import json, re, sys
+html = open(sys.argv[1]).read()
+names = ["slack", "notion", "googledrive", "hubspot", "gmail", "airtable", "zapier"]
+print("window.ICONS =", json.dumps({n: f'<svg viewBox="0 0 24 24" fill="currentColor">{re.search(rf"<symbol id=.i-{n}.[^>]*>(.*?)</symbol>", html, re.S)[1]}</svg>' for n in names}))
+PY
