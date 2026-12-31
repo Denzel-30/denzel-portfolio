@@ -21,6 +21,11 @@ $R/node_modules/.bin/esbuild stage.js --bundle --minify --format=iife --alias:th
 python3 - "$DEMO/index.html" > assets/icons.js <<'PY'
 import json, re, sys
 html = open(sys.argv[1]).read()
-names = ["slack", "notion", "googledrive", "hubspot", "gmail", "airtable", "zapier"]
-print("window.ICONS =", json.dumps({n: f'<svg viewBox="0 0 24 24" fill="currentColor">{re.search(rf"<symbol id=.i-{n}.[^>]*>(.*?)</symbol>", html, re.S)[1]}</svg>' for n in names}))
+names = ["slack", "notion", "googledrive", "hubspot", "gmail", "airtable", "zapier", "git-branch", "googlecalendar", "mail", "file-text", "tick"]
+icon = lambda n: re.sub(r'^<symbol id="[^"]+"', "<svg", re.search(rf'<symbol id="i-{n}".*?</symbol>', html, re.S)[0]).replace("</symbol>", "</svg>")
+print("window.ICONS =", json.dumps({n: icon(n) for n in names}))
 PY
+# The phone site as one long page for the studio cut: hero, services, the automation card, the simulator.
+W=$R/public/images/work/samestack
+ffmpeg -v error -y -i $W/home-hero.webp -i $W/home-services.webp -i $W/service-automate.webp -i $W/simulator-route.webp -filter_complex \
+  "[1]crop=780:1150:0:0[b];[2]crop=780:1240:0:440[c];[3]scale=780:-1[d];[0][b][c][d]vstack=4" assets/page.png

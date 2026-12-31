@@ -1,8 +1,12 @@
-/* "Studio" cut: the same product in daylight. Tools gather into the mark, the phone shows what goes
-   in and what comes out, and the closing logo is a window onto the kingfisher. */
-const T = { mark: 2.0, phone: 3.35, spin: 8.0, sim: 11.75, out: 15.0, end: 19.2 };
-const G = { r: 245 / 255, g: 245 / 255, b: 247 / 255 };
-gsap.set("#stage, #same, #left, #right, #copy2 span, #simwrap, .simt, #lockup, #tag span, #veil", { opacity: 0 });
+/* "Studio" cut, in daylight. The tools gather into the mark; the mark becomes one of their tiles, turns
+   messages into tasks and runs an inquiry down the line; then the site, and the bird folds into the logo. */
+const $ = (s) => document.querySelector(s);
+const $$ = (s) => gsap.utils.toArray(s);
+const FPS = 60;
+const tl = gsap.timeline({ paused: true }); // the one HyperFrames seeks
+const gl = gsap.timeline({ paused: true }); // the 3D phone, sampled for motion blur
+const T = { mark: 2.0, tile: 2.95, eat: 4.5, line: 7.0, site: 11.75, out: 14.95, end: 19.4 };
+gsap.set("#stage, #same, .top, #left, #right, #bird, #lockup, #tag span, #veil, #coremark, #core .tile", { opacity: 0 });
 
 const rise = (el, at, stagger = 0.12) => tl.fromTo(el, { opacity: 0, y: 40, filter: "blur(14px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.9, ease: "power3.out", stagger }, at);
 const leave = (el, at) => tl.to(el, { opacity: 0, y: -20, filter: "blur(12px)", duration: 0.35, ease: "power2.in" }, at);
@@ -32,61 +36,115 @@ const BIG = { x: 369, y: 35, scale: 2.1, transformOrigin: "10.3% 50%" };
 tl.set(letters, { opacity: 0 }, 0)
   .set(lock, { opacity: 1, ...BIG }, T.mark)
   .fromTo(feathers, { opacity: 0, x: (i) => (i % 2 ? 260 : -260), y: (i) => 160 - i * 50, scale: 0.3, rotation: (i) => (i % 2 ? 50 : -50), transformOrigin: "50% 50%" },
-    { opacity: 1, x: 0, y: 0, scale: 1, rotation: 0, duration: 0.85, ease: "power4.out", stagger: 0.03 }, T.mark)
-  .to(lock, { scale: 1.6, y: -760, duration: 0.7, ease: "power3.in" }, T.phone - 0.42)
-  .set(lock, { opacity: 0 }, T.phone + 0.3);
+    { opacity: 1, x: 0, y: 0, scale: 1, rotation: 0, duration: 0.85, ease: "power4.out", stagger: 0.03 }, T.mark);
 
-/* ---- 2. the phone rises, messy in on one side, clear out on the other ---- */
-const stage = buildStage($("#stage"), [$("#t1"), $("#t2")], { daylight: true });
-const { phone, light, haze } = stage.state, [scr1, scr2] = stage.screens;
-Object.assign(haze.ground, G); haze.k = 0; light.glare = 0;
-tl.set("#stage", { opacity: 1 }, T.phone - 0.1).set("#stage", { opacity: 0 }, T.sim + 0.2);
-gl.set(phone, { show: 1 }, T.phone - 0.1).set([scr1, scr2], { scroll: 330 }, 0).set(scr1, { alpha: 1 }, 0)
-  .fromTo(phone, { x: 0, y: -1500, z: -100, rx: -24, ry: 46, rz: -7 }, { y: 0, z: -290, rx: 0, ry: 0, rz: 0, duration: 1.5, ease: "power4.out" }, T.phone - 0.1)
-  .fromTo(light, { turn: -40, k: 1 }, { turn: 24, duration: T.sim - T.phone, ease: "sine.inOut" }, T.phone)
-  .to(phone, { ry: 7, duration: 2.4, ease: "sine.inOut" }, T.phone + 1.5)
-  // One turn, and the other screen comes round.
-  .to(phone, { x: 372, y: 20, z: -760, rx: -47, ry: 360, rz: 34, duration: 1.45, ease: "power3.inOut" }, T.spin)
-  .to(phone, { rz: 27, rx: -43, duration: 2, ease: "sine.inOut" }, T.spin + 1.45)
-  .set(scr1, { alpha: 0 }, T.spin + 0.72).set(scr2, { alpha: 1 }, T.spin + 0.72)
-  .to(phone, { y: -1700, duration: 0.6, ease: "power3.in" }, T.sim - 0.45);
-lift(stage, 0, DIGITIZE, [{ x: -524, y: 34, z: 60 }, { x: 524, y: 82, z: 60 }, { x: 524, y: -30, z: 60 }, { x: 524, y: -142, z: 60 }],
-  { at: T.phone + 1.15, step: 0.17, grow: 1.26, out: T.spin - 0.42, soft: 0.5 });
-rise("#left", T.phone + 1.2); rise("#right", T.phone + 1.6);
-leave("#left, #right", T.spin - 0.42);
-// Rows leave in layers, so the tilted phone reads as an exploded view.
-lift(stage, 1, AUTOMATE, [330, 262, 200, 138, 76].map((z, i) => ({ x: 0, y: [135, -3, -86, -160, -238][i], z })), { at: T.spin + 1.3, step: 0.1, grow: 1.16, soft: 0.5 });
-rise("#copy2 span", T.spin + 1.05, 0.35);
-leave("#copy2 span", T.sim - 0.45);
+/* ---- 2. the mark becomes a tile among them: messy in on one side, clear out on the other ---- */
+const cardsEl = $("#cards");
+const el = (cls, html, id) => { const d = document.createElement("div"); d.className = cls; if (id) d.id = id; d.innerHTML = html; cardsEl.append(d); return d; };
+const MSG = [
+  ["slack", "#ops · Lee", "New hire starts Monday. Can someone get them a laptop?", -515, -165, -5, 1],
+  ["file-text", "Paper form · scanned", "Invoice no. 1042. Please check the PO before Friday.", -535, 75, 4, 0.92],
+  ["mail", "Email · Dana at Acme", "Hi! Could you send a quote for 40 seats? We need it today.", -495, 310, -3, 1.02],
+];
+const TASK = [["L", "New hire laptop", "Lee", "Monday"], ["S", "Invoice 1042", "Sam", "Friday"], ["M", "Quote for 40 seats", "Maya", "Today"]];
+tl.to(lock, { scale: 0.76, duration: 0.7, ease: "power3.inOut" }, T.tile)
+  .fromTo("#core .tile", { opacity: 0, scale: 1.9, filter: "blur(16px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.7, ease: "power3.inOut" }, T.tile)
+  .set("#coremark", { opacity: 1 }, T.tile + 0.7).set(lock, { opacity: 0 }, T.tile + 0.72);
+rise("#m1", T.tile + 0.55); leave("#m1", T.eat + 0.35); rise("#m2", T.eat + 0.6); leave("#m2", T.line - 0.25);
+MSG.forEach(([icon, from, text, x, y, r, s], i) => {
+  const m = el("card msg", `<small>${ICONS[icon]}${from}</small>${text}`), at = T.tile + 0.4 + i * 0.13, eat = T.eat + i * 0.42;
+  tl.fromTo(m, { x: x - 620, y: y + 80, scale: s * 1.35, rotation: r * 3, opacity: 0, filter: "blur(16px)" }, { x, y, scale: s, rotation: r, opacity: 1, filter: "blur(0px)", duration: 1, ease: "power3.out" }, at)
+    .to(m, { x: 0, y: 0, scale: 0.16, rotation: r * -3, duration: 0.46, ease: "power3.in" }, eat)
+    .to(m, { opacity: 0, duration: 0.08, ease: "none" }, eat + 0.4);
+  // The tile takes a breath as each one goes in, and a clear task comes out.
+  tl.fromTo("#core .tile", { scale: 1 }, { scale: 1.1, duration: 0.1, ease: "power2.out", immediateRender: false }, eat + 0.42)
+    .to("#core .tile", { scale: 1, duration: 0.22, ease: "power2.inOut" }, eat + 0.52)
+    .fromTo("#core .ring", { scale: 1, opacity: 0.8 }, { scale: 1.7, opacity: 0, duration: 0.4, ease: "power2.out", immediateRender: false }, eat + 0.42);
+  const [who, title, name, day] = TASK[i];
+  const c = el("card task", `<div class="who">${who}</div><div><b>${title}</b><span>${name}</span></div><em>${day}</em>`);
+  tl.fromTo(c, { x: 0, y: 0, scale: 0.16, opacity: 0 }, { x: 500, y: -170 + i * 170, scale: 1, duration: 0.8, ease: "power4.out" }, eat + 0.46)
+    .to(c, { opacity: 1, duration: 0.1, ease: "none" }, eat + 0.46)
+    .to(c, { x: 1300, scale: 1.15, filter: "blur(12px)", opacity: 0, duration: 0.5, ease: "power3.in" }, T.line - 0.35 + i * 0.05);
+});
 
-/* ---- 3. the simulator ---- */
-tl.fromTo("#simwrap", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power2.out" }, T.sim - 0.05)
-  .fromTo("#sim", { y: 620, scale: 1.2 }, { y: 0, scale: 1, duration: 1.1, ease: "power4.out" }, T.sim - 0.05)
-  .to("#sim", { scale: 1.05, duration: 1.7, ease: "sine.in" }, T.sim + 1.2);
-rise("#s1", T.sim + 0.2); leave("#s1", T.sim + 1.15); rise("#s2", T.sim + 1.45); leave("#s2", T.out - 0.35);
-tl.to("#sim", { scale: 0.5, y: 60, opacity: 0, filter: "blur(14px)", duration: 0.45, ease: "power3.in" }, T.out - 0.42).to("#simglow", { opacity: 0, duration: 0.3 }, T.out - 0.42);
+/* ---- 3. one inquiry runs down the line and the camera flies with it ---- */
+const STEP = 620, RUN = 2.5, START = T.line + 0.75;
+const APPS = [["hubspot", "HubSpot", "Contact and deal created"], ["git-branch", "Route", "West territory, so Maya"], ["googlecalendar", "Calendar", "Call booked Thu, 10:00"], ["slack", "Slack", "#sales: “New lead for Maya”"]];
+const lead = el("card", `<div class="who">AR</div><div><b>New inquiry</b><span>Alex Rivera · Northline · 40 seats</span></div>`, "lead");
+tl.fromTo(lead, { x: -1150, y: 0, scale: 1.2, rotation: -7, opacity: 0 }, { x: -510, rotation: 0, scale: 1, opacity: 1, duration: 0.6, ease: "power3.out" }, T.line - 0.2)
+  .to(lead, { x: 0, scale: 0.2, duration: 0.36, ease: "power3.in" }, T.line + 0.42).to(lead, { opacity: 0, duration: 0.06 }, T.line + 0.73)
+  .fromTo("#core .ring", { scale: 1, opacity: 0.8 }, { scale: 1.8, opacity: 0, duration: 0.5, ease: "power2.out", immediateRender: false }, T.line + 0.74);
+rise("#m3", T.line); leave("#m3", START + RUN - 0.2); rise("#m4", START + RUN + 0.25); leave("#m4", T.site - 0.3);
+tl.fromTo("#track", { scaleX: 0, transformOrigin: "0 50%" }, { scaleX: 1, duration: 0.9, ease: "power3.inOut" }, T.line + 0.2)
+  .fromTo("#rail", { scaleX: 0 }, { scaleX: 1, duration: RUN, ease: "sine.inOut" }, START)
+  .to("#world", { y: 45, duration: 0.8, ease: "power3.inOut" }, T.tile + 0.72)
+  .fromTo("#world", { x: 0, y: 45, scale: 1, rotationY: 0, rotationX: 0 }, { x: -STEP * 4 * 1.2, scale: 1.2, y: 45, duration: RUN, ease: "sine.inOut", immediateRender: false }, START)
+  .to("#world", { rotationY: 17, duration: RUN * 0.45, ease: "sine.inOut" }, START)
+  .to("#world", { rotationY: 0, duration: 1, ease: "power3.inOut" }, START + RUN - 0.1)
+  // Pull back: the whole workflow in one look.
+  .to("#world", { x: -STEP * 2 * 0.52, scale: 0.52, y: 60, duration: 1.05, ease: "power3.inOut" }, START + RUN);
+APPS.forEach(([icon, name, text], i) => {
+  const n = document.createElement("div");
+  n.className = "node";
+  n.innerHTML = `<div class="ring"></div><div class="tile">${ICONS[icon]}<div class="lit">${ICONS[icon]}</div></div><div class="tick" style="color:#fff">${ICONS.tick}</div><div class="note"><i>${name}</i>${text}</div>`;
+  $("#world").append(n);
+  gsap.set(n, { x: STEP * (i + 1) });
+  const q = (s) => n.querySelector(s);
+  // When the line, easing in and out, touches this tile's near edge.
+  const p = (STEP * (i + 1) - 125) / (STEP * 4), hit = START + (RUN * Math.acos(1 - 2 * p)) / Math.PI;
+  tl.fromTo(q(".tile"), { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.6, ease: "power3.out" }, T.line + 0.35 + i * 0.1)
+    .fromTo(q(".lit"), { opacity: 0 }, { opacity: 1, duration: 0.16, ease: "none" }, hit)
+    .to(q(".tile"), { scale: 1.12, duration: 0.12, ease: "power2.out" }, T.line + 1.0 > hit ? T.line + 1.0 : hit)
+    .to(q(".tile"), { scale: 1, duration: 0.4, ease: "power2.inOut" }, (T.line + 1.0 > hit ? T.line + 1.0 : hit) + 0.12)
+    .fromTo(q(".ring"), { scale: 1, opacity: 0.8 }, { scale: 1.6, opacity: 0, duration: 0.5, ease: "power2.out", immediateRender: false }, hit)
+    .fromTo(q(".tick"), { scale: 0 }, { scale: 1, duration: 0.45, ease: "back.out(2)" }, hit + 0.12)
+    .fromTo(q(".note"), { opacity: 0, y: 24, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.5, ease: "power3.out" }, hit + 0.05)
+    // Too small to read from back here, so only the names stay.
+    .to(q(".note"), { opacity: 0, duration: 0.3 }, START + RUN + 0.1);
+});
+tl.to("#world", { scale: 1.5, x: -STEP * 2 * 1.5, y: 0, filter: "blur(18px)", opacity: 0, duration: 0.55, ease: "power3.in" }, T.site - 0.4);
 
-/* ---- 4. the mark is a window: pull back from inside a feather ---- */
-const win = $("#win"), hole = { s: 15, ax: 173, ay: 154, cx: 800, cy: 500 };
-tl.fromTo(win, { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, T.out - 0.06)
-  .to(hole, { s: 1.25, ax: 220, ay: 228, duration: 1.45, ease: "expo.out" }, T.out)
-  .fromTo("#win .plate", { transformOrigin: "0 0", ...look(1010, 400, 1.9) }, { ...look(760, 520, 0.62), duration: 2.1, ease: "power2.out" }, T.out)
-  .to(hole, { s: 930 / 2140, cx: 335 + 220 * (930 / 2140), cy: 366 + 228 * (930 / 2140), duration: 0.85, ease: "power3.inOut" }, T.out + 1.3)
-  .set("#lmark", { opacity: 0 }, T.out + 1.2).set(lock, { opacity: 1, x: 0, y: 0, scale: 1 }, T.out + 1.3)
-  .fromTo("#lmark", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "sine.inOut", immediateRender: false }, T.out + 2.0)
-  .to(win, { opacity: 0, duration: 0.35, ease: "sine.inOut" }, T.out + 2.15)
-  .fromTo(letters, { opacity: 0, x: -50, filter: "blur(16px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.85, ease: "power3.out", stagger: 0.04, immediateRender: false }, T.out + 1.9);
-rise("#tag span", T.out + 2.2, 0.22);
+/* ---- 4. the site itself, with the tools drifting around it ---- */
+const stage = buildStage($("#stage"), [$("#t1")], { daylight: true });
+const { phone, light, haze } = stage.state, [page] = stage.screens;
+Object.assign(haze.ground, { r: 245 / 255, g: 245 / 255, b: 247 / 255 }); haze.k = 0; light.glare = 0;
+tl.set("#stage", { opacity: 1 }, T.site - 0.2).set("#stage", { opacity: 0 }, T.out + 0.45);
+gl.set(phone, { show: 1 }, T.site - 0.2).set(page, { alpha: 1 }, 0)
+  .fromTo(phone, { x: 0, y: -1350, z: 260, rx: -30, ry: -62, rz: 12 }, { y: 0, z: -190, rx: 0, ry: -26, rz: 3, duration: 1.25, ease: "power3.out" }, T.site - 0.2)
+  .to(phone, { ry: 24, rz: -3, duration: 2.1, ease: "sine.inOut" }, T.site + 1.05)
+  .fromTo(light, { turn: -40 }, { turn: 30, duration: 3.5, ease: "sine.inOut" }, T.site - 0.2)
+  .to(page, { scroll: 1660, duration: 0.95, ease: "power3.inOut" }, T.site + 0.85)
+  .to(page, { scroll: 2830, duration: 0.95, ease: "power3.inOut" }, T.site + 1.85)
+  .to(phone, { y: -2400, z: 200, rx: 24, duration: 0.62, ease: "power3.in" }, T.out - 0.2);
+rise("#left", T.site + 0.35); rise("#right", T.site + 0.55); leave("#left, #right", T.out - 0.3);
+[["slack", -590, -330, 0.95, 0], ["gmail", 590, -350, 0.78, 1], ["hubspot", -420, 330, 0.8, 1], ["notion", 620, 300, 1.25, 2], ["airtable", -680, 210, 1.3, 2], ["googledrive", 400, 385, 0.72, 0]].forEach(([icon, x, y, s, soft], i) => {
+  const d = document.createElement("div");
+  d.className = "tile"; d.innerHTML = ICONS[icon];
+  $("#orbit").append(d);
+  tl.fromTo(d, { x: x * 1.7, y: y + 700, scale: s * 1.3, rotation: x / 20, opacity: 0, filter: "blur(16px)" }, { x, y, scale: s, rotation: x / 70, opacity: 1, filter: `blur(${soft * 3}px)`, duration: 1.3, ease: "power3.out" }, T.site + i * 0.05)
+    .to(d, { y: y - 46 * s, rotation: x / 70 + 5, duration: 1.9, ease: "sine.inOut" }, T.site + 1.35 + i * 0.05)
+    .to(d, { x: x * 1.8, y: y * 1.8, scale: s * 1.5, opacity: 0, filter: "blur(18px)", duration: 0.5, ease: "power3.in" }, T.out - 0.25);
+});
+
+/* ---- 5. the kingfisher flies in and folds into the mark, feather by feather, as the film began ---- */
+const bird = $("#bird"), paintBird = buildKingfisher(bird), flap = { p: 0 };
+tl.set(bird, { opacity: 1 }, T.out)
+  .fromTo(bird, { x: -1750, y: 120, scaleX: -1.35, scaleY: 1.35, rotation: -14, transformOrigin: "50% 36%" }, { x: 32, y: -52, scaleX: -0.62, scaleY: 0.62, rotation: 20, duration: 1.45, ease: "power3.out" }, T.out)
+  .fromTo(flap, { p: Math.PI * 0.3 }, { p: Math.PI * 3.85, duration: 1.6, ease: "sine.out" }, T.out)
+  .to(bird, { scaleX: -0.34, scaleY: 0.34, rotation: 30, duration: 0.42, ease: "power3.in" }, T.out + 1.4)
+  .to(bird, { opacity: 0, filter: "blur(8px)", duration: 0.28, ease: "power1.inOut" }, T.out + 1.6)
+  .set(lock, { opacity: 1, ...BIG }, T.out + 1.56)
+  .fromTo(feathers, { opacity: 0, x: (i) => (i % 2 ? 120 : -120), y: (i) => 90 - i * 30, scale: 0.4, rotation: (i) => (i % 2 ? 40 : -40) },
+    { opacity: 1, x: 0, y: 0, scale: 1, rotation: 0, duration: 0.7, ease: "power4.out", stagger: 0.02, immediateRender: false }, T.out + 1.56)
+  .to(lock, { x: 0, y: 0, scale: 1, duration: 0.85, ease: "power3.inOut" }, T.out + 2.2)
+  .fromTo(letters, { opacity: 0, x: -50, filter: "blur(16px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.85, ease: "power3.out", stagger: 0.04, immediateRender: false }, T.out + 2.65);
+rise("#tag span", T.out + 3.1, 0.22);
 tl.to("#veil", { opacity: 1, duration: 0.5, ease: "power2.inOut" }, T.end - 0.52);
 
 tl.eventCallback("onUpdate", () => {
   const t = tl.time();
-  if (t >= T.phone - 0.15 && t <= T.sim + 0.25) stage.frame(gl, t, FPS);
-  if (t >= T.sim - 0.1 && t <= T.out + 0.1) drawSim((t - T.sim) * FPS);
-  if (t >= T.out - 0.1) {
-    win.style.webkitMaskSize = `${440 * hole.s}px ${456 * hole.s}px`;
-    win.style.webkitMaskPosition = `${hole.cx - hole.ax * hole.s}px ${hole.cy - hole.ay * hole.s}px`;
-  }
+  if (t >= T.site - 0.25 && t <= T.out + 0.5) stage.frame(gl, t, FPS);
+  if (t >= T.out - 0.05 && t <= T.out + 1.9) paintBird(0, true, flap.p, 1);
 });
 window.__timelines = window.__timelines || {};
 window.__timelines.main = tl;

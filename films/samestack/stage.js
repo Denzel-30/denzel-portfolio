@@ -119,7 +119,9 @@ window.buildStage = function buildStage(canvas, images, { daylight = false } = {
   const cards = [];
 
   // On a light ground the phone casts one wide, soft shadow behind it.
-  const cast = new THREE.Mesh(new THREE.PlaneGeometry(PHONE.w * 1.75, PHONE.h * 1.75), new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, opacity: 0.34, depthWrite: false }));
+  const cc = document.createElement("canvas"); cc.width = cc.height = 256;
+  const cx = cc.getContext("2d"); cx.filter = "blur(24px)"; cx.fillRect(76, 76, 104, 104);
+  const cast = new THREE.Mesh(new THREE.PlaneGeometry(PHONE.w * 2.5, PHONE.h * 2.5), new THREE.MeshBasicMaterial({ map: tex(cc), transparent: true, depthWrite: false }));
   cast.visible = false; cast.renderOrder = -5; scene.add(cast);
 
   // Haze: one soft pool of coloured light, dithered so it never bands.
@@ -145,10 +147,11 @@ window.buildStage = function buildStage(canvas, images, { daylight = false } = {
     phone.visible = p.show > 0.5;
     phone.position.set(p.x, p.y, p.z); phone.rotation.set(p.rx * D, p.ry * D, p.rz * D);
     cast.visible = daylight && phone.visible;
-    cast.position.set(p.x, p.y - 46, p.z - 240); cast.rotation.z = p.rz * D;
-    cast.material.opacity = 0.34 * Math.abs(Math.cos(p.ry * D));
+    cast.position.set(p.x, p.y - 70, p.z - 240); cast.rotation.z = p.rz * D;
+    cast.material.opacity = 0.4 * Math.abs(Math.cos(p.ry * D));
     cast.scale.set(Math.max(0.25, Math.abs(Math.cos(p.ry * D))), Math.max(0.3, Math.cos(p.rx * D)), 1);
     scene.environmentRotation.set(0, l.turn * D, 0); scene.environmentIntensity = l.k;
+    glare.visible = l.glare > 0;
     glare.material.envMapIntensity = 0.2 * l.glare;
     screens.forEach(({ state: s, sharp, soft, geos, im }) => {
       geos.forEach((g) => crop(g, GLASS.w, GLASS.h, 0, s.scroll, 780, GLASS.h / S, im.naturalHeight).attributes.uv.needsUpdate = true);
