@@ -50,7 +50,7 @@ const TASK = [["L", "New hire laptop", "Lee", "Monday"], ["S", "Invoice 1042", "
 tl.to(lock, { scale: 0.76, duration: 0.7, ease: "power3.inOut" }, T.tile)
   .fromTo("#core .tile", { opacity: 0, scale: 1.9, filter: "blur(16px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.7, ease: "power3.inOut" }, T.tile)
   .set("#coremark", { opacity: 1 }, T.tile + 0.7).set(lock, { opacity: 0 }, T.tile + 0.72);
-rise("#m1", T.tile + 0.55); leave("#m1", T.eat + 0.35); rise("#m2", T.eat + 0.6); leave("#m2", T.line - 0.25);
+rise("#m1", T.tile + 0.55); leave("#m1", T.eat + 0.35); rise("#m2", T.eat + 0.6); leave("#m2", T.line - 0.28);
 MSG.forEach(([icon, from, text, x, y, r, s], i) => {
   const m = el("card msg", `<small>${ICONS[icon]}${from}</small>${text}`), at = T.tile + 0.4 + i * 0.13, eat = T.eat + i * 0.42;
   tl.fromTo(m, { x: x - 620, y: y + 80, scale: s * 1.35, rotation: r * 3, opacity: 0, filter: "blur(16px)" }, { x, y, scale: s, rotation: r, opacity: 1, filter: "blur(0px)", duration: 1, ease: "power3.out" }, at)
@@ -71,10 +71,10 @@ MSG.forEach(([icon, from, text, x, y, r, s], i) => {
 const STEP = 620, RUN = 2.5, START = T.line + 0.75;
 const APPS = [["hubspot", "HubSpot", "Contact and deal created"], ["git-branch", "Route", "West territory, so Maya"], ["googlecalendar", "Calendar", "Call booked Thu, 10:00"], ["slack", "Slack", "#sales: “New lead for Maya”"]];
 const lead = el("card", `<div class="who">AR</div><div><b>New inquiry</b><span>Alex Rivera · Northline · 40 seats</span></div>`, "lead");
-tl.fromTo(lead, { x: -1150, y: 0, scale: 1.2, rotation: -7, opacity: 0 }, { x: -510, rotation: 0, scale: 1, opacity: 1, duration: 0.6, ease: "power3.out" }, T.line - 0.2)
+tl.fromTo(lead, { x: -1150, y: 0, scale: 1.2, rotation: -7, opacity: 0 }, { x: -462, rotation: 0, scale: 1, opacity: 1, duration: 0.6, ease: "power3.out" }, T.line - 0.2)
   .to(lead, { x: 0, scale: 0.2, duration: 0.36, ease: "power3.in" }, T.line + 0.42).to(lead, { opacity: 0, duration: 0.06 }, T.line + 0.73)
   .fromTo("#core .ring", { scale: 1, opacity: 0.8 }, { scale: 1.8, opacity: 0, duration: 0.5, ease: "power2.out", immediateRender: false }, T.line + 0.74);
-rise("#m3", T.line); leave("#m3", START + RUN - 0.2); rise("#m4", START + RUN + 0.25); leave("#m4", T.site - 0.3);
+rise("#m3", T.line + 0.14); leave("#m3", START + RUN - 0.2); rise("#m4", START + RUN + 0.25); leave("#m4", T.site - 0.3);
 tl.fromTo("#track", { scaleX: 0, transformOrigin: "0 50%" }, { scaleX: 1, duration: 0.9, ease: "power3.inOut" }, T.line + 0.2)
   .fromTo("#rail", { scaleX: 0 }, { scaleX: 1, duration: RUN, ease: "sine.inOut" }, START)
   .to("#world", { y: 45, duration: 0.8, ease: "power3.inOut" }, T.tile + 0.72)
