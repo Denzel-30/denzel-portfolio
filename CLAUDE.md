@@ -76,12 +76,10 @@ These pieces depend on each other; change one with the others in mind.
 ### Cover films
 
 - `project.film` lays a silent looping MP4 over the case panel's cover (`work/CoverFilm.tsx`). The cover image stays underneath: it is the still for reduced motion and while the film loads. Cards keep the image only.
-- Sources are HyperFrames compositions in `films/<project>/` (1600x1000, 60 fps, GSAP on one paused timeline). `films/<project>/render.sh` collects assets from `public/`, renders (about 5 minutes for SameStack), then `grade.sh` grades and writes `public/images/work/<project>/film.mp4`. HyperFrames runs through `npx`, so it is not a dependency.
-- Look, per Denzel: an Apple event film. Black ground, light that moves across the product, white type, short lines, little colour outside the product.
-- Films show the real product: SameStack's cards are cut from the case-study screenshots by pixel position (the `fan()` calls in `film.js`), so re-measure them if a screenshot changes. The simulator frames and kingfisher come from `public/demos/samestack/`.
-- `films/samestack/stage.js` is the 3D phone (three.js, fetched by `prepare.sh`, not a dependency). It blurs motion by sampling the `gl` timeline several times a frame, so anything that moves the phone goes on `gl`, and everything else on `tl`. HyperFrames lint reports two errors here (`Math.random`, `requestAnimationFrame`); both are unused code inside three.js.
-- SameStack has two alternative cuts for Denzel to choose from: `studio` (daylight, white ground) and `rhythm` (hard cuts on a 0.4 s beat). `render.sh studio` or `render.sh rhythm` writes `films/samestack/assets/<cut>.mp4` and leaves the published film alone; `kit.js` belongs to `rhythm`. Denzel prefers `studio` (its intro and middle, up to “Every app, updated.”, are approved: leave them as is; he turned down the phone and the kingfisher for the second half, which tells the story on with an approval, a recap of every piece and the drawn mark as the only bird). Delete the cuts that lose.
-- Films start and end on plain black so the loop has no seam. Denzel approves each project's film before the next one starts.
+- Sources are HyperFrames compositions in `films/<project>/` (1600x1000, 60 fps, GSAP on one paused timeline). `films/<project>/render.sh` collects assets from `public/`, renders (about 3 minutes for SameStack), then `grade.sh` grades and writes `public/images/work/<project>/film.mp4`. HyperFrames runs through `npx`, so it is not a dependency.
+- Look, per Denzel: an Apple event film on a white studio ground (`#f5f5f7`): soft shadows, black type, short lines, colour only from the product. Films tell one story from start to end, bring every piece back for a recap, and close on the logo. He turned down a dark cut, a fast hard-cut one, a phone scrolling the site, and more than one bird logo in the ending.
+- Films show the real product: SameStack's messages, tasks, workflow and approval, and its icons, come from `public/demos/samestack/`.
+- Films start and end on the plain ground so the loop has no seam. Denzel approves each project's film before the next one starts; SameStack's is approved.
 
 ## Deployment
 

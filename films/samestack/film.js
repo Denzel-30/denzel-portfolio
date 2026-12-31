@@ -1,169 +1,177 @@
-/* SameStack cover film. Everything on screen is a function of timeline time.
-   `gl` drives the 3D stage and is sampled several times a frame for motion blur;
-   `tl` drives everything else and is the timeline HyperFrames seeks. */
+/* The film, on a white studio ground. The tools gather into the mark; the mark becomes one of their tiles, turns
+   messages into tasks, runs an inquiry down the line and leaves the big call to a person; then every
+   piece circles it once more and falls into the logo. */
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => gsap.utils.toArray(s);
-const FPS = 60;
-const T = { eye: 1.35, mark: 2.55, phone: 4.35, auto: 8.15, sim: 11.45, bird: 14.75, out: 17.15, end: 20.6 };
-const tl = gsap.timeline({ paused: true });
-const gl = gsap.timeline({ paused: true });
-gsap.set("#emblem, #halo, #simwrap, #bird, #birdglow, #big, #bigfade, #streak, #lockup, #veil", { opacity: 0 });
+const tl = gsap.timeline({ paused: true }); // the one HyperFrames seeks
+const T = { mark: 2.0, tile: 2.95, eat: 4.5, line: 7.0, ask: 11.75, sum: 15.6, logo: 19.0, end: 23.2 };
+gsap.set("#same, .top, #lockup, #tag span, #veil, #coremark, #core .tile", { opacity: 0 });
 
-/* ---- 1. macro: light crosses the wing, then finds the eye ---- */
-const macro = (id, from, to, at, dur) => tl.fromTo(`${id} .cam`, { transformOrigin: "0 0", ...from }, { ...to, duration: dur, ease: "none" }, at);
-const look = (x, y, s) => ({ scale: s, x: 800 - x * s, y: 500 - y * s }); // centre the shot on a plate point
-macro("#m1", look(1130, 330, 2.5), look(1075, 372, 2.24), 0, 1.75);
-tl.fromTo("#m1", { opacity: 0 }, { opacity: 1, duration: 0.45, ease: "power2.out" }, 0.02)
-  .fromTo("#m1", { "--p": "20%" }, { "--p": "92%", duration: 1.65, ease: "sine.inOut" }, 0)
-  .to("#m1", { opacity: 0, duration: 0.4, ease: "power2.in" }, T.eye - 0.2);
-macro("#m2", look(440, 566, 2.62), look(490, 552, 2.3), T.eye, 1.6);
-tl.fromTo("#m2", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power2.out" }, T.eye + 0.02)
-  .fromTo("#m2", { "--x": "12%", "--r": "15%" }, { "--x": "34%", "--r": "27%", duration: 1.05, ease: "power2.inOut" }, T.eye)
-  .fromTo("#iris", { opacity: 0, scale: 0.4 }, { opacity: 0.85, scale: 1, duration: 0.5, ease: "power2.out" }, T.eye + 0.5)
-  .to("#iris", { opacity: 0.35, duration: 0.5, ease: "sine.inOut" }, T.eye + 1)
-  .to("#m2", { opacity: 0, duration: 0.35, ease: "power2.in" }, T.mark - 0.2);
+const rise = (el, at, stagger = 0.12) => tl.fromTo(el, { opacity: 0, y: 40, filter: "blur(14px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.9, ease: "power3.out", stagger }, at);
+const leave = (el, at) => tl.to(el, { opacity: 0, y: -20, filter: "blur(12px)", duration: 0.35, ease: "power2.in" }, at);
 
-/* ---- 2. the mark: traced by light, filled with heat, then solid ---- */
-$$("#trace path").forEach((p) => p.setAttribute("pathLength", 1));
-const BLOBS = [ // colour, size, from, to (px in the 400 x 415 mark)
-  ["#ff6200", 250, [230, 330], [120, 250]], ["#00d5d0", 300, [-60, -40], [70, 60]], ["#0b62d6", 280, [-90, 190], [30, 230]],
-  ["#e9ffff", 130, [60, 40], [200, 190]], ["#ffb14a", 120, [330, 300], [210, 260]],
+/* ---- 1. the tools you already use, floating at different depths ---- */
+const TILES = [ // icon, x, y from centre, scale (near is big and soft)
+  ["slack", -560, -250, 1.1, 0], ["notion", -215, -345, 0.72, 1], ["googledrive", 250, -300, 0.92, 0], ["hubspot", 600, -170, 1.28, 2],
+  ["gmail", -640, 215, 0.84, 1], ["airtable", -150, 325, 1.18, 0], ["zapier", 470, 285, 0.98, 0],
 ];
-$$("#heat i").forEach((el, i) => {
-  const [c, s, a, b] = BLOBS[i];
-  Object.assign(el.style, { width: `${s}px`, height: `${s}px`, background: c });
-  tl.fromTo(el, { x: a[0], y: a[1], scale: 0.7 }, { x: b[0], y: b[1], scale: 1.15, duration: 1.7, ease: "sine.inOut" }, T.mark);
+const tiles = TILES.map(([icon]) => {
+  const d = document.createElement("div");
+  d.className = "tile"; d.innerHTML = ICONS[icon];
+  $("#tiles").append(d);
+  return d;
 });
-tl.set("#emblem", { opacity: 1 }, T.mark)
-  .fromTo("#emblem", { scale: 1.12 }, { scale: 1, duration: 1.35, ease: "power3.out" }, T.mark)
-  .fromTo("#halo", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 1.1, ease: "power2.out" }, T.mark + 0.15)
-  .to("#trace path", { strokeDashoffset: 0, duration: 0.75, ease: "power2.inOut", stagger: 0.035 }, T.mark)
-  .fromTo("#heat", { opacity: 0 }, { opacity: 1, duration: 0.55, ease: "power2.inOut" }, T.mark + 0.42)
-  .to("#trace", { opacity: 0, duration: 0.5 }, T.mark + 0.85)
-  .fromTo("#solid", { opacity: 0 }, { opacity: 1, duration: 0.45, ease: "power2.inOut" }, T.mark + 1.02)
-  // The camera passes through it.
-  .to("#emblem", { scale: 9, x: 330, y: 120, duration: 0.62, ease: "power4.in" }, T.phone - 0.45)
-  .to("#emblem", { opacity: 0, filter: "blur(24px)", duration: 0.26, ease: "power1.in" }, T.phone - 0.24)
-  .to("#halo", { opacity: 0, scale: 2.2, duration: 0.5, ease: "power3.in" }, T.phone - 0.4);
-
-/* ---- 3 and 4. the phone ---- */
-const stage = buildStage($("#stage"), [$("#t1"), $("#t2")]);
-const { phone, light, haze } = stage.state, [scr1, scr2] = stage.screens;
-const TEAL = { r: 0, g: 0.3, b: 0.32 }, BLUE = { r: 0, g: 0.13, b: 0.36 };
-gl.set(phone, { show: 1 }, T.phone - 0.12)
-  .set(scr1, { alpha: 1 }, T.phone - 0.12)
-  // Edge first: only the titanium catches light. Then it turns and pulls back.
-  .fromTo(phone, { x: 40, y: -210, z: 1250, rx: 5, ry: -84, rz: 13 }, { x: 372, y: -26, z: 0, rx: 3, ry: -25, rz: 3.5, duration: 1.95, ease: "power3.inOut" }, T.phone - 0.1)
-  .to(phone, { ry: -17, rz: 2.4, duration: 2.05, ease: "sine.inOut" }, T.phone + 1.85)
-  .fromTo(light, { turn: 62, k: 0 }, { turn: 0, duration: 2.3, ease: "power2.inOut" }, T.phone - 0.1)
-  .to(light, { k: 1, duration: 0.6, ease: "power2.out" }, T.phone - 0.1)
-  .to(light, { turn: 14, duration: 1.4, ease: "sine.inOut" }, T.phone + 2.2)
-  .fromTo(haze, { x: 0.72, y: 0.52, r: 0.5, k: 0, color: TEAL }, { k: 1.05, r: 0.78, duration: 1.7, ease: "power2.inOut" }, T.phone + 0.45)
-  .fromTo(scr1, { on: 0 }, { on: 1, duration: 0.7, ease: "power2.inOut" }, T.phone + 0.8)
-  .fromTo(scr1, { scroll: 0 }, { scroll: 330, duration: 1.25, ease: "power3.inOut" }, T.phone + 1.0)
-  // Across to the other side for the second screen.
-  .to(phone, { x: -350, ry: 23, rz: -3.2, duration: 1.25, ease: "power3.inOut" }, T.auto - 0.15)
-  .to(phone, { ry: 15, rz: -2.2, duration: 1.95, ease: "sine.inOut" }, T.auto + 1.1)
-  .to(light, { turn: 24, duration: 1.4, ease: "power2.inOut" }, T.auto - 0.15)
-  .to(haze, { x: 0.27, duration: 1.25, ease: "power3.inOut" }, T.auto - 0.15)
-  .to(haze.color, { ...BLUE, duration: 1.2, ease: "sine.inOut" }, T.auto - 0.1)
-  // Falls away into the dark.
-  .to(phone, { z: -5200, y: 260, x: 0, rx: 26, duration: 0.8, ease: "power3.in" }, T.sim - 0.6)
-  .to(light, { k: 0, duration: 0.35, ease: "power1.in" }, T.sim - 0.2)
-  .to(haze, { k: 0, duration: 0.6, ease: "power2.in" }, T.sim - 0.55)
-  .set(phone, { show: 0 }, T.sim + 0.2)
-  .set(phone, { show: 0 }, T.end);
-
-/** Cards leave their place in the screen and stack in front of it. `ys` are from the phone's centre, up. */
-function fan(index, screen, rects, ys, scroll, at, out, side, step) {
-  gl.to(screen, { soft: 1, duration: 0.7, ease: "power2.inOut" }, at);
-  rects.forEach(([x, y, w, h], i) => {
-    const c = stage.card(index, x, y, w, h, 1.36, scroll), t = at + i * step, odd = i % 2;
-    gl.set(c.state, { show: 1 }, t)
-      .to(c.state, { x: side * (6 + odd * 22), y: ys[i], z: 112 + odd * 46, s: 1, rz: 0, duration: 1.15, ease: "power4.out" }, t)
-      .to(c.state, { shadow: 1, duration: 0.6 }, t)
-      .to(c.state, { x: c.home.x, y: c.home.y, z: c.home.z, s: c.home.s, shadow: 0, duration: 0.5, ease: "power3.inOut" }, out + i * 0.03)
-      .set(c.state, { show: 0 }, out + i * 0.03 + 0.5);
-  });
-  gl.to(screen, { soft: 0, duration: 0.45, ease: "power2.inOut" }, out + 0.12);
-}
-fan(0, scr1, [[83, 679, 617, 263], [70, 971, 642, 133], [70, 1121, 642, 134], [70, 1273, 642, 133]],
-  [188, 12, -114, -240], 330, T.phone + 2.05, T.auto - 0.45, -1, 0.1);
-gl.set(scr2, { scroll: 330 }, 0).to(scr2, { alpha: 1, duration: 0.3, ease: "none" }, T.auto + 0.3).set(scr1, { alpha: 0 }, T.auto + 0.62);
-fan(1, scr2, [[70, 563, 642, 182], [70, 946, 642, 122], [70, 1073, 642, 116], [70, 1193, 642, 116], [70, 1312, 642, 122]],
-  [219, 85, -26, -137, -248], 330, T.auto + 1.05, T.sim - 0.55, 1, 0.14);
-
-function heads(id, at, out) {
-  const parts = $$(`${id} .eyebrow, ${id} .line`);
-  tl.fromTo(parts, { opacity: 0, y: 34, filter: "blur(12px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.95, ease: "power3.out", stagger: 0.13 }, at)
-    .to(parts, { opacity: 0, y: -18, filter: "blur(10px)", duration: 0.4, ease: "power2.in", stagger: 0.03 }, out);
-}
-heads("#copy1", T.phone + 1.35, T.auto - 0.4);
-heads("#copy2", T.auto + 0.75, T.sim - 0.6);
-
-/* ---- 5. the live simulator under one pool of light ---- */
-const COUNT = 198;
-const frames = Array.from({ length: COUNT }, (_, i) => {
-  const im = new Image();
-  im.src = `assets/sim/f_${String(i).padStart(3, "0")}.png`;
-  $("#simframes").append(im);
-  return im;
+TILES.forEach(([, x, y, s, soft], i) => {
+  const el = tiles[i], blur = `blur(${soft * 3}px)`;
+  tl.fromTo(el, { x: x * 1.9, y: y * 1.9, scale: s * 1.7, rotation: x / 40, opacity: 0, filter: "blur(18px)" }, { x, y, scale: s, rotation: x / 90, opacity: 1, filter: blur, duration: 1.15, ease: "power3.out" }, 0.05 + i * 0.045)
+    .to(el, { x: 0, y: 0, scale: 0.1, rotation: -x / 14, opacity: 0, filter: "blur(9px)", duration: 0.62, ease: "power3.in" }, T.mark - 0.5 + i * 0.02);
 });
-const simCtx = $("#sim").getContext("2d");
-let shown = -1;
-function drawSim(t) {
-  const i = Math.max(0, Math.min(COUNT - 1, Math.round((t - T.sim) * FPS)));
-  if (i === shown || !frames[i].complete) return;
-  shown = i;
-  simCtx.clearRect(0, 0, 1428, 960);
-  simCtx.drawImage(frames[i], 0, 0, 1428, 960);
-}
-tl.fromTo("#simwrap", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "power2.out" }, T.sim - 0.05)
-  .fromTo("#simwrap", { "--lx": "50%" }, { "--lx": "34%", duration: 1.2, ease: "sine.inOut" }, T.sim)
-  .to("#simwrap", { "--lx": "66%", duration: 1.45, ease: "sine.inOut" }, T.sim + 1.25)
-  .fromTo("#sim", { scale: 1.42, y: 150 }, { scale: 1, y: 0, duration: 1.5, ease: "power4.out" }, T.sim - 0.05)
-  .to("#sim", { scale: 1.05, duration: 1.4, ease: "sine.in" }, T.sim + 1.45)
-  .to("#simwrap", { opacity: 0, duration: 0.42, ease: "power2.in" }, T.bird - 0.42)
-  .fromTo("#sc1", { opacity: 0, y: 34, filter: "blur(12px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.8, ease: "power3.out" }, T.sim + 0.12)
-  .to("#sc1", { opacity: 0, y: -18, filter: "blur(10px)", duration: 0.35, ease: "power2.in" }, T.sim + 1.12)
-  .fromTo("#sc2", { opacity: 0, y: 34, filter: "blur(12px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.8, ease: "power3.out" }, T.sim + 1.42)
-  .to("#sc2", { opacity: 0, filter: "blur(10px)", duration: 0.35, ease: "power2.in" }, T.bird - 0.42);
+rise("#same", 0.35);
+tl.to("#same", { opacity: 0, scale: 0.7, filter: "blur(16px)", duration: 0.4, ease: "power2.in" }, T.mark - 0.3);
 
-/* ---- 6. the kingfisher crosses and the word lights up behind it ---- */
-const bird = $("#bird"), paintBird = buildKingfisher(bird), flap = { p: 0 };
-tl.set("#bird, #big, #bigfade", { opacity: 1 }, T.bird)
-  .fromTo("#birdglow", { opacity: 0, x: 500 }, { opacity: 1, x: 0, duration: 1.2, ease: "power3.out" }, T.bird)
-  .fromTo("#big", { "--w": "112%" }, { "--w": "-4%", duration: 1.35, ease: "power2.inOut" }, T.bird + 0.05)
-  .fromTo("#big", { scale: 1.07 }, { scale: 1, duration: 2.3, ease: "power3.out" }, T.bird)
-  .fromTo(bird, { x: 1180, y: -210, scale: 1.32, rotation: -9, transformOrigin: "50% 40%" }, { x: 34, y: -74, scale: 0.96, rotation: 0, duration: 1.55, ease: "power3.out" }, T.bird)
-  .fromTo(flap, { p: Math.PI * 0.2 }, { p: Math.PI * 6.3, duration: 3, ease: "none" }, T.bird)
-  .to(bird, { x: -1750, y: -300, scale: 1.2, rotation: 6, duration: 0.85, ease: "power3.in" }, T.out - 0.62)
-  .to("#birdglow, #big, #bigfade", { opacity: 0, duration: 0.45, ease: "power2.in" }, T.out - 0.42);
+/* The feathers land one by one. The lockup's own mark is used, enlarged at the centre. */
+const lock = $("#lockup"), feathers = $$("#lmark .feather"), letters = $$("#lockup .letter");
+// Where each feather swings to when the mark opens at the end: wings up and back, tail back, head forward.
+const FLARE = [[-20, -95, -9], [-70, -70, -8], [-105, -35, -7], [-90, 5, -5], [-120, 60, 6], [-95, 85, 8], [-70, 105, 10], [-105, 110, 9], [15, 80, 5], [70, 25, 2], [45, -45, 3]];
+const BIG = { x: 369, y: 35, scale: 2.1, transformOrigin: "10.3% 50%" };
+tl.set(letters, { opacity: 0 }, 0)
+  .set(lock, { opacity: 1, ...BIG }, T.mark)
+  .fromTo(feathers, { opacity: 0, x: (i) => (i % 2 ? 260 : -260), y: (i) => 160 - i * 50, scale: 0.3, rotation: (i) => (i % 2 ? 50 : -50), transformOrigin: "50% 50%" },
+    { opacity: 1, x: 0, y: 0, scale: 1, rotation: 0, duration: 0.85, ease: "power4.out", stagger: 0.03 }, T.mark);
 
-/* ---- 7. its wake becomes the light that lights the logo ---- */
-const tag = $("#tag");
-tag.innerHTML = "Same tools. Smarter work.".split(" ").map((w, i, a) => `<span class="w">${w}${i < a.length - 1 ? " " : ""}</span>`).join("");
-const letters = "#lockup .letter", feathers = "#lmark .feather";
-tl.fromTo("#streak", { opacity: 0, scaleX: 0.25, x: 500 }, { opacity: 1, scaleX: 1, x: -60, duration: 0.42, ease: "power3.out" }, T.out - 0.2)
-  .to("#streak", { scaleX: 0.1, scaleY: 0.5, x: -350, duration: 0.5, ease: "power3.inOut" }, T.out + 0.2)
-  .to("#streak", { opacity: 0, duration: 0.3, ease: "power2.in" }, T.out + 0.45)
-  .set("#lockup", { opacity: 1 }, T.out + 0.4)
-  .fromTo("#lmark", { filter: "brightness(3) blur(16px)" }, { filter: "brightness(1) blur(0px)", duration: 0.9, ease: "power3.out" }, T.out + 0.45)
-  .fromTo(feathers, { opacity: 0, scale: 0.86, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.8, ease: "power3.out", stagger: 0.025 }, T.out + 0.45)
-  .fromTo(letters, { opacity: 0, x: -46, filter: "blur(16px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.95, ease: "power3.out", stagger: 0.045 }, T.out + 0.62)
-  .fromTo("#halo", { opacity: 0, scale: 0.8 }, { opacity: 0.6, scale: 1.15, duration: 1.4, ease: "power2.out", immediateRender: false }, T.out + 0.5)
-  .fromTo("#sheen", { "--g": "-20%" }, { "--g": "120%", duration: 1.3, ease: "sine.inOut" }, T.out + 1.35)
-  .fromTo("#tag .w", { opacity: 0, y: 16, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.7, ease: "power3.out", stagger: 0.12 }, T.out + 1.25)
-  .to("#veil", { opacity: 1, duration: 0.55, ease: "power2.inOut" }, T.end - 0.6);
-
-tl.eventCallback("onUpdate", () => {
-  const t = tl.time();
-  const staged = t >= T.phone - 0.3 && t <= T.sim + 0.3;
-  $("#stage").style.opacity = staged ? 1 : 0;
-  if (staged) stage.frame(gl, t, FPS);
-  if (t >= T.sim - 0.2 && t <= T.bird) drawSim(t);
-  if (t >= T.bird - 0.1 && t <= T.out + 0.5) paintBird(0, true, flap.p, 1);
+/* ---- 2. the mark becomes a tile among them: messy in on one side, clear out on the other ---- */
+const cardsEl = $("#cards");
+const el = (cls, html, id) => { const d = document.createElement("div"); d.className = cls; if (id) d.id = id; d.innerHTML = html; cardsEl.append(d); return d; };
+const MSG = [
+  ["slack", "#ops · Lee", "New hire starts Monday. Can someone get them a laptop?", -515, -165, -5, 1],
+  ["file-text", "Paper form · scanned", "Invoice no. 1042. Please check the PO before Friday.", -535, 75, 4, 0.92],
+  ["mail", "Email · Dana at Acme", "Hi! Could you send a quote for 40 seats? We need it today.", -495, 310, -3, 1.02],
+];
+const TASK = [["L", "New hire laptop", "Lee", "Monday"], ["S", "Invoice 1042", "Sam", "Friday"], ["M", "Quote for 40 seats", "Maya", "Today"]];
+tl.to(lock, { scale: 0.76, duration: 0.7, ease: "power3.inOut" }, T.tile)
+  .fromTo("#core .tile", { opacity: 0, scale: 1.9, filter: "blur(16px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.7, ease: "power3.inOut" }, T.tile)
+  .set("#coremark", { opacity: 1 }, T.tile + 0.7).set(lock, { opacity: 0 }, T.tile + 0.72);
+rise("#m1", T.tile + 0.55); leave("#m1", T.eat + 0.35); rise("#m2", T.eat + 0.6); leave("#m2", T.line - 0.28);
+MSG.forEach(([icon, from, text, x, y, r, s], i) => {
+  const m = el("card msg", `<small>${ICONS[icon]}${from}</small>${text}`), at = T.tile + 0.4 + i * 0.13, eat = T.eat + i * 0.42;
+  tl.fromTo(m, { x: x - 620, y: y + 80, scale: s * 1.35, rotation: r * 3, opacity: 0, filter: "blur(16px)" }, { x, y, scale: s, rotation: r, opacity: 1, filter: "blur(0px)", duration: 1, ease: "power3.out" }, at)
+    .to(m, { x: 0, y: 0, scale: 0.16, rotation: r * -3, duration: 0.46, ease: "power3.in" }, eat)
+    .to(m, { opacity: 0, duration: 0.08, ease: "none" }, eat + 0.4);
+  // The tile takes a breath as each one goes in, and a clear task comes out.
+  tl.fromTo("#core .tile", { scale: 1 }, { scale: 1.1, duration: 0.1, ease: "power2.out", immediateRender: false }, eat + 0.42)
+    .to("#core .tile", { scale: 1, duration: 0.22, ease: "power2.inOut" }, eat + 0.52)
+    .fromTo("#core .ring", { scale: 1, opacity: 0.8 }, { scale: 1.7, opacity: 0, duration: 0.4, ease: "power2.out", immediateRender: false }, eat + 0.42);
+  const [who, title, name, day] = TASK[i];
+  const c = el("card task", `<div class="who">${who}</div><div><b>${title}</b><span>${name}</span></div><em>${day}</em>`);
+  tl.fromTo(c, { x: 0, y: 0, scale: 0.16, opacity: 0 }, { x: 500, y: -170 + i * 170, scale: 1, duration: 0.8, ease: "power4.out" }, eat + 0.46)
+    .to(c, { opacity: 1, duration: 0.1, ease: "none" }, eat + 0.46)
+    .to(c, { x: 1300, scale: 1.15, filter: "blur(12px)", opacity: 0, duration: 0.5, ease: "power3.in" }, T.line - 0.35 + i * 0.05);
 });
 
+/* ---- 3. one inquiry runs down the line and the camera flies with it ---- */
+const STEP = 620, RUN = 2.5, START = T.line + 0.75;
+const APPS = [["hubspot", "HubSpot", "Contact and deal created"], ["git-branch", "Route", "West territory, so Maya"], ["googlecalendar", "Calendar", "Call booked Thu, 10:00"], ["slack", "Slack", "#sales: “New lead for Maya”"]];
+const lead = el("card", `<div class="who">AR</div><div><b>New inquiry</b><span>Alex Rivera · Northline · 40 seats</span></div>`, "lead");
+tl.fromTo(lead, { x: -1150, y: 0, scale: 1.2, rotation: -7, opacity: 0 }, { x: -462, rotation: 0, scale: 1, opacity: 1, duration: 0.6, ease: "power3.out" }, T.line - 0.2)
+  .to(lead, { x: 0, scale: 0.2, duration: 0.36, ease: "power3.in" }, T.line + 0.42).to(lead, { opacity: 0, duration: 0.06 }, T.line + 0.73)
+  .fromTo("#core .ring", { scale: 1, opacity: 0.8 }, { scale: 1.8, opacity: 0, duration: 0.5, ease: "power2.out", immediateRender: false }, T.line + 0.74);
+rise("#m3", T.line + 0.14); leave("#m3", START + RUN - 0.2); rise("#m4", START + RUN + 0.25); leave("#m4", T.ask - 0.1);
+tl.fromTo("#track", { scaleX: 0, transformOrigin: "0 50%" }, { scaleX: 1, duration: 0.9, ease: "power3.inOut" }, T.line + 0.2)
+  .fromTo("#rail", { scaleX: 0 }, { scaleX: 1, duration: RUN, ease: "sine.inOut" }, START)
+  .to("#world", { y: 45, duration: 0.8, ease: "power3.inOut" }, T.tile + 0.72)
+  .fromTo("#world", { x: 0, y: 45, scale: 1, rotationY: 0, rotationX: 0 }, { x: -STEP * 4 * 1.2, scale: 1.2, y: 45, duration: RUN, ease: "sine.inOut", immediateRender: false }, START)
+  .to("#world", { rotationY: 17, duration: RUN * 0.45, ease: "sine.inOut" }, START)
+  .to("#world", { rotationY: 0, duration: 1, ease: "power3.inOut" }, START + RUN - 0.1)
+  // Pull back: the whole workflow in one look.
+  .to("#world", { x: -STEP * 2 * 0.52, scale: 0.52, y: 60, duration: 1.05, ease: "power3.inOut" }, START + RUN);
+APPS.forEach(([icon, name, text], i) => {
+  const n = document.createElement("div");
+  n.className = "node";
+  n.innerHTML = `<div class="ring"></div><div class="tile">${ICONS[icon]}<div class="lit">${ICONS[icon]}</div></div><div class="tick" style="color:#fff">${ICONS.tick}</div><div class="note"><i>${name}</i>${text}</div>`;
+  $("#world").append(n);
+  gsap.set(n, { x: STEP * (i + 1) });
+  const q = (s) => n.querySelector(s);
+  // When the line, easing in and out, touches this tile's near edge.
+  const p = (STEP * (i + 1) - 125) / (STEP * 4), hit = START + (RUN * Math.acos(1 - 2 * p)) / Math.PI;
+  tl.fromTo(q(".tile"), { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.6, ease: "power3.out" }, T.line + 0.35 + i * 0.1)
+    .fromTo(q(".lit"), { opacity: 0 }, { opacity: 1, duration: 0.16, ease: "none" }, hit)
+    .to(q(".tile"), { scale: 1.12, duration: 0.12, ease: "power2.out" }, T.line + 1.0 > hit ? T.line + 1.0 : hit)
+    .to(q(".tile"), { scale: 1, duration: 0.4, ease: "power2.inOut" }, (T.line + 1.0 > hit ? T.line + 1.0 : hit) + 0.12)
+    .fromTo(q(".ring"), { scale: 1, opacity: 0.8 }, { scale: 1.6, opacity: 0, duration: 0.5, ease: "power2.out", immediateRender: false }, hit)
+    .fromTo(q(".tick"), { scale: 0 }, { scale: 1, duration: 0.45, ease: "back.out(2)" }, hit + 0.12)
+    .fromTo(q(".note"), { opacity: 0, y: 24, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.5, ease: "power3.out" }, hit + 0.05)
+    // Too small to read from back here, so only the names stay.
+    .to(q(".note"), { opacity: 0, duration: 0.3 }, START + RUN + 0.1);
+});
+
+/* ---- 4. one thing it will not do alone: the big call waits for a person ---- */
+const beat = (el, at, out) => tl.fromTo(el, { opacity: 0, y: 34, filter: "blur(12px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.45, ease: "power3.out" }, at)
+  .to(el, { opacity: 0, y: -20, filter: "blur(12px)", duration: 0.22, ease: "power2.in" }, out);
+const gulp = (at, size = 1.12) => tl.fromTo("#core .tile", { scale: 1 }, { scale: size, duration: 0.1, ease: "power2.out", immediateRender: false }, at)
+  .to("#core .tile", { scale: 1, duration: 0.3, ease: "power2.inOut" }, at + 0.1)
+  .fromTo("#core .ring", { scale: 1, opacity: 0.8 }, { scale: 1.8, opacity: 0, duration: 0.5, ease: "power2.out", immediateRender: false }, at);
+const CLICK = T.ask + 2.0, BACK = T.sum - 0.6;
+const ask = el("card", `<div class="state"><i class="wait">Waiting on you</i><i class="yes">Approved just now</i></div><b>Invoice approvals · Northline</b>
+  <dl><div><dt>Amount</dt><dd>$12,000</dd></div><div><dt>From</dt><dd>Maya, Sales</dd></div><div><dt>Rule</dt><dd>Over $10k</dd></div></dl>
+  <div class="btns"><u>Reject</u><u class="ok"><span class="wait">Approve</span><span class="yes">${ICONS.tick}Approved</span></u></div>`, "ask");
+tl.to("#world", { x: -365, scale: 1, y: 45, duration: 0.95, ease: "power3.inOut" }, T.ask - 0.1)
+  .to("#track, #rail, .node:not(#core)", { opacity: 0, duration: 0.45, ease: "power2.in" }, T.ask)
+  .fromTo(ask, { x: 0, y: 0, scale: 0.12, opacity: 0, rotation: -5 }, { x: 590, y: 20, scale: 1, rotation: 0, duration: 0.85, ease: "power4.out" }, T.ask + 0.6)
+  .to(ask, { opacity: 1, duration: 0.1, ease: "none" }, T.ask + 0.6)
+  .fromTo("#cursor", { x: 1250, y: 620, opacity: 0 }, { x: 855, y: 140, opacity: 1, duration: 0.85, ease: "power3.inOut" }, T.ask + 1.05)
+  .to("#cursor", { scale: 0.82, duration: 0.09, ease: "power2.in" }, CLICK - 0.09).to("#cursor", { scale: 1, duration: 0.25, ease: "power2.out" }, CLICK)
+  .to("#ask .ok", { scale: 0.94, duration: 0.09, ease: "power2.in" }, CLICK - 0.09).to("#ask .ok", { scale: 1, duration: 0.5, ease: "back.out(3)" }, CLICK)
+  .set("#ask .wait", { opacity: 0 }, CLICK).set("#ask .yes", { opacity: 1 }, CLICK)
+  .fromTo("#ask .ok", { boxShadow: "0 0 0 0px rgba(0,184,184,0.5)" }, { boxShadow: "0 0 0 34px rgba(0,184,184,0)", duration: 0.7, ease: "power2.out", immediateRender: false }, CLICK)
+  .to("#cursor", { x: 1050, y: 620, opacity: 0, duration: 0.6, ease: "power2.in" }, CLICK + 0.35)
+  .to(ask, { x: 0, y: 0, scale: 0.12, rotation: 5, duration: 0.46, ease: "power3.in" }, BACK)
+  .to(ask, { opacity: 0, duration: 0.08, ease: "none" }, BACK + 0.4)
+  .to("#world", { x: 0, duration: 0.8, ease: "power3.inOut" }, BACK + 0.1);
+gulp(T.ask + 0.6); gulp(BACK + 0.44);
+beat("#m5", T.ask + 0.3, CLICK - 0.25); beat("#m6", CLICK + 0.02, BACK);
+
+/* ---- 5. the whole story at once: every piece of it comes back out and circles the mark ---- */
+const MINI = [ // group, base size, markup; groups alternate so the ring always looks evenly filled
+  ...MSG.map(([icon, from, text]) => [0, 0.53, "card msg", `<small>${ICONS[icon]}${from}</small>${text}`]),
+  ...APPS.map(([icon]) => [1, 0.47, "node", `<div class="tile">${ICONS[icon]}<div class="lit">${ICONS[icon]}</div></div><div class="tick" style="color:#fff">${ICONS.tick}</div>`]),
+  ...[...TASK, [ICONS.tick, "$12,000 invoice", "You", "Approved"]].map(([who, title, name, day]) => [2, 0.52, `card task${day === "Approved" ? " done" : ""}`, `<div class="who">${who}</div><div><b>${title}</b><span>${name}</span></div><em>${day}</em>`]),
+];
+const SEAT = [0, 4, 8, 1, 3, 6, 9, 2, 5, 7, 10], ring = { spin: 0, r: 1, blur: 0 };
+const minis = MINI.map(([group, size, cls, html], i) => {
+  const d = document.createElement("div");
+  d.className = cls; d.innerHTML = html; $("#world").append(d);
+  const state = { k: 0 };
+  tl.to(state, { k: 1, duration: 0.95, ease: "power3.out" }, T.sum + group * 0.8 + (i % 4) * 0.07);
+  return { d, size, state, seat: (SEAT[i] / MINI.length) * Math.PI * 2 };
+});
+const circle = () => minis.forEach(({ d, size, state, seat }) => {
+  const a = seat + ring.spin, k = state.k * ring.r, far = (1 - Math.sin(a)) / 2;
+  gsap.set(d, { x: Math.cos(a) * 615 * k, z: Math.sin(a) * 380 * k, y: Math.sin(a) * 262 * k + 12, scale: size * (0.15 + 0.85 * k), opacity: Math.min(1, k * 5) * (1 - 0.35 * far), filter: `blur(${far * far * 4 + ring.blur}px)` });
+});
+[0, 1, 2].forEach((g) => gulp(T.sum + g * 0.8, 1.1));
+beat("#s1", T.sum + 0.1, T.sum + 0.78); beat("#s2", T.sum + 0.9, T.sum + 1.58); beat("#s3", T.sum + 1.7, T.sum + 2.38); beat("#s4", T.sum + 2.5, T.logo - 0.25);
+// It turns steadily, then winds up and falls into the mark.
+tl.to(ring, { spin: 2.3, duration: T.logo - T.sum - 0.75, ease: "none" }, T.sum)
+  .to(ring, { spin: 6.2, duration: 0.75, ease: "power2.in" }, T.logo - 0.75)
+  .to(ring, { r: 0, blur: 7, duration: 0.6, ease: "power3.in" }, T.logo - 0.6);
+
+/* ---- 6. one mark, the same one all along, opens its feathers and takes its name ---- */
+tl.set(lock, { opacity: 1, x: 369, y: 80, scale: 0.76 }, T.logo).set("#coremark", { opacity: 0 }, T.logo)
+  .to("#core .tile", { scale: 2.6, opacity: 0, filter: "blur(18px)", duration: 0.6, ease: "power3.out" }, T.logo)
+  .fromTo("#core .ring", { scale: 1, opacity: 0.9 }, { scale: 4.6, opacity: 0, duration: 1, ease: "power3.out", immediateRender: false }, T.logo)
+  .fromTo("#glow", { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 1.1, ease: "power3.out" }, T.logo)
+  .to(lock, { scale: 2.3, y: 15, duration: 0.55, ease: "power4.out" }, T.logo)
+  .to(feathers, { x: (i) => FLARE[i][0], y: (i) => FLARE[i][1], rotation: (i) => FLARE[i][2], duration: 0.5, ease: "power4.out", stagger: 0.012 }, T.logo)
+  .to(feathers, { x: 0, y: 0, rotation: 0, duration: 0.8, ease: "power3.inOut", stagger: 0.02 }, T.logo + 0.45)
+  .to(lock, { x: -92, y: -60, scale: 1.25, duration: 0.95, ease: "power3.inOut" }, T.logo + 0.75)
+  .fromTo(letters, { opacity: 0, x: -90, filter: "blur(18px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.9, ease: "power3.out", stagger: 0.05, immediateRender: false }, T.logo + 1.2)
+  .set("#sheen", { opacity: 1 }, T.logo + 1.95)
+  .fromTo("#sheen", { "--g": "8%" }, { "--g": "122%", duration: 1.3, ease: "sine.inOut" }, T.logo + 1.95)
+  .to("#glow", { opacity: 0.55, duration: 1.2, ease: "sine.inOut" }, T.logo + 1.2);
+rise("#tag span", T.logo + 1.75, 0.28);
+tl.to("#veil", { opacity: 1, duration: 0.5, ease: "power2.inOut" }, T.end - 0.52);
+
+tl.eventCallback("onUpdate", circle);
+circle();
 window.__timelines = window.__timelines || {};
 window.__timelines.main = tl;
