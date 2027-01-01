@@ -3,6 +3,9 @@
 
     python3 sound.py <out.mp4> [<music file> <second of the track that lands on the logo> <tempo factor>]
 
+Music: assets/sound/origami.mp3 at 44.19, "Origami" by Scott Buckley, CC-BY 4.0, www.scottbuckley.com.au
+(https://www.scottbuckley.com.au/library/origami/). The credit must be visible wherever the film plays with sound.
+
 Needs numpy. Effects (Pixabay licence, free, no credit) go in assets/sound/, which is not committed.
 """
 import math, subprocess, sys
@@ -71,7 +74,7 @@ if len(sys.argv) > 2:
     bed = bed / np.sqrt((bed ** 2).mean()) * 10 ** (-21 / 20)
     t = np.arange(len(fx)) / SR
     # Held back, a step up at the mark and the line, a breath before the logo, then full; gone with the picture.
-    level = np.interp(t, [0, 0.4, MARK - 0.1, MARK, LINE, LOGO - 0.7, LOGO - 0.1, LOGO, END - 1.3, END], [0, 0.5, 0.5, 0.8, 0.85, 0.85, 0.4, 1.1, 1.0, 0])
+    level = np.interp(t, [0, 0.4, MARK - 0.1, MARK, LINE, LOGO - 0.7, LOGO - 0.1, LOGO, END - 1.3, END], [0, 0.5, 0.5, 0.8, 0.85, 0.85, 0.7, 1.1, 1.0, 0])
     mix = fx + bed * level[:, None]
 
 mix[-int(0.05 * SR):] *= np.linspace(1, 0, int(0.05 * SR))[:, None]
