@@ -206,6 +206,8 @@ export const projects: Project[] = [
       src: "/images/work/meetsmatcha/cover.webp", w: 1600, h: 1000,
       alt: "The Meets Matcha home page: a full-screen photo of a bowl of whisked matcha under the line More than a drink. It's a pause., with an Order ahead button and a card for the most ordered drink.",
     },
+    film: "/images/work/meetsmatcha/film.mp4",
+    cardFilm: "/images/work/meetsmatcha/film-card.mp4",
     year: "2026",
     problem:
       "A small matcha bar took every order over Instagram messages, so each one was retyped by hand and nothing told the customer whether their payment had gone through.",
