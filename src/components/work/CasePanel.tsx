@@ -61,7 +61,8 @@ export function CasePanel({ project, onClose, returnFocus }: Props) {
 
   function close() {
     const t = tl.current;
-    if (!t) return onClose();
+    // Reduced motion: a zero-length timeline never reports onReverseComplete.
+    if (!t?.duration()) { onClose(); returnFocus?.focus({ preventScroll: true }); return; }
     t.timeScale(1.6).reverse().eventCallback("onReverseComplete", () => {
       t.eventCallback("onReverseComplete", null);
       onClose();
