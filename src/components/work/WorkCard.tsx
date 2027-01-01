@@ -1,11 +1,14 @@
 import { useRef } from "react";
 import type { Project } from "@/content/projects";
 import { ArrowUpRight } from "../Icons";
+import { CoverFilm } from "./CoverFilm";
 
 type Props = {
   project: Project;
   index: number;
   active: boolean;
+  /** The open card's film rests while a case study covers the page. */
+  filmOn: boolean;
   /** Opens this project (collapsed) or its case study (already open). */
   onSelect: (el: HTMLButtonElement) => void;
   onFocus?: () => void;
@@ -43,7 +46,9 @@ function Toggle({ active, className = "" }: { active: boolean; className?: strin
  * animates; the cover and the open-state text are sized to the open width
  * (container units on the accordion), so nothing inside reflows while it moves.
  */
-export function WorkPanel({ project, index, active, onSelect, onFocus }: Props) {
+export function WorkPanel({ project, index, active, filmOn, onSelect, onFocus }: Props) {
+  // Films are pale: the open card's labels sit on dark chips instead of the scrim.
+  const chip = active && project.cardFilm ? "bg-black/90" : "";
   return (
     <button
       type="button"
@@ -62,12 +67,13 @@ export function WorkPanel({ project, index, active, onSelect, onFocus }: Props) 
           project={project}
           className={`size-full transition-transform duration-[1200ms] ease-out-expo motion-reduce:transition-none ${active ? "scale-100 group-hover:scale-[1.03]" : "scale-[1.06]"}`}
         />
+        {project.cardFilm && <CoverFilm src={project.cardFilm} on={filmOn} />}
       </span>
       {/* Dim veil on collapsed panels, a bottom scrim for the open one's text. */}
       <span aria-hidden="true" className={`absolute inset-0 bg-black/60 transition-opacity duration-700 ${EASE} ${active ? "opacity-0" : "opacity-100 group-hover:opacity-80"}`} />
-      <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1/2 bg-[linear-gradient(to_top,rgba(0,0,0,0.7),transparent)]" />
+      <span aria-hidden="true" className={`absolute inset-x-0 bottom-0 h-1/2 bg-[linear-gradient(to_top,rgba(0,0,0,0.7),transparent)] transition-opacity duration-500 ${chip ? "opacity-0" : ""}`} />
 
-      <span className="absolute top-4 left-4 text-caption font-medium text-white/80">{num(index)}</span>
+      <span className={`absolute top-3 left-2 rounded-pill px-2 py-1 text-caption font-medium text-white/80 transition-colors duration-500 ${chip}`}>{num(index)}</span>
       <Toggle active={false} className={`absolute top-3 right-3 size-6 transition-opacity duration-300 ${active ? "opacity-0" : "opacity-80 delay-200"}`} />
 
       {/* Collapsed: the title runs up the panel. */}
@@ -84,7 +90,7 @@ export function WorkPanel({ project, index, active, onSelect, onFocus }: Props) 
       <span
         className={`absolute bottom-0 left-0 flex w-[var(--open-w)] min-w-full items-end justify-between gap-4 p-6 transition-[opacity,translate] ${active ? "translate-y-0 opacity-100 delay-300 duration-500 ease-out-expo" : "translate-y-2 opacity-0 duration-150"}`}
       >
-        <span className="min-w-0">
+        <span className={`min-w-0 ${chip && `rounded-sm px-4 py-3 ${chip}`}`}>
           <span className="block text-h3 font-medium">{project.title}</span>
           <span className="mt-1 block text-caption font-medium text-white/70">{project.kind}</span>
           {active && <span className="sr-only">, open case study</span>}
@@ -99,7 +105,7 @@ export function WorkPanel({ project, index, active, onSelect, onFocus }: Props) 
  * Phones and tablets: one row of the vertical accordion. The header always
  * shows; the cover opens beneath it by animating grid rows from 0fr to 1fr.
  */
-export function WorkRow({ project, index, active, onSelect }: Props) {
+export function WorkRow({ project, index, active, filmOn, onSelect }: Props) {
   const head = useRef<HTMLButtonElement>(null);
   return (
     <div data-work-item data-active={active} className="overflow-hidden rounded-md border border-line bg-surface">
@@ -129,6 +135,7 @@ export function WorkRow({ project, index, active, onSelect }: Props) {
           >
             <span className="relative block aspect-[16/10] overflow-hidden rounded-sm">
               <Cover project={project} className={`size-full transition-[scale,opacity] duration-700 ease-out-expo motion-reduce:transition-none ${active ? "scale-100 opacity-100" : "scale-[1.06] opacity-0"}`} />
+              {project.cardFilm && <CoverFilm src={project.cardFilm} on={filmOn} />}
             </span>
           </button>
         </div>

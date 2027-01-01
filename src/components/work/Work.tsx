@@ -115,7 +115,7 @@ export function Work() {
               style={{ width: `calc(100cqw + ${n - V} * var(--step))`, marginLeft: `calc(${-view} * var(--step))` }}
             >
               {projects.map((p, i) => (
-                <WorkPanel key={p.slug} project={p} index={i} active={i === active} onSelect={(el) => select(i, el)} onFocus={() => show(i)} />
+                <WorkPanel key={p.slug} project={p} index={i} active={i === active} filmOn={i === active && !open} onSelect={(el) => select(i, el)} onFocus={() => show(i)} />
               ))}
             </div>
           </div>
@@ -123,7 +123,7 @@ export function Work() {
           {/* Phones and tablets */}
           <div className="flex flex-col gap-2 lg:hidden">
             {projects.map((p, i) => (
-              <WorkRow key={p.slug} project={p} index={i} active={i === active} onSelect={(el) => select(i, el)} />
+              <WorkRow key={p.slug} project={p} index={i} active={i === active} filmOn={i === active && !open} onSelect={(el) => select(i, el)} />
             ))}
           </div>
 

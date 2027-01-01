@@ -8,3 +8,6 @@ format=gbrp,curves=all='0/0 0.25/0.235 0.75/0.77 1/1',colorchannelmixer=1.0472:-
 scale=out_color_matrix=bt709:out_range=tv,format=yuv420p,noise=c0s=3:c0f=t+u" \
   -c:v libx264 -preset slow -crf 23 -profile:v high -colorspace bt709 -color_primaries bt709 -color_trc bt709 \
   -movflags +faststart ../../public/images/work/samestack/film.mp4
+# The Works card plays a smaller copy.
+ffmpeg -v error -y -i ../../public/images/work/samestack/film.mp4 -an -vf scale=960:-2:flags=lanczos \
+  -c:v libx264 -preset slow -crf 27 -profile:v high -movflags +faststart ../../public/images/work/samestack/film-card.mp4
