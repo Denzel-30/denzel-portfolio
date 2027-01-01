@@ -80,7 +80,7 @@ These pieces depend on each other; change one with the others in mind.
 - Sources are HyperFrames compositions in `films/<project>/` (1600x1000, 60 fps, GSAP on one paused timeline). `films/<project>/render.sh` collects assets from `public/`, renders (about 3 minutes for SameStack), then `grade.sh` grades and writes `public/images/work/<project>/film.mp4`. HyperFrames runs through `npx`, so it is not a dependency.
 - Look, per Denzel: an Apple event film on a pale studio ground (SameStack `#f5f5f7`, Meets Matcha cream `#fefaf2`): soft shadows, black type, short lines, colour only from the product. Films tell one story from start to end, bring every piece back for a recap, and close on the logo. He turned down a dark cut, a fast hard-cut one, a phone scrolling the site, and more than one bird logo in the ending.
 - Films show the real product: SameStack's messages, tasks, workflow and approval, and its icons, come from `public/demos/samestack/`. Meets Matcha's bowl is the live site's own loader (`loader()` in its `app.js`, moves from `loader-motion.js`) with the classes renamed `b-*`; its drinks are cut from `desktop-home-menu.webp` by pixel position in `prepare.sh`, and the chat messages are sample text.
-- Films start and end on the plain ground so the loop has no seam. Denzel approves each project's film before the next one starts; SameStack's is approved.
+- Films start and end on the plain ground so the loop has no seam. Denzel approves each project's film before the next one starts; SameStack's is approved. A film starts over when its card or case study closes; scrolling away only pauses it.
 
 ## Deployment
 

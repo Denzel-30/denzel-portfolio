@@ -26,6 +26,9 @@ export function CoverFilm({ src, on = true, className = "" }: { src: string; on?
     return () => ctl.abort();
   }, [play, url, src]);
 
+  // Closing the card or its case study starts the film over; scrolling away only pauses it.
+  useEffect(() => { if (on && video.current) video.current.currentTime = 0; }, [on]);
+
   useEffect(() => () => { if (url) URL.revokeObjectURL(url); }, [url]);
 
   useEffect(() => {
