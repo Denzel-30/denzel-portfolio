@@ -40,5 +40,9 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 .wrangler
+
+# cover films: collected or rendered by films/*/render.sh
+/films/*/assets/
+/films/*/.hyperframes/
 .reanimate/
 .reanimate/

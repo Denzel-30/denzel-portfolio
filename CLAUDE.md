@@ -73,6 +73,14 @@ These pieces depend on each other; change one with the others in mind.
 - The copy differs from `dist/` in five ways; redo them when copying again: `glide` and `feathers` are webp, `robots` is noindex, the og/twitter tags are removed, the scrollbar is hidden, and `resetDemos()` in `app.js` clears `#p1 .wait` instead of `.wait` (which broke the approval panel's labels).
 - Screens in `public/images/work/samestack/` were captured from that copy at 390x844 and 1440x900. Names and figures in the demos are sample data. `services-first-version.webp` is the dropped three-layer services section.
 
+### Cover films
+
+- `project.film` lays a silent looping MP4 over the case panel's cover (`work/CoverFilm.tsx`). The cover image stays underneath: it is the still for reduced motion and while the film loads. Cards keep the image only.
+- Sources are HyperFrames compositions in `films/<project>/` (1600x1000, 60 fps, GSAP on one paused timeline). `films/<project>/render.sh` collects assets from `public/`, renders (about 3 minutes for SameStack), then `grade.sh` grades and writes `public/images/work/<project>/film.mp4`. HyperFrames runs through `npx`, so it is not a dependency.
+- Look, per Denzel: an Apple event film on a pale studio ground (SameStack `#f5f5f7`, Meets Matcha cream `#fefaf2`): soft shadows, black type, short lines, colour only from the product. Films tell one story from start to end, bring every piece back for a recap, and close on the logo. He turned down a dark cut, a fast hard-cut one, a phone scrolling the site, and more than one bird logo in the ending.
+- Films show the real product: SameStack's messages, tasks, workflow and approval, and its icons, come from `public/demos/samestack/`. Meets Matcha's bowl is the live site's own loader (`loader()` in its `app.js`, moves from `loader-motion.js`) with the classes renamed `b-*`; its drinks are cut from `desktop-home-menu.webp` by pixel position in `prepare.sh`, and the chat messages are sample text.
+- Films start and end on the plain ground so the loop has no seam. Denzel approves each project's film before the next one starts; SameStack's is approved.
+
 ## Deployment
 
 Cloudflare Workers Builds deploys from the `claude/project-thread-429are` branch on push (live at https://denzelescoto.site); `wrangler.jsonc` serves `./out` with the 404 page. Ask Denzel before pushing to the deploy branch or running `wrangler deploy`.
