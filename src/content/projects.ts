@@ -240,26 +240,6 @@ export const projects: Project[] = [
           "It has to run on a phone browser and load over a normal connection. It also has to work with thumbs on glass and with arrow keys.",
       },
       {
-        heading: "It started with one car",
-        body:
-          "Before there was a game, I made an interactive 3D car: turn it, change the paint, switch from sunset to night.",
-        figure: {
-          src: "/images/work/coffeerun/early-car.webp", w: 1600, h: 1000,
-          alt: "An early 3D scene: a silver sports car on wet paving under a concrete roof, with warm sunset light along its side.",
-          caption: "First 3D scene: an unofficial study of a Porsche 911 in a wet courtyard.",
-        },
-      },
-      {
-        heading: "Then a street to drive down",
-        body:
-          "Next came a playable night street. I built its look one layer at a time, from plain boxes to textures, then wet reflections, neon and rain.",
-        figure: {
-          src: "/images/work/coffeerun/early-street.webp", w: 1920, h: 1000,
-          alt: "The same driving scene at three stages, side by side: flat coloured boxes, a detailed grey street with brick and shop signs, and the finished street at night with neon, rain and reflections.",
-          caption: "One street, three stages. The view from behind the car stayed for Coffee Run.",
-        },
-      },
-      {
         heading: "Process",
         body:
           "I kept the type white, small and in the corners, with one big italic number for speed. Yellow is saved for what matters next: the main button, the combo and the delivery lane.",
@@ -273,6 +253,26 @@ export const projects: Project[] = [
         heading: "Key decisions",
         body:
           "The coffee is the health bar: it cools as you drive, and hard braking spills it. To deliver, you slow to 80 km/h inside a lane painted on the road, so the instruction is in the place you are already looking.",
+      },
+      {
+        heading: "Before the game: one car",
+        body:
+          "The first step was an interactive 3D car: turn it, change the paint, switch from sunset to night.",
+        figure: {
+          src: "/images/work/coffeerun/early-car.webp", w: 1600, h: 1000,
+          alt: "An early 3D scene: a silver sports car on wet paving under a concrete roof, with warm sunset light along its side.",
+          caption: "First 3D scene: an unofficial study of a Porsche 911 in a wet courtyard.",
+        },
+      },
+      {
+        heading: "Before the game: one street",
+        body:
+          "Next came a playable night street. I built its look one layer at a time, from plain boxes to textures, then wet reflections, neon and rain.",
+        figure: {
+          src: "/images/work/coffeerun/early-street.webp", w: 1920, h: 1000,
+          alt: "The same driving scene at three stages, side by side: flat coloured boxes, a detailed grey street with brick and shop signs, and the finished street at night with neon, rain and reflections.",
+          caption: "One street, three stages. The view from behind the car stayed for Coffee Run.",
+        },
       },
       {
         heading: "Iterations",
