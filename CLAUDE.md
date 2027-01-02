@@ -73,6 +73,13 @@ These pieces depend on each other; change one with the others in mind.
 - The copy differs from `dist/` in five ways; redo them when copying again: `glide` and `feathers` are webp, `robots` is noindex, the og/twitter tags are removed, the scrollbar is hidden, and `resetDemos()` in `app.js` clears `#p1 .wait` instead of `.wait` (which broke the approval panel's labels).
 - Screens in `public/images/work/samestack/` were captured from that copy at 390x844 and 1440x900. Names and figures in the demos are sample data. `services-first-version.webp` is the dropped three-layer services section.
 
+### Coffee Run case study
+
+- The game is Denzel's, live at https://coffeerungame.pages.dev (repo `Denzel-30/Coffee-run`, all in `public/index.html`). Every screen in `public/images/work/coffeerun/` is the real game drawn by the scripts in `films/coffee-run/`; progress and scores are sample data.
+- Show only the Macchiato, which is his own model. Other cars in the game carry restricted licences (Black Coffee is CC BY-NC, Ristretto is personal use only).
+- Earlier iterations come from two of his artifacts: `early-car.webp` from "Porsche 911 Turbo S, new design for review" and `early-street.webp` (levels 0, 2 and 6) from "Six Prompts Later". `films/coffee-run/scene.cjs` draws both.
+- `caseStudy[].video` renders `work/CaseVideo.tsx`: a video with sound and the browser's controls, never autoplayed. It is fetched on screen and played from a blob for the same Safari reason as `CoverFilm`.
+
 ### Cover films
 
 - `project.film` lays a silent looping MP4 over the case panel's cover (`work/CoverFilm.tsx`). The cover image stays underneath: it is the still for reduced motion and while the film loads.

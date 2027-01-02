@@ -4,6 +4,7 @@ import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { useEffect, useRef } from "react";
 import type { Project } from "@/content/projects";
+import { CaseVideo } from "./CaseVideo";
 import { CoverFilm } from "./CoverFilm";
 import { ScreenRow } from "./ScreenRow";
 
@@ -200,6 +201,7 @@ export function CasePanel({ project, onClose, returnFocus }: Props) {
                   <figcaption className="mt-3 max-w-measure text-caption text-text-subtle">{s.figure.caption}</figcaption>
                 </figure>
               ) : null}
+              {s.video ? <CaseVideo video={s.video} /> : null}
             </section>
           ))}
 

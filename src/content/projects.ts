@@ -6,6 +6,9 @@
  *  before it loads and the panel does not jump as the screens come in. */
 export type Shot = { src: string; alt: string; caption: string; w: number; h: number };
 
+/** A video with sound, started by the visitor. */
+export type Video = { src: string; poster: string; alt: string; caption: string; w: number; h: number };
+
 export type Project = {
   slug: string;
   title: string;
@@ -23,8 +26,8 @@ export type Project = {
   film?: string;
   /** The same film at card size, for the open Works card. */
   cardFilm?: string;
-  /** Full case study, shown in the side panel. A section can carry one figure. */
-  caseStudy: { heading: string; body: string; figure?: Shot }[];
+  /** Full case study, shown in the side panel. A section can carry one figure and one video. */
+  caseStudy: { heading: string; body: string; figure?: Shot; video?: Video }[];
   /** Rows of screens shown side by side in the panel, each scrolling sideways. */
   compare?: { title?: string; intro: string; rows: ScreenRow[] };
   /** Full-width shots stacked in the panel, for wide (desktop) layouts. */
@@ -193,6 +196,121 @@ export const projects: Project[] = [
         { src: "/images/work/samestack/desktop-simulator.webp", w: 1600, h: 1000, alt: "The workflow simulator on desktop: an isometric board of app blocks beside the list of steps, with tabs for three workflows above.", caption: "Simulator: the board and the step list move together." },
         { src: "/images/work/samestack/desktop-process.webp", w: 1600, h: 1000, alt: "How it works on desktop: three numbered scenes side by side, joined by a line, with a heading and short text under each.", caption: "How it works: three scenes on one line." },
         { src: "/images/work/samestack/desktop-closing.webp", w: 1600, h: 1000, alt: "The closing section on desktop: Let's streamline your needs. with a Book now button over a wide band of pale feathers, above the footer.", caption: "Closing: back to the one action." },
+      ],
+    },
+  },
+  {
+    slug: "coffee-run",
+    title: "Coffee Run",
+    kind: "3D driving game for the browser",
+    tagline: "Deliver it hot. Don’t spill it.",
+    tags: ["Game", "3D", "Phone & desktop"],
+    cover: {
+      src: "/images/work/coffeerun/cover.webp", w: 1600, h: 1000,
+      alt: "Coffee Run at night: a dark teal sports car seen from behind on a lamp-lit highway, entering a glowing yellow lane that leads to a coffee sign and a parked customer.",
+    },
+    film: "/images/work/coffeerun/film.mp4",
+    cardFilm: "/images/work/coffeerun/film-card.mp4",
+    year: "2026",
+    problem:
+      "At highway speed nobody has time to read a screen. The road has to stay clear, and every instruction has to land in a glance.",
+    role: "Game design, interface, the Macchiato car model and build.",
+    outcome:
+      "A 3D game that opens from a link on a phone or computer, with nothing to install.",
+    links: [{ label: "Play Coffee Run", href: "https://coffeerungame.pages.dev" }],
+    caseStudy: [
+      {
+        heading: "Summary",
+        body:
+          "Coffee Run is a 3D driving game about getting a hot coffee through highway traffic. I designed and built it to run in the browser.",
+      },
+      {
+        heading: "Problem",
+        body:
+          "Driving games need a lot of controls and numbers, and a phone has little room for either. I wanted the picture to stay the biggest thing on screen.",
+      },
+      {
+        heading: "My role",
+        body:
+          "I designed the rules, the interface and the look, modelled the Macchiato in Blender, and took the game live.",
+      },
+      {
+        heading: "Constraints",
+        body:
+          "It has to run on a phone browser and load over a normal connection. It also has to work with thumbs on glass and with arrow keys.",
+      },
+      {
+        heading: "It started with one car",
+        body:
+          "Before there was a game, I made an interactive 3D car: turn it, change the paint, switch from sunset to night.",
+        figure: {
+          src: "/images/work/coffeerun/early-car.webp", w: 1600, h: 1000,
+          alt: "An early 3D scene: a silver sports car on wet paving under a concrete roof, with warm sunset light along its side.",
+          caption: "First 3D scene: an unofficial study of a Porsche 911 in a wet courtyard.",
+        },
+      },
+      {
+        heading: "Then a street to drive down",
+        body:
+          "Next came a playable night street. I built its look one layer at a time, from plain boxes to textures, then wet reflections, neon and rain.",
+        figure: {
+          src: "/images/work/coffeerun/early-street.webp", w: 1920, h: 1000,
+          alt: "The same driving scene at three stages, side by side: flat coloured boxes, a detailed grey street with brick and shop signs, and the finished street at night with neon, rain and reflections.",
+          caption: "One street, three stages. The view from behind the car stayed for Coffee Run.",
+        },
+      },
+      {
+        heading: "Process",
+        body:
+          "I kept the type white, small and in the corners, with one big italic number for speed. Yellow is saved for what matters next: the main button, the combo and the delivery lane.",
+        figure: {
+          src: "/images/work/coffeerun/phone-drive.webp", w: 1688, h: 780,
+          alt: "Coffee Run on a phone held sideways: a steering wheel under the left thumb, brake and gas pedals under the right, distance and coffee temperature in the top left, and 180 km/h in the top right.",
+          caption: "On a phone: the wheel sits under one thumb and the pedals under the other.",
+        },
+      },
+      {
+        heading: "Key decisions",
+        body:
+          "The coffee is the health bar: it cools as you drive, and hard braking spills it. To deliver, you slow to 80 km/h inside a lane painted on the road, so the instruction is in the place you are already looking.",
+      },
+      {
+        heading: "Iterations",
+        body:
+          "Cars used to lean in turns, which lifted their tyres off the road, so I made them sit flat. I also cut the night road reflections to a tenth and the first load from 27 MB to 22 MB.",
+      },
+      {
+        heading: "Result",
+        body:
+          "There are two ways to play: an endless run that rewards close passes, and ten deliveries from 1 to 10 km. Each delivery is rated on how full and how hot the cup arrives.",
+      },
+      {
+        heading: "What I’d change",
+        body:
+          "I'd get the first load smaller still, so the first drive starts sooner on mobile data.",
+      },
+      {
+        heading: "Where AI helped, where I decided",
+        body:
+          "I built this with Claude Code, which wrote most of the code. The idea, the rules, the look and the call on what felt right were mine.",
+      },
+      {
+        heading: "Credits",
+        body:
+          "Traffic is based on “Car Concept” by Eric Chadwick, Darmstadt Graphics Group (CC BY 4.0), and scenery is from Poly Haven (CC0). Other garage cars are based on models by Ricy (CC BY-NC 4.0), Allay Design and VTDAT23 (CC BY 4.0), all modified.",
+      },
+    ],
+    gallery: {
+      title: "A run, start to finish",
+      intro: "Captured from the running game, with sample progress.",
+      shots: [
+        { src: "/images/work/coffeerun/phone-menu.webp", w: 1688, h: 780, alt: "The start screen on a phone: Endless and Delivery modes, a best score, a large yellow Drive button, and Garage and Options below it, beside the car on the road.", caption: "Start: pick a mode, then one big button." },
+        { src: "/images/work/coffeerun/garage.webp", w: 1600, h: 1000, alt: "The garage: the Macchiato on a lit turntable, with eight paint colours in the top right, power, acceleration and top speed in the bottom left, and arrows to change car.", caption: "Garage: the car has the middle, and words and choices keep to the edges." },
+        { src: "/images/work/coffeerun/endless.webp", w: 1600, h: 1000, alt: "An endless run at night: the car at 173 km/h on a wet, lamp-lit highway, with a score of 5,490 and a times-four combo at the top.", caption: "Endless: each close pass raises the combo, and a small bar shows how long it lasts." },
+        { src: "/images/work/coffeerun/day.webp", w: 1600, h: 1000, alt: "The same highway by day: golden grassland, long shadows and the car at 220 km/h with a times-two combo.", caption: "The same road by day." },
+        { src: "/images/work/coffeerun/zone.webp", w: 1600, h: 1000, alt: "Arriving at a customer: the right lane glows yellow beside a coffee sign and a parked car, with the message Hold it there, 30 m, and the cup at 73 degrees and 99 percent full.", caption: "Delivery: the lane lights up, and one line says what to do." },
+        { src: "/images/work/coffeerun/delivered.webp", w: 1600, h: 1000, alt: "The result screen: Delivered, five stars, coffee 99 percent full at 73 degrees, a yellow Next: 3 km button, and a tilted photo of the handover with the top speed.", caption: "Delivered: stars for a full, hot cup, and a photo of the handover." },
+        { src: "/images/work/coffeerun/wrecked.webp", w: 1600, h: 1000, alt: "The crash screen: Wrecked, a score of 4,424 with distance, overtakes and close passes, a Play again button, and a photo of the car against a white van at 231 km/h.", caption: "Wrecked: the crash photo makes losing worth a look, and Play again is one tap." },
       ],
     },
   },
